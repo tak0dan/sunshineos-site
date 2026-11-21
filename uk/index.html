@@ -651,7 +651,7 @@ if(reduce)tt.textContent=full;else{var tio=new IntersectionObserver(function(es)
 /* terminal demos */
 var DEMOS={
  update:{title:"user@sunshine:~", lines:[
-  ["p", "$ sunshine-update"],["d", "(запитує пароль через polkit, потім працює в цьому вікні)"],[""],["sec", "☀ Оновлення Sunshine OS"],["ok", "✔ ☕ репозиторій [sunshine] у порядку (підписаний, перший у списку)"],[""],["sec", "☀ Оновлення списку дзеркал"],["anim", "Ранжування дзеркал Arch через rate-mirrors", 1700, "ok", "✔ ☕ дзеркала arch ранжовано"],["anim", "Ранжування дзеркал Chaotic-AUR", 1100, "ok", "✔ ☕ дзеркала chaotic-aur ранжовано"],[""],["sec", "☀ Перевірка оновлень"],["", "Доступно оновлень пакунків: 37."],["ok", "✔ ☕ Точки відновлення створюються автоматично до й після оновлення"],[""],["sec", "☀ Оновлення системних пакунків"],["d", ":: Синхронізація баз даних пакунків..."],["d", "(37/37) Створення знімків snapper після оновлення..."],["ok", "✔ ☕ Системні пакунки оновлено"],[""],["sec", "☀ Оновлення програм Flatpak"],["d", "Нічого робити."],["sec", "☀ Оновлення пакунків AUR (спільноти)"],["d", ":: Пошук оновлень devel... нічого оновлювати"],[""],["sec", "☀ Прибирання"],["ok", "✔ ☕ Старий кеш пакунків очищено"],["sun"],["wn", "Усе готово. Заваріть теплого чаю та насолоджуйтесь сонечком ☀️🍵"]]},
+  ["p", "$ sunshine-update"],["d", "(запитує пароль через polkit, потім працює в цьому вікні)"],[""],["sec", "☀ Оновлення Sunshine OS"],["ok", "✔ ☕ репозиторій [sunshine] у порядку (підписаний, перший у списку)"],[""],["sec", "☀ Оновлення списку дзеркал"],["anim", "Ранжування дзеркал Arch через rate-mirrors", 1700, "ok", "✔ ☕ дзеркала arch ранжовано"],["anim", "Ранжування дзеркал Chaotic-AUR", 1100, "ok", "✔ ☕ дзеркала chaotic-aur ранжовано"],[""],["sec", "☀ Перевірка оновлень"],["", "Доступно оновлень пакунків: 37."],["ok", "✔ ☕ Точки відновлення створюються автоматично до й після оновлення"],[""],["sec", "☀ Оновлення системних пакунків"],["d", ":: Синхронізація баз даних пакунків..."],["d", "(37/37) Створення знімків snapper після оновлення..."],["ok", "✔ ☕ Системні пакунки оновлено"],[""],["sec", "☀ Оновлення програм Flatpak"],["d", "Нічого робити."],["sec", "☀ Оновлення пакунків AUR (спільноти)"],["d", ":: Пошук оновлень devel... нічого оновлювати"],[""],["sec", "☀ Прибирання"],["ok", "✔ ☕ Старий кеш пакунків очищено"],["sun","UPDATE"],["wn", "Усе готово. Заваріть теплого чаю та насолоджуйтесь сонечком ☀️🍵"]]},
  doctor:{title:"user@sunshine:~", lines:[
   ["p", "$ sunshine-doctor"],["d", "Лікар Sunshine OS  (лише перевірка; додайте --fix, щоб виправити)"],[""],["sec", "☀ Ідентичність системи"],["ok", "  ✔ це Sunshine OS (Sunshine OS)"],[""],["sec", "☀ Менеджер пакунків"],["ok", "  ✔ файлу блокування немає"],["ok", "  ✔ ключі пакунків на місці"],["ok", "  ✔ база пакунків узгоджена"],["ok", "  ✔ файлів .pacnew, що чекають, немає"],["ok", "  ✔ репозиторій [sunshine] налаштовано"],[""],["sec", "☀ Робочий стіл"],["ok", "  ✔ шрифт піктограм має перевірену версію (4.0.0-1)"],[""],["sec", "☀ Завантаження"],["ok", "  ✔ образ ядра є"],["ok", "  ✔ initramfs є"],["ok", "  ✔ образ ядра повністю розміщено (GRUB може його прочитати)"],["ok", "  ✔ меню GRUB є"],["ok", "  ✔ розділ EFI змонтовано"],[""],["sec", "☀ Точки відновлення"],["ok", "  ✔ snapper налаштовано для /"],["ok", "  ✔ snapper-timeline.timer увімкнено"],["ok", "  ✔ grub-btrfsd.service увімкнено"],["ok", "  ✔ автоматичний знімок до й після кожного оновлення (snap-pac)"],[""],["ok", "Усе добре"]]},
  diag:{title:"user@sunshine:~", lines:[
@@ -659,7 +659,7 @@ var DEMOS={
  fix:{title:"user@sunshine:~", lines:[
   ["p", "$ sudo sunshine-fix-pacman"],[""],["sec", "☀ Файл блокування"],["ok", "✔ ☕ застарілий файл блокування видалено"],["sec", "☀ Ключі пакунків"],["ok", "✔ ☕ ключі пакунків оновлено"],["sec", "☀ Дзеркала"],["anim", "Ранжування дзеркал", 1300, "ok", "✔ ☕ дзеркала ранжовано (rate-mirrors)"],["sec", "☀ Репозиторій Sunshine"],["ok", "✔ ☕ репозиторій [sunshine] у порядку (підписаний, перший у списку)"],["sec", "☀ Бази даних"],["", "видалено пошкоджений extra.db"],["d", ":: Синхронізація баз даних пакунків..."],["sec", "☀ Перервані оновлення та кешовані пакунки"],["", "видалено пошкоджений linux-firmware-20261110-1-any.pkg.tar.zst"],["sec", "☀ Помічник AUR"],["ok", "✔ ☕ paru працює (paru v2.2.0)"],[""],["wn", "Готово. Спробуйте оновлення ще раз."]]},
  visuals:{title:"user@sunshine:~", lines:[
-  ["p", "$ sunshine-restore-visuals"],[""],["sec", "☀ Завантаження найновіших тем і конфігів"],["anim", "Клонування tak0dan/sunshineos-assets", 1500, "ok", "✔ ☕ завантажено (замінені конфіги збережено в резервній копії)"],["sec", "☀ Застосування"],["anim", "Тема Plasma, рамка вікна, віджети, кольори", 1200, "ok", "✔ ☕ вигляд відновлено"],["sun"],["d", "Без інтернету? Та сама кнопка застосовує вже встановлені теми."]]},
+  ["p", "$ sunshine-restore-visuals"],[""],["sec", "☀ Завантаження найновіших тем і конфігів"],["anim", "Клонування tak0dan/sunshineos-assets", 1500, "ok", "✔ ☕ завантажено (замінені конфіги збережено в резервній копії)"],["sec", "☀ Застосування"],["anim", "Тема Plasma, рамка вікна, віджети, кольори", 1200, "ok", "✔ ☕ вигляд відновлено"],["sun","VISUALS"],["d", "Без інтернету? Та сама кнопка застосовує вже встановлені теми."]]},
  snap:{title:"user@sunshine:~", lines:[
   ["p", "$ sudo pacman -S --noconfirm --needed cowsay"],["d", "(3/3) Створення знімків snapper після оновлення для таких конфігурацій..."],["d", "==> root: 3"],[""],["p", "$ sudo snapper -c root list"],["", "0 │ single │       │ current"],["", "1 │ single │       │ Fresh install"],["", "2 │ pre    │       │ pacman -S --noconfirm --needed cowsay"],["", "3 │ post   │     2 │ cowsay"],[""],["wn", "Щось зламалося? Перезавантажте, оберіть «Sunshine OS snapshots» у меню завантаження,"],["wn", "потім відновіть через Btrfs Assistant."]]},
  id:{title:"user@sunshine:~", lines:[
@@ -701,7 +701,8 @@ function play(name){
         if(Date.now()-t0>=ms){ span.className=L[3]; span.textContent=L[4]; pre.appendChild(document.createTextNode("\n")); after(160); return; }
         var G=GRAPHS[Math.floor(f/14)%GRAPHS.length], g=""; for(var j=0;j<12;j++) g+=G[(f+j*3+(j%4)*2)%G.length]; span.textContent=g+"  "+txt; f++; setTimeout(tick,90); })();
     }
-    else if(cls==="sun"){    // the Sunshine animation after a successful run: a braille sun, rings of colour travelling outwards
+    else if(cls==="sun"){    // the Sunshine animation after a successful run: one-shot logo with the tool's short result text
+      if(L[1] && window.setSunshineWord) window.setSunshineWord(L[1]);
       var art=["⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠰⣦⣄⠀⠀⠘⣧⡀⠀⣿⣿⠀⢀⣼⠃⠀⠀⣠⣴⠆⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠙⢿⣷⣤⡀⢻⡷⠀⠿⠿⠀⢾⡟⢀⣤⣾⡿⠋⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⣀⠀⠀⠻⣿⠛⠀⢀⣠⣤⣤⣄⡀⠀⠛⣿⠟⠀⠀⣀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠉⠻⢿⡶⠀⢀⣾⣿⣿⣿⣿⣿⣿⣷⡀⠀⢶⡿⠟⠉⠀⠀⠀⠀⠀", "⠀⢀⣀⣠⣤⣤⣤⣤⡄⠀⣾⣿⣿⣿⣿⣿⣿⣿⣿⣷⠀⢠⣤⣤⣤⣤⣄⣀⡀⠀", "⠀⠈⠉⠙⠛⠛⠛⠛⠃⠀⢿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠀⠘⠛⠛⠛⠛⠋⠉⠁⠀", "⠀⠀⠀⠀⠀⣀⣴⣾⠷⠀⠈⢿⣿⣿⣿⣿⣿⣿⡿⠁⠀⠾⣷⣦⣀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠉⠀⠀⣴⣿⣤⠀⠈⠙⠛⠛⠋⠁⠀⣤⣿⣦⠀⠀⠉⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⣠⣾⡿⠛⠁⣼⡷⠀⣶⣶⠀⢾⣧⠈⠛⢿⣷⣄⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠰⠟⠋⠀⠀⢠⡟⠁⠀⣿⣿⠀⠈⢻⡄⠀⠀⠙⠻⠆⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⡿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀"], pal=NIGHT?["#9ccfd8","#c4a7e7","#ea9a97","#c4a7e7","#9ccfd8","#ea9a97","#c4a7e7","#9ccfd8","#ea9a97","#c4a7e7"]:["#c2460f","#ff7a1a","#ff9654","#ffb061","#ffc43d","#ffd27a","#ffc43d","#ffb061","#ff9654","#ff7a1a"], n=0, tot=reduce?1:28, mid=art.length/2;
       span.className="sun";
       (function glow(){ if(my!==run) return; var h=""; for(var q=0;q<art.length;q++){ h+='<span style="color:'+pal[(Math.round(Math.abs(q-mid))+n)%pal.length]+'">'+art[q]+'</span>\n'; } span.innerHTML=h; if(++n<tot) setTimeout(glow,70); else after(200); })();
@@ -777,10 +778,11 @@ function Field(cv,host,o){
   go();setTimeout(go,60);
 }
 Field($("#px"),hero,{intro:true,interactive:true});
-/* animated logo: build-up once, then the 10 s idle loop (../assets/logo-anim); the strip is cut out of it after the build-up */
+/* animated logo: one-shot build-up only (../assets/logo-anim); no idle loop and no repeating script.
+   The sequence is half-circle sun -> A growing bottom-to-top -> rays -> strip line with the tool text. */
 (function(){
   var stage=$("#stage"), cv=$("#logo"), ctx=cv.getContext("2d");
-  var CROP={x:9,y:3}, N=64, NH=76, MID=32, BAND=10, CUT_AT=4.7, CUT_DUR=1.1, base="../assets/logo-anim/";
+  var CROP={x:9,y:3}, N=64, NH=76, MID=32, BAND=10, CUT_AT=4.7, CUT_DUR=1.1, END_AT=7.4, base="../assets/logo-anim/";
   ctx.imageSmoothingEnabled=false;
   var V="?v=20261113f"; /* bump to force every browser to re-fetch the logo sheets */
   function img(src){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=src+(src.indexOf("logo-pixel")<0?V:"")})}
@@ -803,16 +805,18 @@ Field($("#px"),hero,{intro:true,interactive:true});
         var t=(now-start)/1000;
         if(t>=CUT_AT-.5&&!stage.classList.contains("lines"))stage.classList.add("lines");
         if(t>=CUT_AT&&!stage.classList.contains("cut"))stage.classList.add("cut");
-        if(vis){
-          var sheet,i;
-          if(t<introDur){sheet=im[0];i=Math.min(m.intro.frames-1,Math.floor(t*fps))}
-          else{sheet=im[1];i=Math.floor((t-introDur)*fps)%m.loop.frames}
-          var key=(sheet===im[0]?"a":"b")+i+":"+cutRows(t);
-          if(key!==last){last=key;draw(sheet,i,t)}
+        if(vis && t<END_AT){
+          var i=Math.min(m.intro.frames-1,Math.floor(t*fps));
+          var key="a"+i+":"+cutRows(t);
+          if(key!==last){last=key;draw(im[0],i,t)}
         }
-        requestAnimationFrame(tick);
+        if(t<END_AT) requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
+      (window.SUNSHINE_ANIM_RESET=window.SUNSHINE_ANIM_RESET||[]).push(function(){
+        start=performance.now(); window.SUNSHINE_T0=start; last="";
+        stage.classList.remove("cut","lines"); requestAnimationFrame(tick);
+      });
     });
   }).catch(fallback);
 })();
@@ -839,8 +843,7 @@ Field($("#px"),hero,{intro:true,interactive:true});
     for(var i=0;i<9;i++){
       var d=Math.abs(i-4), g=reduce?1:out((t-HALO_AT-.16*d)/.3);      // d = steps from the central ray
       if(g<=0)continue;
-      var tt=t-HALO_AT-1.9, off=(!reduce&&tt>0)?Math.round(2*Math.pow(Math.sin(Math.PI*(tt-.28*d)/3.2),2)):0;
-      ray(i,g,off);
+      ray(i,g,0);                                                    // one-shot: no sliding loop after the rays appear
     }
   }
   colors(); addEventListener("themechange",function(){colors();last=""; if(reduce)frame(99)});
@@ -851,37 +854,63 @@ Field($("#px"),hero,{intro:true,interactive:true});
     if(t>=HALO_AT-.2){
       var key=Math.floor(t*20); if(key!==last){last=key;frame(t)}
     }
-    requestAnimationFrame(tick);
+    if(t<7.4) requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+  (window.SUNSHINE_ANIM_RESET=window.SUNSHINE_ANIM_RESET||[]).push(function(){last="";requestAnimationFrame(tick)});
 })();
-/* name written into the strip cut through the logo */
+/* name written into the strip cut through the logo.
+   One-shot reveal only; the word is bounded to 15 characters so it never outgrows the strip.
+   Tools call window.setSunshineWord("UPDATE OK") after a successful run. */
 (function(){
-  var stage=$("#stage"),cv=$("#wm"),ctx=cv.getContext("2d");
-  var F={S:[".####","#....","#....",".###.","....#","....#","####."],U:["#...#","#...#","#...#","#...#","#...#","#...#",".###."],N:["#...#","##..#","#.#.#","#..##","#...#","#...#","#...#"],H:["#...#","#...#","#...#","#####","#...#","#...#","#...#"],I:["#####","..#..","..#..","..#..","..#..","..#..","#####"],E:["#####","#....","#....","####.","#....","#....","#####"],O:[".###.","#...#","#...#","#...#","#...#","#...#",".###."]};
-  var TX="SUNSHINE OS",COLS=TX.length*6-1,cells=[];
-  for(var k=0;k<TX.length;k++){var g=F[TX[k]];if(!g)continue;for(var r=0;r<7;r++)for(var c=0;c<5;c++)if(g[r][c]==="#")cells.push({c:k*6+c,r:r,d:(k*6+c)/COLS*.85+hash(k*6+c,r)*.5})}
-  var P,w,h,pal,t0=performance.now(),raf=0,on=true;
+  var stage=$("#stage"),cv=$("#wm"),ctx=cv.getContext("2d"),MAX=15;
+  var F={
+    A:[".###.","#...#","#...#","#####","#...#","#...#","#...#"],
+    C:[".###.","#...#","#....","#....","#....","#...#",".###."],
+    D:["####.","#...#","#...#","#...#","#...#","#...#","####."],
+    E:["#####","#....","#....","####.","#....","#....","#####"],
+    G:[".###.","#...#","#....","#.###","#...#","#...#",".###."],
+    H:["#...#","#...#","#...#","#####","#...#","#...#","#...#"],
+    I:["#####","..#..","..#..","..#..","..#..","..#..","#####"],
+    M:["#...#","##.##","#.#.#","#.#.#","#...#","#...#","#...#"],
+    N:["#...#","##..#","#.#.#","#..##","#...#","#...#","#...#"],
+    O:[".###.","#...#","#...#","#...#","#...#","#...#",".###."],
+    P:["####.","#...#","#...#","####.","#....","#....","#...."],
+    R:["####.","#...#","#...#","####.","#.#..","#..#.","#...#"],
+    S:[".####","#....","#....",".###.","....#","....#","####."],
+    T:["#####","..#..","..#..","..#..","..#..","..#..","..#.."],
+    U:["#...#","#...#","#...#","#...#","#...#","#...#",".###."]
+  };
+  var TX="SUNSHINE OS",COLS=0,cells=[],P,w,h,pal,t0=performance.now(),raf=0,on=true;
   var band=["--crest","--hover","--lit","--lit","--mid","--mid","--dim"];
-  function colors(){var s=getComputedStyle(document.documentElement);pal=band.map(function(n){return rgb(s.getPropertyValue(n))});pal.f=rgb(s.getPropertyValue("--text"))}
-  function size(){var d=Math.min(devicePixelRatio||1,2),sw=stage.getBoundingClientRect().width,G=parseFloat(getComputedStyle(stage).getPropertyValue("--G"))||128,S=parseFloat(getComputedStyle(stage).getPropertyValue("--S"))||768;
+  function fit(s){s=String(s||"").toUpperCase().replace(/[^A-Z0-9 ]+/g," ").replace(/\s+/g," ").trim();return s.length>MAX?s.slice(0,MAX):s}
+  function build(text){
+    TX=fit(text)||"SUNSHINE OS";COLS=TX.length*6-1;cells=[];
+    for(var k=0;k<TX.length;k++){var g=F[TX[k]];if(!g)continue;for(var r=0;r<7;r++)for(var c=0;c<5;c++)if(g[r][c]==="#")cells.push({c:k*6+c,r:r,d:(k*6+c)/COLS*.85+hash(k*6+c,r)*.5})}
+    size();
+  }
+  function colors(){var s=getComputedStyle(document.documentElement);pal=band.map(function(n){return rgb(s.getPropertyValue(n))})}
+  function size(){var d=Math.min(devicePixelRatio||1,2),sw=stage.getBoundingClientRect().width,S=parseFloat(getComputedStyle(stage).getPropertyValue("--S"))||768;
     P=Math.max(3,Math.floor(sw*.94/COLS));w=COLS*P;h=7*P;cv.style.width=w+"px";cv.style.height=h+"px";cv.style.top=(S/2-h/2)+"px";cv.width=Math.round(w*d);cv.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)}
   function draw(now){
     var t=(now-(window.SUNSHINE_T0||t0))/1000;ctx.clearRect(0,0,w,h);var sz=Math.max(2,Math.round(P*.8)),off=Math.round((P-sz)/2);
     cells.forEach(function(q){
       var k=reduce?1:Math.min(1,Math.max(0,(t-5.85-q.d)/.4));if(k<=0)return;k=Math.round(k*3)/3;
-      var p=pal[q.r],gl=(reduce||k<1)?0:Math.max(0,Math.sin(t*.8-q.c*.3)-.94)*14;
+      var p=pal[q.r];
       ctx.fillStyle="rgba("+p[0]+","+p[1]+","+p[2]+","+k.toFixed(2)+")";ctx.fillRect(q.c*P+off,q.r*P+off,sz,sz);
-      if(gl>.2){ctx.fillStyle="rgba("+pal.f[0]+","+pal.f[1]+","+pal.f[2]+","+Math.min(.55,gl*.5).toFixed(2)+")";ctx.fillRect(q.c*P+off,q.r*P+off,sz,sz)}
     });
   }
-  var last=0;function loop(n){if(!on)return;if(n-last>50){last=n;draw(n)}raf=requestAnimationFrame(loop)}
-  function go(){cancelAnimationFrame(raf);colors();size();draw(performance.now());if(!reduce&&on)raf=requestAnimationFrame(loop)}
+  var last=0;
+  function loop(n){if(!on)return;if(n-last>50){last=n;draw(n)}if(n-(window.SUNSHINE_T0||t0)<7600)raf=requestAnimationFrame(loop)}
+  function go(){cancelAnimationFrame(raf);colors();draw(performance.now());if(!reduce&&on)raf=requestAnimationFrame(loop)}
   var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){size();draw(performance.now())},120)});
   addEventListener("themechange",function(){colors();draw(performance.now())});
   new IntersectionObserver(function(es){on=es[0].isIntersecting;if(on&&!reduce){cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}else cancelAnimationFrame(raf)}).observe(stage);
-  go();setTimeout(go,60);
+  build("SUNSHINE OS");go();setTimeout(go,60);
+  window.setSunshineWord=function(text){build(text);if(window.replaySunshineAnimation)window.replaySunshineAnimation()};
+  (window.SUNSHINE_ANIM_RESET=window.SUNSHINE_ANIM_RESET||[]).push(function(){last=0;on=true;go()});
 })();
+window.replaySunshineAnimation=function(){(window.SUNSHINE_ANIM_RESET||[]).forEach(function(f){f()})};
 Field($("#fpx"),$("footer"),{up:true});
 
 /* Releases and the ISO download. The ISO is stored on GitHub Releases in parts (GitHub caps a release file at 2 GB). A Cloudflare Worker
