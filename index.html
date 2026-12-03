@@ -782,21 +782,54 @@ Field($("#px"),hero,{intro:true,interactive:true});
   var stage=$("#stage"), cv=$("#logo"), ctx=cv.getContext("2d");
   var CROP={x:9,y:3}, N=64, NH=76, MID=32, BAND=10, CUT_AT=4.7, CUT_DUR=1.1, base="assets/logo-anim/";
   ctx.imageSmoothingEnabled=false;
-  var V="?v=20261113f"; /* bump to force every browser to re-fetch the logo sheets */
+  var V="?v=20261203a"; /* bump to force every browser to re-fetch the logo sheets */
   function img(src){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=src+(src.indexOf("logo-pixel")<0?V:"")})}
   function ease(x){x=Math.min(1,Math.max(0,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
   function cutRows(t){return reduce?BAND:Math.round(BAND*ease((t-CUT_AT)/CUT_DUR))}
-  function fallback(){img("assets/logo-pixel.png").then(function(i){ctx.drawImage(i,0,0,N,N);cut(BAND);stage.classList.add("lines");setTimeout(function(){stage.classList.add("cut")},500)})}
+  function drawPixelSun(progress, phase){
+    /* Replace the horizon-and-stem sun in the source frames: its dark centre and long crossbar read as a mask at rest. */
+    var p=Math.max(0,Math.min(1,progress));
+    ctx.save();ctx.beginPath();
+    ctx.moveTo(30,33);ctx.lineTo(34,33);ctx.lineTo(34,41);ctx.lineTo(38,43);ctx.lineTo(42,49);ctx.lineTo(44,54);
+    ctx.lineTo(48,59);ctx.lineTo(48,61);ctx.lineTo(44,65);ctx.lineTo(43,70);
+    ctx.lineTo(34,70);ctx.lineTo(34,75);ctx.lineTo(30,75);ctx.lineTo(30,70);
+    ctx.lineTo(21,70);ctx.lineTo(20,65);ctx.lineTo(16,61);ctx.lineTo(16,59);
+    ctx.lineTo(20,54);ctx.lineTo(22,49);ctx.lineTo(26,43);ctx.lineTo(30,41);ctx.closePath();
+    ctx.clip();ctx.clearRect(0,0,N,NH);ctx.restore();
+    if(p<=0)return;
+    var cx=32, cy=56, r=Math.round(3+2*p);
+    for(var yy=-r;yy<=r;yy++){
+      var half=Math.round(Math.sqrt(r*r-yy*yy)*.99);
+      for(var xx=-half;xx<=half;xx++){
+        var edge=Math.max(Math.abs(xx),Math.abs(yy));
+        ctx.fillStyle=edge>=r-1?"#ffb12e":edge<=1?"#fff2b8":"#ffd25c";
+        ctx.fillRect(cx+xx,cy+yy,1,1);
+      }
+    }
+    var dirs=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];
+    var rayLength=3+Math.round(Math.sin(phase*2*Math.PI)*p);
+    for(var d=0;d<dirs.length;d++){
+      var dx=dirs[d][0],dy=dirs[d][1],steps=dx&&dy?Math.max(2,Math.round(rayLength*.67)):rayLength;
+      for(var k=0;k<steps;k++){
+        var dist=r+1+k;
+        ctx.fillStyle=k===steps-1?"#ffab3d":"#ffd25c";
+        ctx.fillRect(cx+dx*dist,cy+dy*dist,1,1);
+      }
+    }
+  }
+  function fallback(){img("assets/logo-pixel.png").then(function(i){ctx.drawImage(i,0,0,N,N);drawPixelSun(1,0);cut(BAND);stage.classList.add("lines");setTimeout(function(){stage.classList.add("cut")},500)})}
   function cut(rows){if(rows>0){var y0=Math.floor(MID-rows/2);ctx.clearRect(0,y0,N,rows)}}
   fetch(base+"sprite-lite.json"+V).then(function(r){return r.json()}).then(function(m){
     return Promise.all([img(base+m.intro.file),img(base+m.loop.file)]).then(function(im){
       var fw=m.frame_w,fh=m.frame_h,cols=m.cols,fps=m.fps,introDur=m.intro.frames/fps,last="",vis=true,start=0;
-      function draw(sheet,i,t){
+      function draw(sheet,i,t,kind){
         ctx.clearRect(0,0,N,NH);
         ctx.drawImage(sheet,(i%cols)*fw+CROP.x,Math.floor(i/cols)*fh+CROP.y,N,NH,0,0,N,NH);
+        var sunProgress=kind==="loop"?1:Math.max(0,Math.min(1,(i-60)/40));
+        drawPixelSun(sunProgress,kind==="loop"?i/m.loop.frames:i/m.intro.frames);
         cut(cutRows(t));
       }
-      if(reduce){stage.classList.remove("js");draw(im[0],m.intro.frames-1,99);return}
+      if(reduce){stage.classList.remove("js");draw(im[0],m.intro.frames-1,99,"intro");return}
       start=performance.now();window.SUNSHINE_T0=start;
       new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(cv);
       function tick(now){
@@ -808,7 +841,7 @@ Field($("#px"),hero,{intro:true,interactive:true});
           if(t<introDur){sheet=im[0];i=Math.min(m.intro.frames-1,Math.floor(t*fps))}
           else{sheet=im[1];i=Math.floor((t-introDur)*fps)%m.loop.frames}
           var key=(sheet===im[0]?"a":"b")+i+":"+cutRows(t);
-          if(key!==last){last=key;draw(sheet,i,t)}
+          if(key!==last){last=key;draw(sheet,i,t,sheet===im[0]?"intro":"loop")}
         }
         requestAnimationFrame(tick);
       }
