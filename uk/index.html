@@ -783,10 +783,38 @@ Field($("#px"),hero,{intro:true,interactive:true});
   var stage=$("#stage"), cv=$("#logo"), ctx=cv.getContext("2d");
   var CROP={x:9,y:3}, N=64, NH=76, MID=32, BAND=10, CUT_AT=4.7, CUT_DUR=1.1, base="../assets/logo-anim/";
   ctx.imageSmoothingEnabled=false;
-  var V="?v=20261204e"; /* bump to force every browser to re-fetch the logo sheets */
+  var V="?v=20261204f"; /* bump to force every browser to re-fetch the logo sheets */
   function img(src){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=src+(src.indexOf("logo-pixel")<0?V:"")})}
   function ease(x){x=Math.min(1,Math.max(0,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
   function cutRows(t){return reduce?BAND:Math.round(BAND*ease((t-CUT_AT)/CUT_DUR))}
+  var glyphLower=document.createElement("canvas"), glyphCtx=glyphLower.getContext("2d");glyphLower.width=20;glyphLower.height=14;glyphCtx.imageSmoothingEnabled=false;
+  function drawLowerGlyph(t,introDur){
+    glyphCtx.clearRect(0,0,20,14);glyphCtx.drawImage(cv,22,55,20,14,0,0,20,14);
+    ctx.clearRect(22,55,20,14);
+    var elapsed=t-introDur, reveal=0, sparks=0;
+    if(reduce)reveal=1;
+    else if(elapsed>=10){
+      var phase=(elapsed-10)%17;
+      if(phase<1)reveal=phase;
+      else if(phase<6)reveal=1;
+      else if(phase<7){reveal=1;sparks=phase-6}
+    }
+    if(reveal<=0)return;
+    if(sparks<=0){
+      ctx.save();ctx.beginPath();ctx.rect(22,55,20,Math.ceil(14*reveal));ctx.clip();ctx.drawImage(glyphLower,22,55);ctx.restore();return;
+    }
+    var pixels=glyphCtx.getImageData(0,0,20,14).data;
+    for(var y=0;y<14;y++)for(var x=0;x<20;x++){
+      var n=(y*20+x)*4,a=pixels[n+3];if(!a)continue;
+      var noise=((x*73+y*151+29)%997)/997,dx=x-10,dist=2+Math.round(sparks*5);
+      if(noise>=sparks){ctx.fillStyle="rgba("+pixels[n]+","+pixels[n+1]+","+pixels[n+2]+","+(a/255)+")";ctx.fillRect(22+x,55+y,1,1)}
+      else{
+        var sx=22+x+Math.sign(dx)*Math.round(Math.abs(dx)/10*dist),sy=55+y+Math.round(sparks*2+y/14*dist);
+        ctx.fillStyle="rgba("+pixels[n]+","+pixels[n+1]+","+pixels[n+2]+","+(a/255*(1-sparks))+")";
+        if(sx>=0&&sx<N&&sy>=0&&sy<NH){ctx.fillRect(sx,sy,1,1);if(noise>sparks-.08)ctx.fillRect(sx+1,sy,1,1)}
+      }
+    }
+  }
   function fallback(){img("../assets/logo-pixel.png").then(function(i){ctx.drawImage(i,0,0,N,N);cut(BAND);stage.classList.add("lines");setTimeout(function(){stage.classList.add("cut")},500)})}
   function cut(rows){if(rows>0){var y0=Math.floor(MID-rows/2);ctx.clearRect(0,y0,N,rows)}}
   fetch(base+"sprite-lite.json"+V).then(function(r){return r.json()}).then(function(m){
@@ -795,6 +823,7 @@ Field($("#px"),hero,{intro:true,interactive:true});
       function draw(sheet,i,t){
         ctx.clearRect(0,0,N,NH);
         ctx.drawImage(sheet,(i%cols)*fw+CROP.x,Math.floor(i/cols)*fh+CROP.y,N,NH,0,0,N,NH);
+        drawLowerGlyph(t,introDur);
         cut(cutRows(t));
       }
       if(reduce){stage.classList.remove("js");draw(im[0],m.intro.frames-1,99);return}
