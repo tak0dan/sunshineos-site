@@ -783,40 +783,36 @@ Field($("#px"),hero,{intro:true,interactive:true});
   var stage=$("#stage"), cv=$("#logo"), ctx=cv.getContext("2d");
   var CROP={x:9,y:3}, N=64, NH=76, MID=32, BAND=10, CUT_AT=4.7, CUT_DUR=1.1, base="../assets/logo-anim/";
   ctx.imageSmoothingEnabled=false;
-  var V="?v=20261203a"; /* bump to force every browser to re-fetch the logo sheets */
+  var V="?v=20261204b"; /* bump to force every browser to re-fetch the logo sheets */
   function img(src){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=src+(src.indexOf("logo-pixel")<0?V:"")})}
   function ease(x){x=Math.min(1,Math.max(0,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
   function cutRows(t){return reduce?BAND:Math.round(BAND*ease((t-CUT_AT)/CUT_DUR))}
   function drawPixelSun(progress, phase){
-    /* Replace the horizon-and-stem sun in the source frames: its dark centre and long crossbar read as a mask at rest. */
-    var p=Math.max(0,Math.min(1,progress));
+    /* Keep the sprite's original upper sun intact; redraw only the lower half below its horizon. */
+    var p=Math.max(0,Math.min(1,progress)), cx=32, cy=54, r=8;
     ctx.save();ctx.beginPath();
-    ctx.moveTo(30,33);ctx.lineTo(34,33);ctx.lineTo(34,41);ctx.lineTo(38,43);ctx.lineTo(42,49);ctx.lineTo(44,54);
-    ctx.lineTo(48,59);ctx.lineTo(48,61);ctx.lineTo(44,65);ctx.lineTo(43,70);
-    ctx.lineTo(34,70);ctx.lineTo(34,75);ctx.lineTo(30,75);ctx.lineTo(30,70);
-    ctx.lineTo(21,70);ctx.lineTo(20,65);ctx.lineTo(16,61);ctx.lineTo(16,59);
-    ctx.lineTo(20,54);ctx.lineTo(22,49);ctx.lineTo(26,43);ctx.lineTo(30,41);ctx.closePath();
-    ctx.clip();ctx.clearRect(0,0,N,NH);ctx.restore();
+    ctx.moveTo(22,54);ctx.lineTo(42,54);ctx.lineTo(48,59);ctx.lineTo(48,61);ctx.lineTo(44,65);
+    ctx.lineTo(43,70);ctx.lineTo(34,70);ctx.lineTo(34,75);ctx.lineTo(30,75);ctx.lineTo(30,70);
+    ctx.lineTo(21,70);ctx.lineTo(20,65);ctx.lineTo(16,61);ctx.lineTo(16,59);ctx.closePath();
+    ctx.clip();ctx.clearRect(0,54,N,NH);ctx.restore();
     if(p<=0)return;
-    var cx=32, cy=56, r=Math.round(3+2*p);
-    for(var yy=-r;yy<=r;yy++){
-      var half=Math.round(Math.sqrt(r*r-yy*yy)*.99);
+    var reach=Math.round(r*p);
+    for(var yy=0;yy<=reach;yy++){
+      var half=Math.round(Math.sqrt(r*r-yy*yy));
       for(var xx=-half;xx<=half;xx++){
-        var edge=Math.max(Math.abs(xx),Math.abs(yy));
-        ctx.fillStyle=edge>=r-1?"#ffb12e":edge<=1?"#fff2b8":"#ffd25c";
+        ctx.fillStyle=(yy===reach||Math.abs(xx)===half)?"#ffb12e":Math.abs(xx)<=1?"#fff2b8":"#ffd25c";
         ctx.fillRect(cx+xx,cy+yy,1,1);
       }
     }
-    var dirs=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];
-    var rayLength=3+Math.round(Math.sin(phase*2*Math.PI)*p);
-    for(var d=0;d<dirs.length;d++){
-      var dx=dirs[d][0],dy=dirs[d][1],steps=dx&&dy?Math.max(2,Math.round(rayLength*.67)):rayLength;
-      for(var k=0;k<steps;k++){
-        var dist=r+1+k;
-        ctx.fillStyle=k===steps-1?"#ffab3d":"#ffd25c";
-        ctx.fillRect(cx+dx*dist,cy+dy*dist,1,1);
+    /* Three short rays grow down and out from the horizon, keeping the old upper silhouette readable. */
+    var ray=Math.round(5*p), sway=Math.round(Math.sin(phase*2*Math.PI));
+    [[-1,1],[0,1],[1,1]].forEach(function(dir){
+      for(var k=1;k<=ray;k++){
+        var x=cx+dir[0]*Math.round(k*.8), y=cy+Math.round(k*1.1);
+        if(dir[0])x+=dir[0]*sway;
+        ctx.fillStyle=k===ray?"#ffab3d":"#ffd25c";ctx.fillRect(x,y,1,1);
       }
-    }
+    });
   }
   function fallback(){img("../assets/logo-pixel.png").then(function(i){ctx.drawImage(i,0,0,N,N);drawPixelSun(1,0);cut(BAND);stage.classList.add("lines");setTimeout(function(){stage.classList.add("cut")},500)})}
   function cut(rows){if(rows>0){var y0=Math.floor(MID-rows/2);ctx.clearRect(0,y0,N,rows)}}
