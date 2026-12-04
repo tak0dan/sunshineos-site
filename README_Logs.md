@@ -10,3 +10,5 @@
 
 - 2026-12-04: Reverted the custom canvas redraw and timing changes to the original logo animation. Edited only the lower glyph pixels in all intro and loop sprite frames to mirror the original upper half. The upper sprite pixels and animation timing remain unchanged; the halo was untouched. Pixel comparisons confirmed unchanged upper regions and mirrored lower regions. Ukrainian page regenerated; inline JavaScript syntax and `git diff --check` passed.
 
+
+- 2026-12-04: Added a repeating cycle for only the mirrored lower glyph: wait 10 seconds after the intro finishes, reveal over 1 second, hold 5 seconds, dissolve into moving pixel sparks over 1 second, then wait 10 seconds and repeat. The upper glyph and existing logo animation remain intact; reduced-motion mode shows the complete static glyph. A rendered timing preview confirmed the upper half stays pixel-identical across all phases.
