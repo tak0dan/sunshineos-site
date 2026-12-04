@@ -7,17 +7,21 @@
       "date": "2026-12-04",
       "tag": "v13.4.7.1.9-release-2026-12-04",
       "file": "SunshineOS_13.4.7.1.9_Release_2026-12-04.iso",
-      "size": 3973021696,
-      "sha256": "220768741a016b1ccea1d23804fd626e44e7dfee4bae000d541678dc6f3a4e4f",
+      "size": 4545554432,
+      "sha256": "1796c24231d2dd2c2cb6ab286dbb2ccc5037e2215ccf4fc60a9e180ccf2a4b87",
       "url": "https://sunshineos-download.sunshineos.workers.dev/",
       "parts": [
         {
-          "url": "https://github.com/tak0dan/SunshineOS/releases/download/v13.4.7.1.9-release-2026-12-04/SunshineOS_13.4.7.1.9_Release_2026-12-04.iso.part1",
+          "url": "https://github.com/tak0dan/SunshineOS/releases/download/v13.4.7.1.9-release-2026-12-04/SunshineOS_13.4.7.1.9_Release_2026-12-04.iso.part01",
           "size": 1992294400
         },
         {
-          "url": "https://github.com/tak0dan/SunshineOS/releases/download/v13.4.7.1.9-release-2026-12-04/SunshineOS_13.4.7.1.9_Release_2026-12-04.iso.part2",
-          "size": 1980727296
+          "url": "https://github.com/tak0dan/SunshineOS/releases/download/v13.4.7.1.9-release-2026-12-04/SunshineOS_13.4.7.1.9_Release_2026-12-04.iso.part02",
+          "size": 1992294400
+        },
+        {
+          "url": "https://github.com/tak0dan/SunshineOS/releases/download/v13.4.7.1.9-release-2026-12-04/SunshineOS_13.4.7.1.9_Release_2026-12-04.iso.part03",
+          "size": 560965632
         }
       ]
     },
