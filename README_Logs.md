@@ -8,4 +8,5 @@
 
 - 2026-12-04: The first hero-sun correction used a lower semicircle and three rays. Screenshot review showed it changed the wrong part of the mark; it was superseded by the mirrored glyph work below.
 
-- 2026-12-04: Corrected the hero glyph animation after review. The sprite pixels in the original glyph upper half are retained, and those pixels are reflected across its horizon to draw the lower half over five seconds. Five seconds after completion, both halves break into outward-moving sparks. The halo is unchanged. Ukrainian page regenerated; inline JavaScript syntax, visual frame preview, and `git diff --check` passed.
+- 2026-12-04: Reverted the custom canvas redraw and timing changes to the original logo animation. Edited only the lower glyph pixels in all intro and loop sprite frames to mirror the original upper half. The upper sprite pixels and animation timing remain unchanged; the halo was untouched. Pixel comparisons confirmed unchanged upper regions and mirrored lower regions. Ukrainian page regenerated; inline JavaScript syntax and `git diff --check` passed.
+
