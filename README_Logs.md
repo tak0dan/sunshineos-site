@@ -12,3 +12,5 @@
 
 
 - 2026-12-04: Added a repeating cycle for only the mirrored lower glyph: wait 10 seconds after the intro finishes, reveal over 1 second, hold 5 seconds, dissolve into moving pixel sparks over 1 second, then wait 10 seconds and repeat. The upper glyph and existing logo animation remain intact; reduced-motion mode shows the complete static glyph. A rendered timing preview confirmed the upper half stays pixel-identical across all phases.
+
+- 2026-12-04: Rolled the hero glyph animation back to its original renderer and sprite sheets from `13aaa9c` after review. Restored the existing intro/loop behavior; retained only the cache-busting version change. Ukrainian page regenerated and inline JavaScript syntax plus `git diff --check` passed.
