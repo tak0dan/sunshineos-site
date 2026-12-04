@@ -6,4 +6,6 @@
 
 - 2026-12-03: Earlier hero animation pass replaced the original horizon sun with a filled disc and eight rays; this was later reverted after review.
 
-- 2026-12-04: Reworked the hero sun after visual review. The sprite original upper half remains untouched; only pixels below the horizon are redrawn as a lower semicircle with three short rays that grow down and outward during the intro. The static fallback uses the same finished shape, and asset cache version was bumped. Ukrainian page regenerated. Inline JavaScript syntax check, Ukrainian generation, and `git diff --check` passed; a local browser screenshot was captured for review. PR publication is pending.
+- 2026-12-04: The first hero-sun correction used a lower semicircle and three rays. Screenshot review showed it changed the wrong part of the mark; it was superseded by the mirrored glyph work below.
+
+- 2026-12-04: Corrected the hero glyph animation after review. The sprite pixels in the original glyph upper half are retained, and those pixels are reflected across its horizon to draw the lower half over five seconds. Five seconds after completion, both halves break into outward-moving sparks. The halo is unchanged. Ukrainian page regenerated; inline JavaScript syntax, visual frame preview, and `git diff --check` passed.
