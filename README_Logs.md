@@ -14,3 +14,5 @@
 - 2026-12-04: Added a repeating cycle for only the mirrored lower glyph: wait 10 seconds after the intro finishes, reveal over 1 second, hold 5 seconds, dissolve into moving pixel sparks over 1 second, then wait 10 seconds and repeat. The upper glyph and existing logo animation remain intact; reduced-motion mode shows the complete static glyph. A rendered timing preview confirmed the upper half stays pixel-identical across all phases.
 
 - 2026-12-04: Rolled the hero glyph animation back to its original renderer and sprite sheets from `13aaa9c` after review. Restored the existing intro/loop behavior; retained only the cache-busting version change. Ukrainian page regenerated and inline JavaScript syntax plus `git diff --check` passed.
+
+- 2026-12-04: Added a SunshineOS Store article and product screenshot to sunshineos-site, with a direct button and linked image to https://tak0dan.github.io/sunshine-store/. Verified the store site returns HTTP 200. Added Ukrainian copy and regenerated `uk/index.html`; inline JavaScript syntax, desktop/mobile visual preview, and `git diff --check` passed.
