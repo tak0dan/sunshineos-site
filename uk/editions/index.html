@@ -176,6 +176,7 @@ kbd{border:1px solid var(--border-strong);padding:2px 6px;font-size:11px;color:v
 @media(min-width:640px){.about h2{font-size:28px}}
 .about p{margin-top:20px;max-width:35.5rem;font-size:15px;line-height:1.625;color:var(--text-secondary);text-wrap:pretty}
 .about h2+p{margin-top:24px}
+.store-cta{margin-top:24px}
 .caret{display:inline-block;width:.5ch;height:1.05em;background:var(--brand);vertical-align:-.15em;margin-left:2px;animation:blink 1.1s steps(1) infinite}
 .quote{max-width:28rem;border:1px solid var(--border-subtle);background:var(--surface);padding:20px;transition:border-color .15s;align-self:center;justify-self:end}
 @media(min-width:1024px){.quote{padding:28px}}
@@ -342,6 +343,9 @@ a.lang{width:auto;padding:0 10px;font:500 13px "JetBrains Mono",ui-monospace,mon
 .bl .mt code{font-size:12px}
 .intro{max-width:46rem;color:var(--text-secondary);font-size:16px;line-height:1.7}
 .intro+.intro{margin-top:12px}
+.ed .mh{margin-top:20px;font-size:16px;font-weight:600}
+.moons{margin:8px 0 0;padding-left:20px;max-width:46rem;color:var(--text-secondary);font-size:14px;line-height:1.7}
+.moons b{color:var(--text)}
 .back{display:inline-block;margin-bottom:24px;color:var(--text-secondary);font-size:14px}
 </style>
 </head>
@@ -403,7 +407,7 @@ a.lang{width:auto;padding:0 10px;font:500 13px "JetBrains Mono",ui-monospace,mon
 (function(){
 "use strict";
 var LANG="uk",D="../../",A="../../assets/";
-var T={download:"Завантажити",sha:"SHA-256",none:"Для цієї збірки ще нічого не опубліковано.",warn:"Це не реліз: вона може ламатися. Не встановлюйте її на комп'ютер, на який покладаєтеся.",main:"Основна збірка",builds:"Версії,",fail:"Не вдалося завантажити список збірок.",gb:" ГБ",mb:" МБ",all:"Усі файли"};
+var T={download:"Завантажити",sha:"SHA-256",none:"Для цієї збірки ще нічого не опубліковано.",warn:"Це не реліз: вона може ламатися. Не встановлюйте її на комп'ютер, на який покладаєтеся.",main:"Основна збірка",moons:"Місяці: позначте потрібні",builds:"Версії,",fail:"Не вдалося завантажити список збірок.",gb:" ГБ",mb:" МБ",all:"Усі файли"};
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function mb(n){return n>1e9?(n/1e9).toFixed(2)+T.gb:Math.round(n/1e6)+T.mb}
@@ -428,13 +432,15 @@ Promise.all([fetch(D+"editions.json",{cache:"no-cache"}).then(function(r){return
     var order={Release:0,Beta:1,Testing:2};list.sort(function(a,b){return order[a.channel]-order[b.channel]});
     var tx=function(o){return o&&(o[LANG]||o.en)||""};
     var shots=(e.screenshots||[]).map(function(s){return '<figure class="shot"><img src="'+esc(D+s.src)+'" alt="'+esc(e.name+": "+tx(s.caption))+'" loading="lazy"><figcaption><b>'+esc(tx(s.caption))+'</b><span>'+esc(e.name)+'</span></figcaption></figure>'}).join("");
+    var moons=(e.moons||[]).length?'<h3 class="mh">'+T.moons+'</h3><ul class="moons">'+e.moons.map(function(m){return '<li><b>'+esc(m.name)+'</b> '+esc(tx(m.text))+'</li>'}).join("")+'</ul>':"";
+    var status=e.status?'<p class="wr">'+esc(tx(e.status))+'</p>':"";
     var builds=list.length?list.map(function(r,i){
       var sz=r.parts.reduce(function(a,p){return a+(p.size||0)},0);
       return '<li><div><strong>'+esc(e.name)+" "+esc(r.version)+'</strong> <span class="chip '+esc(r.channel)+'">'+esc(r.channel)+'</span><div class="mt">'+esc(fd(r.date))+" · "+esc(mb(sz))+" · "+T.sha+' <span title="'+esc(r.sha256)+'">'+esc((r.sha256||"").slice(0,12))+'…</span><br><code>'+esc(r.file)+'</code></div></div>'+
         '<a class="btn '+(i===0?"primary":"secondary")+'" href="'+esc(link(r))+'"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.25 14.75V20.25H3.75V14.75M12 3.75L12 14M8.5 11.5L12 15L15.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>'+T.download+'</a></li>'}).join(""):'<li><span class="mt">'+T.none+'</span></li>';
     var testing=!list.some(function(r){return r.channel==="Release"});
     out+='<section class="ed" id="'+esc(e.name.toLowerCase())+'"><h2>'+esc(e.name)+(e.main?' <span class="chip main">'+T.main+'</span>':"")+'</h2><p class="tg">'+esc(tx(e.tagline))+'</p><p class="ab">'+esc(tx(e.about))+'</p>'+
-      (testing&&list.length?'<p class="wr">'+T.warn+'</p>':"")+(shots?'<div class="shots">'+shots+'</div>':"")+'<ul class="bl">'+builds+'</ul></section>';
+      (testing&&list.length?'<p class="wr">'+T.warn+'</p>':"")+moons+status+(shots?'<div class="shots">'+shots+'</div>':"")+'<ul class="bl">'+builds+'</ul></section>';
   });
   $("#eds").innerHTML=out;
   if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}

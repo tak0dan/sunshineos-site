@@ -3,20 +3,161 @@
     {
       "name": "Sol",
       "main": true,
-      "tagline": {"en": "The main edition. Tested, stable, installable on btrfs or ext4.", "uk": "Основна збірка. Перевірена, стабільна, встановлюється на btrfs або ext4."},
-      "about": {"en": "Arch Linux with KDE Plasma and the Sunshine tools, snapshots and the Hyprland desktop. This is the one to install on your own computer.", "uk": "Arch Linux з KDE Plasma, інструментами Sunshine, знімками системи та стільницею Hyprland. Це та збірка, яку варто ставити на власний комп'ютер."},
+      "tagline": {
+        "en": "The main edition. Tested, stable, installable on btrfs or ext4.",
+        "uk": "Основна збірка. Перевірена, стабільна, встановлюється на btrfs або ext4."
+      },
+      "about": {
+        "en": "Arch Linux with KDE Plasma and the Sunshine tools, snapshots and the Hyprland desktop. This is the one to install on your own computer.",
+        "uk": "Arch Linux з KDE Plasma, інструментами Sunshine, знімками системи та стільницею Hyprland. Це та збірка, яку варто ставити на власний комп'ютер."
+      },
       "screenshots": [
-        {"src": "assets/desktop.jpg", "caption": {"en": "Desktop wallpaper", "uk": "Шпалери стільниці"}},
-        {"src": "assets/login.jpg", "caption": {"en": "Login wallpaper", "uk": "Шпалери входу"}}
+        {
+          "src": "assets/desktop.jpg",
+          "caption": {
+            "en": "Desktop wallpaper",
+            "uk": "Шпалери стільниці"
+          }
+        },
+        {
+          "src": "assets/login.jpg",
+          "caption": {
+            "en": "Login wallpaper",
+            "uk": "Шпалери входу"
+          }
+        }
       ]
     },
     {
       "name": "Sirius",
-      "tagline": {"en": "The declarative branch: packages and services described in one place. Still being tested.", "uk": "Декларативна гілка: пакунки та служби описуються в одному місці. Ще тестується."},
-      "about": {"en": "Everything of Sol, plus the Nix package manager (service enabled), the Sunshine Store running on UNI (pacman, AUR, Flatpak, AppImage in your own order of preference) and an automatic NixOS entry in the GRUB menu. It can still break: do not install it on a machine you rely on.", "uk": "Усе, що є в Sol, плюс менеджер пакунків Nix (служба ввімкнена), Sunshine Store на основі UNI (pacman, AUR, Flatpak, AppImage у вашому порядку пріоритету) та автоматичний пункт NixOS у меню GRUB. Вона ще може ламатися: не встановлюйте її на комп'ютер, на який покладаєтеся."},
+      "tagline": {
+        "en": "The declarative branch: packages and services described in one place. Still being tested.",
+        "uk": "Декларативна гілка: пакунки та служби описуються в одному місці. Ще тестується."
+      },
+      "about": {
+        "en": "Everything of Sol, plus the Nix package manager (service enabled), the Sunshine Store running on UNI (pacman, AUR, Flatpak, AppImage in your own order of preference) and an automatic NixOS entry in the GRUB menu. It can still break: do not install it on a machine you rely on.",
+        "uk": "Усе, що є в Sol, плюс менеджер пакунків Nix (служба ввімкнена), Sunshine Store на основі UNI (pacman, AUR, Flatpak, AppImage у вашому порядку пріоритету) та автоматичний пункт NixOS у меню GRUB. Вона ще може ламатися: не встановлюйте її на комп'ютер, на який покладаєтеся."
+      },
       "screenshots": [
-        {"src": "assets/sirius-desktop.jpg", "caption": {"en": "Live session: the Welcome window", "uk": "Живий сеанс: вікно привітання"}}
+        {
+          "src": "assets/sirius-desktop.jpg",
+          "caption": {
+            "en": "Live session: the Welcome window",
+            "uk": "Живий сеанс: вікно привітання"
+          }
+        }
       ]
+    },
+    {
+      "name": "Betelgeuse",
+      "tagline": {
+        "en": "A SteamOS-style system in the Sunshine look, tailored with moons.",
+        "uk": "Система в стилі SteamOS у візуальному стилі Sunshine, яку налаштовують місяцями."
+      },
+      "about": {
+        "en": "A read-only /usr, snapshot rollback, one-click factory reset and the Steam Console session. Then tick the moons that orbit it: any combination of work, gaming, development, content creation, study, media centre and homelab.",
+        "uk": "Лише для читання /usr, відкат до знімків, скидання до заводських налаштувань одним кліком і сеанс Steam Console. Далі позначте «місяці», що обертаються навколо неї: будь-яка комбінація роботи, ігор, розробки, створення контенту, навчання, медіацентру та домашньої лабораторії."
+      },
+      "status": {
+        "en": "In the installer. No ISO of its own yet: pick it on the star map when you install.",
+        "uk": "В інсталяторі. Окремого ISO ще немає: оберіть її на зоряній мапі під час встановлення."
+      },
+      "moons": [
+        {
+          "name": "Luna",
+          "text": {
+            "en": "Work and office: printing and discovery services, office file types open in LibreOffice.",
+            "uk": "Робота й офіс: друк і виявлення пристроїв, офісні файли відкриваються в LibreOffice."
+          }
+        },
+        {
+          "name": "Io",
+          "text": {
+            "en": "Gaming: limits and kernel settings for games, Gamemode and MangoHud defaults.",
+            "uk": "Ігри: обмеження й параметри ядра для ігор, типові налаштування Gamemode і MangoHud."
+          }
+        },
+        {
+          "name": "Titan",
+          "text": {
+            "en": "Development: file-watcher limits, shell defaults, git defaults.",
+            "uk": "Розробка: ліміти стеження за файлами, типові налаштування оболонки та git."
+          }
+        },
+        {
+          "name": "Europa",
+          "text": {
+            "en": "Content creation: real-time audio limits, low-latency PipeWire, shader caches.",
+            "uk": "Створення контенту: ліміти для аудіо реального часу, PipeWire з малою затримкою, кеші шейдерів."
+          }
+        },
+        {
+          "name": "Ganymede",
+          "text": {
+            "en": "Study: night light, break reminders, offline documentation index.",
+            "uk": "Навчання: нічний режим, нагадування про перерви, індекс офлайн-документації."
+          }
+        },
+        {
+          "name": "Triton",
+          "text": {
+            "en": "Media centre: HDMI-CEC and remote access rules, a fullscreen Media Centre session.",
+            "uk": "Медіацентр: правила для HDMI-CEC і пультів, повноекранний сеанс Media Centre."
+          }
+        },
+        {
+          "name": "Antares",
+          "text": {
+            "en": "Homelab and cloud: forwarding and container settings, Cockpit, firewall profiles for Jellyfin, Nextcloud and WireGuard.",
+            "uk": "Домашня лабораторія та хмара: пересилання та налаштування контейнерів, Cockpit, профілі брандмауера для Jellyfin, Nextcloud і WireGuard."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Capella",
+      "tagline": {
+        "en": "A strong development setup, ready on the first boot.",
+        "uk": "Потужне середовище розробки, готове з першого запуску."
+      },
+      "about": {
+        "en": "The sunshine-dev command scaffolds projects for Python, Node, Rust, Go, C and the web (direnv, mise, just, pre-commit, devcontainer), checks the machine, runs a local container cluster and tunes the system for builds: file watchers, ccache, sccache, mold. Editors come with a tuned Neovim and a VSCodium extension list.",
+        "uk": "Команда sunshine-dev створює проєкти для Python, Node, Rust, Go, C та вебу (direnv, mise, just, pre-commit, devcontainer), перевіряє комп'ютер, запускає локальний кластер контейнерів і налаштовує систему для збірки: стеження за файлами, ccache, sccache, mold. До редакторів входять налаштований Neovim і список розширень VSCodium."
+      },
+      "status": {
+        "en": "In the installer. No ISO of its own yet: pick it on the star map when you install.",
+        "uk": "В інсталяторі. Окремого ISO ще немає: оберіть її на зоряній мапі під час встановлення."
+      }
+    },
+    {
+      "name": "Polaris",
+      "tagline": {
+        "en": "Privacy-hardened: AthenaOS-style XFCE, a strict firewall and Tor.",
+        "uk": "З посиленою приватністю: XFCE в стилі AthenaOS, суворий брандмауер і Tor."
+      },
+      "about": {
+        "en": "XFCE with ASCII wallpapers and pentest tools. In private mode every connection goes through Tor with a kill switch, bridges (obfs4, snowflake, webtunnel) can be picked, and a lab mode opens the local network on purpose. It is privacy-hardened, not anonymous: it does not replace Tails.",
+        "uk": "XFCE з ASCII-шпалерами та інструментами для тестування на проникнення. У приватному режимі кожне з'єднання йде через Tor з аварійним вимкненням, можна обрати мости (obfs4, snowflake, webtunnel), а лабораторний режим свідомо відкриває локальну мережу. Це посилена приватність, а не анонімність: вона не замінює Tails."
+      },
+      "status": {
+        "en": "In the installer. No ISO of its own yet: pick it on the star map when you install.",
+        "uk": "В інсталяторі. Окремого ISO ще немає: оберіть її на зоряній мапі під час встановлення."
+      }
+    },
+    {
+      "name": "Canopus",
+      "tagline": {
+        "en": "For the people who build Sunshine OS.",
+        "uk": "Для тих, хто будує Sunshine OS."
+      },
+      "about": {
+        "en": "The sunshine-hack command clones the project repositories, builds the Docker builder image, runs the test suites, builds an ISO, boots it in a virtual machine with UEFI and prints the release checklist. It shares its development setup with Capella.",
+        "uk": "Команда sunshine-hack клонує репозиторії проєкту, збирає образ Docker для збірки, запускає набори тестів, будує ISO, запускає його у віртуальній машині з UEFI та показує перелік дій для релізу. Середовище розробки спільне з Capella."
+      },
+      "status": {
+        "en": "In the installer. No ISO of its own yet: pick it on the star map when you install.",
+        "uk": "В інсталяторі. Окремого ISO ще немає: оберіть її на зоряній мапі під час встановлення."
+      }
     }
   ]
 }
