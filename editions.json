@@ -25,6 +25,13 @@
             "en": "Login wallpaper",
             "uk": "Шпалери входу"
           }
+        },
+        {
+          "src": "assets/suns/sol-map.jpg",
+          "caption": {
+            "en": "Sol on the star map",
+            "uk": "Sol на зоряній мапі"
+          }
         }
       ]
     },
@@ -44,6 +51,20 @@
           "caption": {
             "en": "Live session: the Welcome window",
             "uk": "Живий сеанс: вікно привітання"
+          }
+        },
+        {
+          "src": "assets/suns/sirius-map.jpg",
+          "caption": {
+            "en": "Sirius on the star map",
+            "uk": "Sirius на зоряній мапі"
+          }
+        },
+        {
+          "src": "assets/suns/sirius.jpg",
+          "caption": {
+            "en": "Sirius wallpaper",
+            "uk": "Шпалери Sirius"
           }
         }
       ]
@@ -112,6 +133,29 @@
             "uk": "Домашня лабораторія та хмара: пересилання та налаштування контейнерів, Cockpit, профілі брандмауера для Jellyfin, Nextcloud і WireGuard."
           }
         }
+      ],
+      "screenshots": [
+        {
+          "src": "assets/suns/betelgeuse-map.jpg",
+          "caption": {
+            "en": "Betelgeuse on the star map",
+            "uk": "Betelgeuse на зоряній мапі"
+          }
+        },
+        {
+          "src": "assets/suns/betelgeuse-moons.jpg",
+          "caption": {
+            "en": "Two moons ticked: they orbit the sun",
+            "uk": "Два позначені місяці обертаються навколо сонця"
+          }
+        },
+        {
+          "src": "assets/suns/betelgeuse.jpg",
+          "caption": {
+            "en": "Betelgeuse wallpaper",
+            "uk": "Шпалери Betelgeuse"
+          }
+        }
       ]
     },
     {
@@ -127,7 +171,23 @@
       "status": {
         "en": "Pick it on the star map when you install.",
         "uk": "Оберіть її на зоряній мапі під час встановлення."
-      }
+      },
+      "screenshots": [
+        {
+          "src": "assets/suns/capella-map.jpg",
+          "caption": {
+            "en": "Capella on the star map",
+            "uk": "Capella на зоряній мапі"
+          }
+        },
+        {
+          "src": "assets/suns/capella.jpg",
+          "caption": {
+            "en": "Capella wallpaper",
+            "uk": "Шпалери Capella"
+          }
+        }
+      ]
     },
     {
       "name": "Polaris",
@@ -142,7 +202,23 @@
       "status": {
         "en": "Pick it on the star map when you install.",
         "uk": "Оберіть її на зоряній мапі під час встановлення."
-      }
+      },
+      "screenshots": [
+        {
+          "src": "assets/suns/polaris-map.jpg",
+          "caption": {
+            "en": "Polaris on the star map",
+            "uk": "Polaris на зоряній мапі"
+          }
+        },
+        {
+          "src": "assets/suns/polaris.jpg",
+          "caption": {
+            "en": "Polaris wallpaper",
+            "uk": "Шпалери Polaris"
+          }
+        }
+      ]
     },
     {
       "name": "Canopus",
@@ -157,7 +233,23 @@
       "status": {
         "en": "Pick it on the star map when you install.",
         "uk": "Оберіть її на зоряній мапі під час встановлення."
-      }
+      },
+      "screenshots": [
+        {
+          "src": "assets/suns/canopus-map.jpg",
+          "caption": {
+            "en": "Canopus on the star map",
+            "uk": "Canopus на зоряній мапі"
+          }
+        },
+        {
+          "src": "assets/suns/canopus.jpg",
+          "caption": {
+            "en": "Canopus wallpaper",
+            "uk": "Шпалери Canopus"
+          }
+        }
+      ]
     }
   ]
 }
