@@ -407,7 +407,7 @@ a.lang{width:auto;padding:0 10px;font:500 13px "JetBrains Mono",ui-monospace,mon
 (function(){
 "use strict";
 var LANG="en",D="../",A="../assets/";
-var T={download:"Download",sha:"SHA-256",none:"No build of this edition has been published yet.",warn:"Not a release: it can break. Do not install it on a machine you rely on.",main:"Main edition",moons:"Moons: tick the ones you want",builds:"Builds,",fail:"The list of editions could not be loaded.",gb:" GB",mb:" MB",all:"All files"};
+var T={download:"Download",sha:"SHA-256",warn:"Not a release: it can break. Do not install it on a machine you rely on.",main:"Main edition",moons:"Moons: tick the ones you want",builds:"Builds,",fail:"The list of editions could not be loaded.",gb:" GB",mb:" MB",all:"All files"};
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function mb(n){return n>1e9?(n/1e9).toFixed(2)+T.gb:Math.round(n/1e6)+T.mb}
@@ -437,10 +437,10 @@ Promise.all([fetch(D+"editions.json",{cache:"no-cache"}).then(function(r){return
     var builds=list.length?list.map(function(r,i){
       var sz=r.parts.reduce(function(a,p){return a+(p.size||0)},0);
       return '<li><div><strong>'+esc(e.name)+" "+esc(r.version)+'</strong> <span class="chip '+esc(r.channel)+'">'+esc(r.channel)+'</span><div class="mt">'+esc(fd(r.date))+" · "+esc(mb(sz))+" · "+T.sha+' <span title="'+esc(r.sha256)+'">'+esc((r.sha256||"").slice(0,12))+'…</span><br><code>'+esc(r.file)+'</code></div></div>'+
-        '<a class="btn '+(i===0?"primary":"secondary")+'" href="'+esc(link(r))+'"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.25 14.75V20.25H3.75V14.75M12 3.75L12 14M8.5 11.5L12 15L15.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>'+T.download+'</a></li>'}).join(""):'<li><span class="mt">'+T.none+'</span></li>';
+        '<a class="btn '+(i===0?"primary":"secondary")+'" href="'+esc(link(r))+'"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.25 14.75V20.25H3.75V14.75M12 3.75L12 14M8.5 11.5L12 15L15.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>'+T.download+'</a></li>'}).join(""):"";
     var testing=!list.some(function(r){return r.channel==="Release"});
     out+='<section class="ed" id="'+esc(e.name.toLowerCase())+'"><h2>'+esc(e.name)+(e.main?' <span class="chip main">'+T.main+'</span>':"")+'</h2><p class="tg">'+esc(tx(e.tagline))+'</p><p class="ab">'+esc(tx(e.about))+'</p>'+
-      (testing&&list.length?'<p class="wr">'+T.warn+'</p>':"")+moons+status+(shots?'<div class="shots">'+shots+'</div>':"")+'<ul class="bl">'+builds+'</ul></section>';
+      (testing&&list.length?'<p class="wr">'+T.warn+'</p>':"")+moons+status+(shots?'<div class="shots">'+shots+'</div>':"")+(builds?'<ul class="bl">'+builds+'</ul>':"")+'</section>';
   });
   $("#eds").innerHTML=out;
   if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}

@@ -10,13 +10,13 @@ root = pathlib.Path(__file__).resolve().parent.parent
 L = {
  "en": {"title": "All editions", "intro": "Sunshine OS comes in editions. An edition is a line of the distribution; the channel says how finished a build is.",
         "chan": "<b>Release</b> is tested and safe to install. <b>Beta</b> is close to release and open for testing. <b>Testing</b> is experimental and can break.",
-        "main": "Main edition", "moons": "Moons: tick the ones you want", "download": "Download", "sha": "SHA-256", "builds": "Builds", "none": "No build of this edition has been published yet.",
+        "main": "Main edition", "moons": "Moons: tick the ones you want", "download": "Download", "sha": "SHA-256", "builds": "Builds",
         "warn": "Not a release: it can break. Do not install it on a machine you rely on.", "back": "Back to the main page", "load": "Loading the editions…",
         "fail": "The list of editions could not be loaded.", "all": "All files", "desc": "All editions of Sunshine OS with screenshots and downloads.", "x": "GB", "mb": "MB",
         "lang": "uk", "home": "../", "assets": "../assets/", "data": "../", "switch": "../uk/editions/", "nav_end": "Install"},
  "uk": {"title": "Усі збірки", "intro": "Sunshine OS має кілька збірок. Збірка — це окрема гілка дистрибутива; канал показує, наскільки готова конкретна версія.",
         "chan": "<b>Release</b> — перевірена, її безпечно встановлювати. <b>Beta</b> — близька до релізу, відкрита для тестування. <b>Testing</b> — експериментальна й може ламатися.",
-        "main": "Основна збірка", "moons": "Місяці: позначте потрібні", "download": "Завантажити", "sha": "SHA-256", "builds": "Версії", "none": "Для цієї збірки ще нічого не опубліковано.",
+        "main": "Основна збірка", "moons": "Місяці: позначте потрібні", "download": "Завантажити", "sha": "SHA-256", "builds": "Версії",
         "warn": "Це не реліз: вона може ламатися. Не встановлюйте її на комп'ютер, на який покладаєтеся.", "back": "На головну сторінку", "load": "Завантажуємо збірки…",
         "fail": "Не вдалося завантажити список збірок.", "all": "Усі файли", "desc": "Усі збірки Sunshine OS зі знімками екрана й завантаженнями.", "x": "ГБ", "mb": "МБ",
         "lang": "en", "home": "../", "assets": "../../assets/", "data": "../../", "switch": "../../editions/", "nav_end": "Встановити"},
@@ -92,7 +92,7 @@ def build(code):
 (function(){{
 "use strict";
 var LANG="{code}",D="{t["data"]}",A="{t["assets"]}";
-var T={{download:"{t["download"]}",sha:"{t["sha"]}",none:"{t["none"]}",warn:"{t["warn"]}",main:"{t["main"]}",moons:"{t["moons"]}",builds:"{t["builds"]},",fail:"{t["fail"]}",gb:" {t["x"]}",mb:" {t["mb"]}",all:"{t["all"]}"}};
+var T={{download:"{t["download"]}",sha:"{t["sha"]}",warn:"{t["warn"]}",main:"{t["main"]}",moons:"{t["moons"]}",builds:"{t["builds"]},",fail:"{t["fail"]}",gb:" {t["x"]}",mb:" {t["mb"]}",all:"{t["all"]}"}};
 var $=function(s){{return document.querySelector(s)}},$$=function(s){{return Array.prototype.slice.call(document.querySelectorAll(s))}};
 function esc(s){{return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}}
 function mb(n){{return n>1e9?(n/1e9).toFixed(2)+T.gb:Math.round(n/1e6)+T.mb}}
@@ -122,10 +122,10 @@ Promise.all([fetch(D+"editions.json",{{cache:"no-cache"}}).then(function(r){{ret
     var builds=list.length?list.map(function(r,i){{
       var sz=r.parts.reduce(function(a,p){{return a+(p.size||0)}},0);
       return '<li><div><strong>'+esc(e.name)+" "+esc(r.version)+'</strong> <span class="chip '+esc(r.channel)+'">'+esc(r.channel)+'</span><div class="mt">'+esc(fd(r.date))+" · "+esc(mb(sz))+" · "+T.sha+' <span title="'+esc(r.sha256)+'">'+esc((r.sha256||"").slice(0,12))+'…</span><br><code>'+esc(r.file)+'</code></div></div>'+
-        '<a class="btn '+(i===0?"primary":"secondary")+'" href="'+esc(link(r))+'"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.25 14.75V20.25H3.75V14.75M12 3.75L12 14M8.5 11.5L12 15L15.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>'+T.download+'</a></li>'}}).join(""):'<li><span class="mt">'+T.none+'</span></li>';
+        '<a class="btn '+(i===0?"primary":"secondary")+'" href="'+esc(link(r))+'"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.25 14.75V20.25H3.75V14.75M12 3.75L12 14M8.5 11.5L12 15L15.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>'+T.download+'</a></li>'}}).join(""):"";
     var testing=!list.some(function(r){{return r.channel==="Release"}});
     out+='<section class="ed" id="'+esc(e.name.toLowerCase())+'"><h2>'+esc(e.name)+(e.main?' <span class="chip main">'+T.main+'</span>':"")+'</h2><p class="tg">'+esc(tx(e.tagline))+'</p><p class="ab">'+esc(tx(e.about))+'</p>'+
-      (testing&&list.length?'<p class="wr">'+T.warn+'</p>':"")+moons+status+(shots?'<div class="shots">'+shots+'</div>':"")+'<ul class="bl">'+builds+'</ul></section>';
+      (testing&&list.length?'<p class="wr">'+T.warn+'</p>':"")+moons+status+(shots?'<div class="shots">'+shots+'</div>':"")+(builds?'<ul class="bl">'+builds+'</ul>':"")+'</section>';
   }});
   $("#eds").innerHTML=out;
   if(location.hash){{var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}}
