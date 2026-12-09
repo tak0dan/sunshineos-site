@@ -35,7 +35,7 @@ ARTICLE = {
      ("Antares", "Homelab and cloud. Forwarding and container settings, Cockpit, and firewall profiles for Jellyfin, Nextcloud and WireGuard that describe ports without opening any.")],
     "after": "The moons are independent of each other. A gaming and study machine is Io and Ganymede; a workstation that also streams to the living room is Luna, Europa and Triton."}],
   "status_h": "Where things stand",
-  "status": "Sol is released. Sirius is available for testing. Betelgeuse and its moons are built and tested as packages, but have not yet been installed end to end in a virtual machine, so treat them as a preview. Three more suns are on the map: Capella (a strong developer setup), Polaris (privacy-hardened, with Tor) and Canopus (for the people who build Sunshine OS).",
+  "status": "Sol is released. Sirius is available for testing. Betelgeuse and its moons are built and tested as packages, but have not yet been installed end to end in a virtual machine, so treat them as a preview. Three more suns are on the map: Capella (a strong developer setup), Polaris (privacy-hardened, with Tor) and Canopus (for the people who build Sunshine OS). The wallpapers and logos of all the suns are in <a href=\"https://github.com/tak0dan/sunshineos-wallpapers\">their own repository</a>.",
  },
  "uk": {
   "lead": "Коли ви встановлюєте Sunshine OS, інсталятор показує небо. Кожна зірка на ньому — це збірка, а та, на яку ви клацнете, стає вашим Сонцем. У Сонця можуть бути місяці: невеликі необов'язкові набори налаштувань, що обертаються навколо нього. Ця стаття — про три з них: Sol, Sirius і Betelgeuse.",
@@ -59,7 +59,7 @@ ARTICLE = {
      ("Antares", "Домашня лабораторія й хмара. Налаштування пересилання та контейнерів, Cockpit і профілі брандмауера для Jellyfin, Nextcloud та WireGuard, що описують порти, не відкриваючи жодного.")],
     "after": "Місяці не залежать один від одного. Комп'ютер для ігор і навчання — це Io та Ganymede; робоча станція, що ще й транслює у вітальню, — Luna, Europa та Triton."}],
   "status_h": "Як зараз справи",
-  "status": "Sol випущена. Sirius доступна для тестування. Betelgeuse та її місяці зібрані й перевірені як пакунки, але ще не встановлювалися повністю у віртуальній машині, тож вважайте їх попереднім переглядом. На мапі є ще три Сонця: Capella (потужне середовище розробки), Polaris (з посиленою приватністю, з Tor) і Canopus (для тих, хто будує Sunshine OS).",
+  "status": "Sol випущена. Sirius доступна для тестування. Betelgeuse та її місяці зібрані й перевірені як пакунки, але ще не встановлювалися повністю у віртуальній машині, тож вважайте їх попереднім переглядом. На мапі є ще три Сонця: Capella (потужне середовище розробки), Polaris (з посиленою приватністю, з Tor) і Canopus (для тих, хто будує Sunshine OS). Шпалери й логотипи всіх Сонць зібрані в <a href=\"https://github.com/tak0dan/sunshineos-wallpapers\">окремому репозиторії</a>.",
  },
 }
 
