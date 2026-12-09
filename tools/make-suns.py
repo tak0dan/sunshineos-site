@@ -73,7 +73,7 @@ def build(code):
     themescript = re.search(r"<script>\ntry\{var t=localStorage.*?</script>", src, re.S).group(0)
     def fix(h):
         h = re.sub(r'(href|src)="(?:\.\./)?assets/', lambda m: '%s="%s' % (m.group(1), t["assets"]), h)
-        h = h.replace('href="#', 'href="../#')
+        h = h.replace('href="suns/"', 'href="./"').replace('href="#', 'href="../#')
         h = h.replace('class="nav" id="nav"', 'class="nav solid" id="nav"')
         h = h.replace('href="uk/" hreflang="uk"', 'href="%s" hreflang="uk"' % t["switch"]) if code == "en" else h.replace('href="../" hreflang="en"', 'href="%s" hreflang="en"' % t["switch"])
         return h
