@@ -7,14 +7,14 @@ root = pathlib.Path(__file__).resolve().parent.parent
 
 UI = {
  "en": {"lang": "en", "title": "The suns of Sunshine OS", "desc": "Sol, Sirius, Betelgeuse and its moons: the editions of Sunshine OS you choose on the star map.",
-        "back": "Back to the main page", "all": "All editions and downloads", "home": "../", "assets": "../assets/", "editions": "../editions/", "switch": "../uk/suns/", "moons": "Moons"},
+        "back": "Back to the main page", "all": "All editions and downloads", "home": "../", "assets": "../assets/", "editions": "../editions/", "switch": "../uk/suns/", "moons": "Moons", "cap_map": "On the star map", "cap_logo": "The logo", "cap_wall": "Wallpaper"},
  "uk": {"lang": "uk", "title": "Сонця Sunshine OS", "desc": "Sol, Sirius, Betelgeuse та її місяці: збірки Sunshine OS, які ви обираєте на зоряній мапі.",
-        "back": "На головну сторінку", "all": "Усі збірки та завантаження", "home": "../", "assets": "../../assets/", "editions": "../editions/", "switch": "../../suns/", "moons": "Місяці"},
+        "back": "На головну сторінку", "all": "Усі збірки та завантаження", "home": "../", "assets": "../../assets/", "editions": "../editions/", "switch": "../../suns/", "moons": "Місяці", "cap_map": "На зоряній мапі", "cap_logo": "Логотип", "cap_wall": "Шпалери"},
 }
 
 ARTICLE = {
  "en": {
-  "lead": "When you install Sunshine OS, the installer shows a sky. Every star on it is an edition, and the one you click becomes your Sun. A sun can have moons: small, optional sets of choices that orbit it. This article is about three of them: Sol, Sirius and Betelgeuse.",
+  "lead": "When you install Sunshine OS, the installer shows a sky. Every star on it is an edition, and the one you click becomes your Sun. A sun can have moons: small, optional sets of choices that orbit it. There are six suns. Sol, Sirius and Betelgeuse come first, and Betelgeuse has seven moons; Capella, Polaris and Canopus follow. Each has its own logo and wallpapers.",
   "suns": [
    {"id": "sol", "name": "Sol", "tag": "The main edition",
     "body": ["Sol is the Sunshine OS most people should install. It is Arch Linux with KDE Plasma and the Hyprland desktop, the Sunshine tools, Btrfs snapshots with restore points, and the Sunshine Store. It is the edition that gets tested the most and the only one released on the Release channel today.",
@@ -35,10 +35,10 @@ ARTICLE = {
      ("Antares", "Homelab and cloud. Forwarding and container settings, Cockpit, and firewall profiles for Jellyfin, Nextcloud and WireGuard that describe ports without opening any.")],
     "after": "The moons are independent of each other. A gaming and study machine is Io and Ganymede; a workstation that also streams to the living room is Luna, Europa and Triton."}],
   "status_h": "Where things stand",
-  "status": "Sol is released. Sirius is available for testing. Betelgeuse and its moons are built and tested as packages, but have not yet been installed end to end in a virtual machine, so treat them as a preview. Three more suns are on the map: Capella (a strong developer setup), Polaris (privacy-hardened, with Tor) and Canopus (for the people who build Sunshine OS). The wallpapers and logos of all the suns are in <a href=\"https://github.com/tak0dan/sunshineos-wallpapers\">their own repository</a>.",
+  "status": "Sol is released. Sirius is available for testing. Betelgeuse and its moons are built and tested as packages, but have not yet been installed end to end in a virtual machine, so treat them as a preview. Capella, Polaris and Canopus are built the same way and are not released yet. The wallpapers and logos of all the suns are in <a href=\"https://github.com/tak0dan/sunshineos-wallpapers\">their own repository</a>.",
  },
  "uk": {
-  "lead": "Коли ви встановлюєте Sunshine OS, інсталятор показує небо. Кожна зірка на ньому — це збірка, а та, на яку ви клацнете, стає вашим Сонцем. У Сонця можуть бути місяці: невеликі необов'язкові набори налаштувань, що обертаються навколо нього. Ця стаття — про три з них: Sol, Sirius і Betelgeuse.",
+  "lead": "Коли ви встановлюєте Sunshine OS, інсталятор показує небо. Кожна зірка на ньому — це збірка, а та, на яку ви клацнете, стає вашим Сонцем. У Сонця можуть бути місяці: невеликі необов'язкові набори налаштувань, що обертаються навколо нього. Сонць шість. Спершу Sol, Sirius і Betelgeuse (у Betelgeuse сім місяців), далі Capella, Polaris і Canopus. У кожного свій логотип і шпалери.",
   "suns": [
    {"id": "sol", "name": "Sol", "tag": "Основна збірка",
     "body": ["Sol — це Sunshine OS, яку варто ставити більшості людей. Це Arch Linux з KDE Plasma та стільницею Hyprland, інструментами Sunshine, знімками Btrfs із точками відновлення та Sunshine Store. Це найпройденіша тестуванням збірка й наразі єдина, випущена в каналі Release.",
@@ -59,12 +59,43 @@ ARTICLE = {
      ("Antares", "Домашня лабораторія й хмара. Налаштування пересилання та контейнерів, Cockpit і профілі брандмауера для Jellyfin, Nextcloud та WireGuard, що описують порти, не відкриваючи жодного.")],
     "after": "Місяці не залежать один від одного. Комп'ютер для ігор і навчання — це Io та Ganymede; робоча станція, що ще й транслює у вітальню, — Luna, Europa та Triton."}],
   "status_h": "Як зараз справи",
-  "status": "Sol випущена. Sirius доступна для тестування. Betelgeuse та її місяці зібрані й перевірені як пакунки, але ще не встановлювалися повністю у віртуальній машині, тож вважайте їх попереднім переглядом. На мапі є ще три Сонця: Capella (потужне середовище розробки), Polaris (з посиленою приватністю, з Tor) і Canopus (для тих, хто будує Sunshine OS). Шпалери й логотипи всіх Сонць зібрані в <a href=\"https://github.com/tak0dan/sunshineos-wallpapers\">окремому репозиторії</a>.",
+  "status": "Sol випущена. Sirius доступна для тестування. Betelgeuse та її місяці зібрані й перевірені як пакунки, але ще не встановлювалися повністю у віртуальній машині, тож вважайте їх попереднім переглядом. Capella, Polaris і Canopus зібрані так само й ще не випущені. Шпалери й логотипи всіх Сонць зібрані в <a href=\"https://github.com/tak0dan/sunshineos-wallpapers\">окремому репозиторії</a>.",
  },
 }
 
+EXTRA = {
+ "en": [
+  {"id": "capella", "name": "Capella", "tag": "A workshop for people who build things",
+   "body": ["Capella is a strong developer setup that is ready after the first start. Editors, containers, language tooling and automation are installed together, so you do not spend the first evening assembling them.",
+            "The editors and Git tools are Neovim, VSCodium, Helix, lazygit and the GitHub CLI. Containers come as Docker, Podman and Distrobox, with Kubernetes tools next to them. The Rust, Go, Node.js and Python toolchains come with uv and mise to manage versions. Compilers use build caches (ccache and sccache) and the fast mold linker, so rebuilding is quick. Automation is Ansible, OpenTofu, just and pre-commit.",
+            "Capella is not released yet. The desktop applications it adds are Neovim, VSCodium, GitHub Desktop, Alacritty and Claude."]},
+  {"id": "polaris", "name": "Polaris", "tag": "Privacy-hardened, with a pentest lab",
+   "body": ["Polaris is a privacy-hardened XFCE desktop with security tools already installed, dressed in ASCII wallpapers. The firewall (nftables) blocks everything by default. Traffic can be sent through Tor, with bridge selection and a kill switch that cuts the network if Tor goes away.",
+            "The tools are the usual ones for testing: Nmap, Wireshark, Metasploit and Ghidra, among others, and BlackArch can be set up from the Store. A lab mode opens the local network when you want to test on purpose, and closes it again when you are done; every change can be rolled back.",
+            "The Tor routing, the kill switch and the lab mode were tested in a container with real network behaviour. The bridges and the XFCE look are still untested, so treat Polaris as a preview."]},
+  {"id": "canopus", "name": "Canopus", "tag": "For the people who build Sunshine OS",
+   "body": ["Canopus is the image for the developers of Sunshine OS itself. One checkout builds the ISO, the Docker builder image, the WSL image and the store package; the command is <code>sunshine-hack</code>.",
+            "Every part of the system is a component that can be swapped for another: a changed app catalogue, a new <code>sunshine-update</code>, other Calamares branding. The local choices live in one git-ignored file, and the tracked files are never edited. A virtual machine boots the unpacked filesystem directly (QEMU with virtiofs), so the loop is: edit, sync, boot in seconds, with no ISO to compress.",
+            "It brings Docker, QEMU/KVM with OVMF, libvirt and Wine for test rigs, and the packaging and check tools: devtools, namcap, ShellCheck, shfmt, pytest, ruff and mypy. The VM tooling is built and tested with stubs; it has not yet been run against real QEMU."]},
+ ],
+ "uk": [
+  {"id": "capella", "name": "Capella", "tag": "Майстерня для тих, хто будує",
+   "body": ["Capella — це потужне середовище розробника, готове після першого запуску. Редактори, контейнери, інструменти мов і автоматизація встановлюються разом, тож перший вечір не йде на їх збирання.",
+            "Редактори та інструменти Git: Neovim, VSCodium, Helix, lazygit і GitHub CLI. Контейнери — Docker, Podman і Distrobox, поруч — інструменти Kubernetes. Набори інструментів Rust, Go, Node.js і Python йдуть з uv та mise для керування версіями. Компілятори використовують кеші збірки (ccache і sccache) та швидкий компонувальник mold, тож перебудова швидка. Автоматизація — Ansible, OpenTofu, just і pre-commit.",
+            "Capella ще не випущена. Графічні програми, які вона додає, — Neovim, VSCodium, GitHub Desktop, Alacritty і Claude."]},
+  {"id": "polaris", "name": "Polaris", "tag": "З посиленою приватністю та лабораторією для тестів",
+   "body": ["Polaris — це XFCE з посиленою приватністю та вже встановленими інструментами безпеки, у ASCII-шпалерах. Брандмауер (nftables) за замовчуванням блокує все. Трафік можна пустити через Tor, з вибором мостів і вимикачем, що відрізає мережу, якщо Tor зникає.",
+            "Інструменти — звичні для тестування: Nmap, Wireshark, Metasploit, Ghidra та інші, а BlackArch можна налаштувати зі Store. Режим лабораторії відкриває локальну мережу, коли ви тестуєте навмисно, і закриває її після; кожну зміну можна відкотити.",
+            "Маршрутизацію через Tor, вимикач і режим лабораторії перевірено в контейнері зі справжньою мережею. Мости та вигляд XFCE ще не перевірені, тож вважайте Polaris попереднім переглядом."]},
+  {"id": "canopus", "name": "Canopus", "tag": "Для тих, хто будує Sunshine OS",
+   "body": ["Canopus — образ для розробників самої Sunshine OS. З одного репозиторію збираються ISO, образ Docker-збирача, образ WSL і пакунок Store; команда — <code>sunshine-hack</code>.",
+            "Кожна частина системи — компонент, який можна замінити іншим: змінений каталог програм, новий <code>sunshine-update</code>, інше оформлення Calamares. Локальний вибір живе в одному файлі поза git, а відстежувані файли ніколи не змінюються. Віртуальна машина завантажує розпаковану файлову систему напряму (QEMU з virtiofs), тож цикл такий: змінив, синхронізував, завантажив за секунди, без стискання ISO.",
+            "Є Docker, QEMU/KVM з OVMF, libvirt і Wine для тестових стендів та інструменти пакування й перевірок: devtools, namcap, ShellCheck, shfmt, pytest, ruff і mypy. Інструменти ВМ написані й перевірені із заглушками; на справжньому QEMU їх ще не запускали."]},
+ ],
+}
+
 def build(code):
-    t, a = UI[code], ARTICLE[code]
+    t, a = UI[code], dict(ARTICLE[code]); a["suns"] = a["suns"] + EXTRA[code]
     src = (root / ("index.html" if code == "en" else "uk/index.html")).read_text(encoding="utf-8")
     style = re.search(r"<style>.*?</style>", src, re.S).group(0)
     header = re.search(r"<header class=\"nav\".*?</header>", src, re.S).group(0)
@@ -81,8 +112,12 @@ def build(code):
     footer = re.sub(r"<canvas id=\"fpx\"[^>]*></canvas>", "", footer)
     sections = []
     for s in a["suns"]:
-        pic = root / "assets" / "suns" / (s["id"] + ".jpg")
-        fig = '<figure class="sunpic"><img src="%ssuns/%s.jpg" alt="%s" loading="lazy"></figure>' % (t["assets"], s["id"], html.escape(s["name"])) if pic.exists() else ""
+        figs = []
+        for suffix, cap in (("-map", t["cap_map"]), ("-logo", t["cap_logo"]), ("", t["cap_wall"])):
+            ext = "png" if suffix == "-logo" else "jpg"
+            if (root / "assets" / "suns" / (s["id"] + suffix + "." + ext)).exists():
+                figs.append('<figure class="sf %s"><img src="%ssuns/%s%s.%s" alt="%s: %s" loading="lazy"><figcaption>%s</figcaption></figure>' % (suffix[1:] or "wall", t["assets"], s["id"], suffix, ext, html.escape(s["name"]), cap, cap))
+        fig = '<div class="sunfigs">%s</div>' % "".join(figs) if figs else ""
         body = "".join("<p>%s</p>" % p for p in s["body"])
         moons = ""
         if s.get("moons"):
@@ -111,7 +146,7 @@ STYLE
 .sun h3{margin-top:28px;font-size:18px;font-weight:600}
 .sun p{margin-top:14px;color:var(--text-secondary);font-size:16px;line-height:1.75}
 .sun code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
-.sunpic{margin:20px 0 0}.sunpic img{width:100%;height:auto;display:block;border:1px solid var(--border-subtle)}
+.sunfigs{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:20px 0 0}.sf{margin:0}.sf img{width:100%;height:auto;display:block;border:1px solid var(--border-subtle)}.sf.map{grid-column:1/-1}.sf.logo img{border:0;background:#1c1824;padding:12px;max-width:200px}.sf figcaption{margin-top:6px;font-size:13px;color:var(--text-secondary)}@media(max-width:640px){.sunfigs{grid-template-columns:1fr}}
 .moonlist{margin:12px 0 0;padding-left:20px;color:var(--text-secondary);font-size:15px;line-height:1.75}
 .moonlist li+li{margin-top:8px}.moonlist b{color:var(--text)}
 .status{border-top:1px solid var(--border-subtle);padding:32px 0}
