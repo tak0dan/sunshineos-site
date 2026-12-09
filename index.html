@@ -626,7 +626,7 @@ cd SunshineOS
 var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var UK=document.documentElement.lang==="uk";
-var I18={"Checking the latest ISO…":"Перевіряємо останній ISO…"," is available":" доступний","Latest ISO: ":"Останній ISO: ",", published ":", опубліковано ","No ISO has been published yet.":"ISO ще не опубліковано.","Your download is starting. Look in your browser's downloads.":"Завантаження починається. Дивіться завантаження у вашому браузері.","All files":"Усі файли","No release has been published yet. You can build the ISO yourself, see below.":"Випусків ще не опубліковано. Ви можете зібрати ISO самі, див. нижче.","No releases yet.":"Випусків ще немає.","Download the ISO":"Завантажити ISO"," GB":" ГБ"," MB":" МБ"};
+var I18={"Checking the latest ISO…":"Перевіряємо останній ISO…"," is available":" доступний","Latest ISO: ":"Останній ISO: ",", published ":", опубліковано ","Your download is starting. Look in your browser's downloads.":"Завантаження починається. Дивіться завантаження у вашому браузері.","All files":"Усі файли","Download the ISO":"Завантажити ISO"," GB":" ГБ"," MB":" МБ"};
 function tr(k){return UK&&I18[k]||k}
 /* years of the war: since 20 February 2014 (Crimea), full-scale since 24 February 2022 */
 function yrs(from){var n=new Date(),y=n.getFullYear()-from[0];if(n<new Date(from[0]+y,from[1]-1,from[2]))y--;return y}
@@ -912,7 +912,7 @@ function mb(n){return n>1e9?(n/1e9).toFixed(2)+tr(" GB"):Math.round(n/1e6)+tr(" 
 function fd(s){try{return new Date(s).toLocaleDateString(UK?"uk":"en",{year:"numeric",month:"long",day:"numeric"})}catch(e){return s}}
 var isoUrl="",btn=$("#dlbtn");
 btn.addEventListener("click",function(e){
-  if(!isoUrl){e.preventDefault();$("#dlsm").textContent=tr("No ISO has been published yet.");return}
+  if(!isoUrl){e.preventDefault();location.href="https://github.com/tak0dan/SunshineOS/releases";return}
   $("#dlsm").textContent=tr("Your download is starting. Look in your browser's downloads.");   /* default action: the link downloads */
 });
 fetch("release.json",{cache:"no-cache"})
@@ -947,9 +947,8 @@ fetch("release.json",{cache:"no-cache"})
     ul.appendChild(li);rio.observe(li);
   });
 }).catch(function(){
-  $("#dlinfo").textContent=tr("No release has been published yet. You can build the ISO yourself, see below.");
   $("#dlbtntext").textContent=tr("Download the ISO");
-  $("#newslist").innerHTML='<li style="padding:20px 0;color:var(--text-secondary);font-size:14px">'+tr("No releases yet.")+'</li>';
+  $("#newslist").innerHTML="";
 });
 })();
 </script>
