@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Generates the article "The suns of Sunshine OS" (suns/index.html and uk/suns/index.html) in the look of the main pages: the same <style>,
+header and footer are taken from index.html and uk/index.html (like tools/make-editions.py). The text is in this file (ARTICLE); a picture for
+a sun is used when assets/suns/<id>.jpg exists. usage: python3 tools/make-suns.py"""
+import re, pathlib, html
+root = pathlib.Path(__file__).resolve().parent.parent
+
+UI = {
+ "en": {"lang": "en", "title": "The suns of Sunshine OS", "desc": "Sol, Sirius, Betelgeuse and its moons: the editions of Sunshine OS you choose on the star map.",
+        "back": "Back to the main page", "all": "All editions and downloads", "home": "../", "assets": "../assets/", "editions": "../editions/", "switch": "../uk/suns/", "moons": "Moons"},
+ "uk": {"lang": "uk", "title": "Сонця Sunshine OS", "desc": "Sol, Sirius, Betelgeuse та її місяці: збірки Sunshine OS, які ви обираєте на зоряній мапі.",
+        "back": "На головну сторінку", "all": "Усі збірки та завантаження", "home": "../", "assets": "../../assets/", "editions": "../editions/", "switch": "../../suns/", "moons": "Місяці"},
+}
+
+ARTICLE = {
+ "en": {
+  "lead": "When you install Sunshine OS, the installer shows a sky. Every star on it is an edition, and the one you click becomes your Sun. A sun can have moons: small, optional sets of choices that orbit it. This article is about three of them: Sol, Sirius and Betelgeuse.",
+  "suns": [
+   {"id": "sol", "name": "Sol", "tag": "The main edition",
+    "body": ["Sol is the Sunshine OS most people should install. It is Arch Linux with KDE Plasma and the Hyprland desktop, the Sunshine tools, Btrfs snapshots with restore points, and the Sunshine Store. It is the edition that gets tested the most and the only one released on the Release channel today.",
+             "Nothing in Sol is hidden behind a switch you have to find. It updates with one button, repairs itself with the doctor, and can be rolled back from the boot menu if an update goes wrong."]},
+   {"id": "sirius", "name": "Sirius", "tag": "Declared, not assembled",
+    "body": ["Sirius is Sol plus Nix. Core packages and services are written in one file, and the system is made to match it: <code>sunshine-declare plan</code> shows what would change, <code>apply</code> does it, and <code>rollback</code> returns to the previous file. Nix is a first-class package manager next to pacman, and an entry for NixOS appears automatically in the boot menu.",
+             "Sirius is still being tested. It is the right choice if you like having your machine described in a file you can keep in git, and the wrong choice for a computer you cannot afford to break."]},
+   {"id": "betelgeuse", "name": "Betelgeuse", "tag": "A SteamOS-style system in the Sunshine look",
+    "body": ["Betelgeuse takes the idea of a console-like system, where the operating system stays out of your way and can always be put back, and dresses it in the Sunshine style. Its base protects <code>/usr</code> by keeping it read-only, takes snapshots so a bad update can be rolled back, offers a one-click factory reset, and adds the Steam Console session next to the desktop.",
+             "On its own, that base is deliberately plain. What makes it yours are its moons. Tick any combination on the star map, next to the sun's description, and the installer adds exactly those. A moon only contains Sunshine-specific settings; the applications themselves come from their normal upstream packages."],
+    "moons": [
+     ("Luna", "Work and office. Printing and device discovery are switched on, and Word, Excel, PowerPoint and OpenDocument files open in LibreOffice."),
+     ("Io", "Gaming. Kernel and system limits that games like, defaults for Gamemode and MangoHud, and a helper that prints good Steam launch options."),
+     ("Titan", "Development. Bigger file-watcher limits, sensible shell and editor defaults, and optional git defaults you can turn on and off."),
+     ("Europa", "Content creation. Real-time audio limits, a low-latency PipeWire setup, larger shader caches and a place for colour profiles."),
+     ("Ganymede", "Study and education. A night-light schedule, a gentle break reminder that stays off until you switch it on, and an index of the documentation on your machine."),
+     ("Triton", "Media centre. Access rules for HDMI-CEC and remote controls, a fullscreen Media Centre session and a power key that suspends."),
+     ("Antares", "Homelab and cloud. Forwarding and container settings, Cockpit, and firewall profiles for Jellyfin, Nextcloud and WireGuard that describe ports without opening any.")],
+    "after": "The moons are independent of each other. A gaming and study machine is Io and Ganymede; a workstation that also streams to the living room is Luna, Europa and Triton."}],
+  "status_h": "Where things stand",
+  "status": "Sol is released. Sirius is available for testing. Betelgeuse and its moons are built and tested as packages, but have not yet been installed end to end in a virtual machine, so treat them as a preview. Three more suns are on the map: Capella (a strong developer setup), Polaris (privacy-hardened, with Tor) and Canopus (for the people who build Sunshine OS).",
+ },
+ "uk": {
+  "lead": "Коли ви встановлюєте Sunshine OS, інсталятор показує небо. Кожна зірка на ньому — це збірка, а та, на яку ви клацнете, стає вашим Сонцем. У Сонця можуть бути місяці: невеликі необов'язкові набори налаштувань, що обертаються навколо нього. Ця стаття — про три з них: Sol, Sirius і Betelgeuse.",
+  "suns": [
+   {"id": "sol", "name": "Sol", "tag": "Основна збірка",
+    "body": ["Sol — це Sunshine OS, яку варто ставити більшості людей. Це Arch Linux з KDE Plasma та стільницею Hyprland, інструментами Sunshine, знімками Btrfs із точками відновлення та Sunshine Store. Це найпройденіша тестуванням збірка й наразі єдина, випущена в каналі Release.",
+             "У Sol немає нічого, що ховалося б за перемикачем, який треба шукати. Вона оновлюється однією кнопкою, лагодить себе за допомогою doctor, а якщо оновлення пішло не так, її можна відкотити з меню завантаження."]},
+   {"id": "sirius", "name": "Sirius", "tag": "Декларована, а не зібрана",
+    "body": ["Sirius — це Sol плюс Nix. Основні пакунки й служби записуються в одному файлі, а система приводиться у відповідність до нього: <code>sunshine-declare plan</code> показує, що зміниться, <code>apply</code> застосовує, а <code>rollback</code> повертає попередній файл. Nix — повноцінний менеджер пакунків поряд із pacman, а пункт NixOS автоматично з'являється в меню завантаження.",
+             "Sirius ще тестується. Вона підійде, якщо ви любите, щоб комп'ютер був описаний у файлі, який можна тримати в git, і не підійде для комп'ютера, який не можна ламати."]},
+   {"id": "betelgeuse", "name": "Betelgeuse", "tag": "Система в стилі SteamOS у вигляді Sunshine",
+    "body": ["Betelgeuse бере ідею системи на кшталт консолі, де операційна система не заважає і її завжди можна повернути, і вдягає її у стиль Sunshine. Її основа захищає <code>/usr</code>, залишаючи його лише для читання, робить знімки, щоб невдале оновлення можна було відкотити, пропонує скидання до заводських налаштувань одним кліком і додає сеанс Steam Console поряд зі стільницею.",
+             "Сама по собі ця основа навмисно проста. Вашою її роблять місяці. Позначте будь-яку комбінацію на зоряній мапі, поруч з описом Сонця, і інсталятор додасть саме їх. Місяць містить лише налаштування, специфічні для Sunshine; самі програми беруться зі звичайних upstream-пакунків."],
+    "moons": [
+     ("Luna", "Робота й офіс. Увімкнено друк і виявлення пристроїв, а файли Word, Excel, PowerPoint та OpenDocument відкриваються в LibreOffice."),
+     ("Io", "Ігри. Обмеження ядра й системи, які люблять ігри, типові налаштування Gamemode і MangoHud та помічник, що показує вдалі параметри запуску Steam."),
+     ("Titan", "Розробка. Більші ліміти стеження за файлами, розумні типові налаштування оболонки й редактора та необов'язкові типові налаштування git, які можна вмикати й вимикати."),
+     ("Europa", "Створення контенту. Ліміти для аудіо реального часу, PipeWire з малою затримкою, більші кеші шейдерів і місце для кольорових профілів."),
+     ("Ganymede", "Навчання й освіта. Розклад нічного режиму, м'яке нагадування про перерви, яке вимкнене, доки ви його не ввімкнете, та індекс документації на вашому комп'ютері."),
+     ("Triton", "Медіацентр. Правила доступу для HDMI-CEC і пультів, повноекранний сеанс Media Centre та кнопка живлення, що вмикає сон."),
+     ("Antares", "Домашня лабораторія й хмара. Налаштування пересилання та контейнерів, Cockpit і профілі брандмауера для Jellyfin, Nextcloud та WireGuard, що описують порти, не відкриваючи жодного.")],
+    "after": "Місяці не залежать один від одного. Комп'ютер для ігор і навчання — це Io та Ganymede; робоча станція, що ще й транслює у вітальню, — Luna, Europa та Triton."}],
+  "status_h": "Як зараз справи",
+  "status": "Sol випущена. Sirius доступна для тестування. Betelgeuse та її місяці зібрані й перевірені як пакунки, але ще не встановлювалися повністю у віртуальній машині, тож вважайте їх попереднім переглядом. На мапі є ще три Сонця: Capella (потужне середовище розробки), Polaris (з посиленою приватністю, з Tor) і Canopus (для тих, хто будує Sunshine OS).",
+ },
+}
+
+def build(code):
+    t, a = UI[code], ARTICLE[code]
+    src = (root / ("index.html" if code == "en" else "uk/index.html")).read_text(encoding="utf-8")
+    style = re.search(r"<style>.*?</style>", src, re.S).group(0)
+    header = re.search(r"<header class=\"nav\".*?</header>", src, re.S).group(0)
+    footer = re.search(r"<footer>.*?</footer>", src, re.S).group(0)
+    fonts = re.search(r"<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">.*?rel=\"stylesheet\">", src, re.S).group(0)
+    themescript = re.search(r"<script>\ntry\{var t=localStorage.*?</script>", src, re.S).group(0)
+    def fix(h):
+        h = re.sub(r'(href|src)="(?:\.\./)?assets/', lambda m: '%s="%s' % (m.group(1), t["assets"]), h)
+        h = h.replace('href="#', 'href="../#')
+        h = h.replace('class="nav" id="nav"', 'class="nav solid" id="nav"')
+        h = h.replace('href="uk/" hreflang="uk"', 'href="%s" hreflang="uk"' % t["switch"]) if code == "en" else h.replace('href="../" hreflang="en"', 'href="%s" hreflang="en"' % t["switch"])
+        return h
+    header, footer = fix(header), fix(footer)
+    footer = re.sub(r"<canvas id=\"fpx\"[^>]*></canvas>", "", footer)
+    sections = []
+    for s in a["suns"]:
+        pic = root / "assets" / "suns" / (s["id"] + ".jpg")
+        fig = '<figure class="sunpic"><img src="%ssuns/%s.jpg" alt="%s" loading="lazy"></figure>' % (t["assets"], s["id"], html.escape(s["name"])) if pic.exists() else ""
+        body = "".join("<p>%s</p>" % p for p in s["body"])
+        moons = ""
+        if s.get("moons"):
+            moons = '<h3>%s</h3><ul class="moonlist">%s</ul><p>%s</p>' % (t["moons"], "".join("<li><b>%s</b> %s</li>" % (html.escape(n), html.escape(d)) for n, d in s["moons"]), s["after"])
+        sections.append('<section class="sun" id="%s"><h2>%s <span class="tg">%s</span></h2>%s%s%s</section>' % (s["id"], html.escape(s["name"]), html.escape(s["tag"]), fig, body, moons))
+    page = '''<!doctype html>
+<html lang="LANG" data-theme="sunrise">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TITLE · Sunshine OS</title>
+<meta name="description" content="DESC">
+<meta property="og:site_name" content="Sunshine OS">
+<meta property="og:title" content="TITLE · Sunshine OS">
+<meta name="theme-color" content="#0e0a1a">
+<link rel="icon" type="image/png" href="ASSETSfavicon.png">
+FONTS
+THEMESCRIPT
+STYLE
+<style>
+.art{max-width:46rem}
+.art .lead{margin-top:16px;color:var(--text);font-size:18px;line-height:1.7}
+.sun{border-top:1px solid var(--border-subtle);padding:40px 0;margin-top:32px}
+.sun h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;font-size:30px;font-weight:600;letter-spacing:-.02em}
+.sun h2 .tg{font-size:15px;font-weight:400;color:var(--text-secondary)}
+.sun h3{margin-top:28px;font-size:18px;font-weight:600}
+.sun p{margin-top:14px;color:var(--text-secondary);font-size:16px;line-height:1.75}
+.sun code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.sunpic{margin:20px 0 0}.sunpic img{width:100%;height:auto;display:block;border:1px solid var(--border-subtle)}
+.moonlist{margin:12px 0 0;padding-left:20px;color:var(--text-secondary);font-size:15px;line-height:1.75}
+.moonlist li+li{margin-top:8px}.moonlist b{color:var(--text)}
+.status{border-top:1px solid var(--border-subtle);padding:32px 0}
+.status h2{font-size:22px;font-weight:600}.status p{margin-top:12px;color:var(--text-secondary);line-height:1.75}
+.back{display:inline-block;margin-bottom:24px;color:var(--text-secondary);font-size:14px}
+</style>
+</head>
+<body>
+HEADER
+<main id="main">
+<div class="inner art">
+  <a class="back" href="HOME#install">&larr; BACK</a>
+  <h1 class="h" style="font-size:36px;font-weight:600;letter-spacing:-.03em">TITLE</h1>
+  <p class="lead">LEAD</p>
+  SECTIONS
+  <div class="status"><h2>STATUSH</h2><p>STATUS</p><p><a class="btn secondary" href="EDITIONS">ALL</a></p></div>
+</div>
+</main>
+FOOTER
+</body>
+</html>
+'''
+    for k, v in {"LANG": t["lang"] if False else ("en" if code == "en" else "uk"), "TITLE": html.escape(t["title"]), "DESC": html.escape(t["desc"]), "ASSETS": t["assets"],
+                 "FONTS": fonts, "THEMESCRIPT": themescript, "STYLE": style, "HEADER": header, "FOOTER": footer, "HOME": t["home"], "BACK": t["back"],
+                 "LEAD": a["lead"], "SECTIONS": "\n  ".join(sections), "STATUSH": a["status_h"], "STATUS": a["status"], "EDITIONS": t["editions"], "ALL": t["all"]}.items():
+        page = page.replace(k, v)
+    out = root / ("suns" if code == "en" else "uk/suns")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(page, encoding="utf-8")
+    print("wrote", out / "index.html", len(page), "bytes")
+
+for c in ("en", "uk"):
+    build(c)
