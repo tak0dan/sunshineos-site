@@ -7,9 +7,9 @@ root = pathlib.Path(__file__).resolve().parent.parent
 
 UI = {
  "en": {"lang": "en", "title": "The suns of Sunshine OS", "desc": "Sol, Sirius, Betelgeuse and its moons: the editions of Sunshine OS you choose on the star map.",
-        "back": "Back to the main page", "all": "All editions and downloads", "home": "../", "assets": "../assets/", "editions": "../editions/", "switch": "../uk/suns/", "moons": "Moons", "cap_map": "On the star map", "cap_logo": "The logo", "cap_wall": "Wallpaper"},
+        "back": "Back to the main page", "all": "All editions and downloads", "home": "../", "assets": "../assets/", "editions": "../editions/", "switch": "../uk/suns/", "moons": "Moons", "cap_map": "On the star map", "cap_moons": "With two moons ticked: they start to orbit the sun", "cap_logo": "The logo", "cap_wall": "Wallpaper"},
  "uk": {"lang": "uk", "title": "Сонця Sunshine OS", "desc": "Sol, Sirius, Betelgeuse та її місяці: збірки Sunshine OS, які ви обираєте на зоряній мапі.",
-        "back": "На головну сторінку", "all": "Усі збірки та завантаження", "home": "../", "assets": "../../assets/", "editions": "../editions/", "switch": "../../suns/", "moons": "Місяці", "cap_map": "На зоряній мапі", "cap_logo": "Логотип", "cap_wall": "Шпалери"},
+        "back": "На головну сторінку", "all": "Усі збірки та завантаження", "home": "../", "assets": "../../assets/", "editions": "../editions/", "switch": "../../suns/", "moons": "Місяці", "cap_map": "На зоряній мапі", "cap_moons": "З двома позначеними місяцями: вони починають обертатися навколо сонця", "cap_logo": "Логотип", "cap_wall": "Шпалери"},
 }
 
 ARTICLE = {
@@ -113,7 +113,7 @@ def build(code):
     sections = []
     for s in a["suns"]:
         figs = []
-        for suffix, cap in (("-map", t["cap_map"]), ("-logo", t["cap_logo"]), ("", t["cap_wall"])):
+        for suffix, cap in (("-map", t["cap_map"]), ("-moons", t["cap_moons"]), ("-logo", t["cap_logo"]), ("", t["cap_wall"])):
             ext = "png" if suffix == "-logo" else "jpg"
             if (root / "assets" / "suns" / (s["id"] + suffix + "." + ext)).exists():
                 figs.append('<figure class="sf %s"><img src="%ssuns/%s%s.%s" alt="%s: %s" loading="lazy"><figcaption>%s</figcaption></figure>' % (suffix[1:] or "wall", t["assets"], s["id"], suffix, ext, html.escape(s["name"]), cap, cap))
@@ -146,7 +146,7 @@ STYLE
 .sun h3{margin-top:28px;font-size:18px;font-weight:600}
 .sun p{margin-top:14px;color:var(--text-secondary);font-size:16px;line-height:1.75}
 .sun code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
-.sunfigs{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:20px 0 0}.sf{margin:0}.sf img{width:100%;height:auto;display:block;border:1px solid var(--border-subtle)}.sf.map{grid-column:1/-1}.sf.logo img{border:0;background:#1c1824;padding:12px;max-width:200px}.sf figcaption{margin-top:6px;font-size:13px;color:var(--text-secondary)}@media(max-width:640px){.sunfigs{grid-template-columns:1fr}}
+.sunfigs{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:20px 0 0}.sf{margin:0}.sf img{width:100%;height:auto;display:block;border:1px solid var(--border-subtle)}.sf.map,.sf.moons{grid-column:1/-1}.sf.logo img{border:0;background:#1c1824;padding:12px;max-width:200px}.sf figcaption{margin-top:6px;font-size:13px;color:var(--text-secondary)}@media(max-width:640px){.sunfigs{grid-template-columns:1fr}}
 .moonlist{margin:12px 0 0;padding-left:20px;color:var(--text-secondary);font-size:15px;line-height:1.75}
 .moonlist li+li{margin-top:8px}.moonlist b{color:var(--text)}
 .status{border-top:1px solid var(--border-subtle);padding:32px 0}
