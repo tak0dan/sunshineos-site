@@ -87,6 +87,13 @@ for d in declared:
 entries.sort(key=lambda e: (e["date"], [int(x) for x in e["version"].split(".")]), reverse=True)
 if not entries: sys.exit("no release with ISO parts found: release.json left unchanged")
 text = json.dumps({"releases": entries}, indent=2) + "\n"
+# the same choice as the download button, as plain text for the download scripts (they work where the Worker is blocked)
+stable = [e for e in entries if e["channel"] == "Release" and e["edition"] == "Sol" and e["sha256"]]
+if stable:
+    latest = os.path.join(os.path.dirname(out) or ".", "download", "latest.txt")
+    os.makedirs(os.path.dirname(latest), exist_ok=True)
+    top = stable[0]
+    open(latest, "w").write("".join([f"file {top['file']}\n", f"sha256 {top['sha256']}\n"] + [f"part {p['url']}\n" for p in top["parts"]]))
 if not os.path.exists(out) or open(out).read() != text:
     open(out, "w").write(text); print("release.json updated:", len(entries), "releases, newest", entries[0]["file"])
 else:

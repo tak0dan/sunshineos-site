@@ -26,8 +26,8 @@ jobs:
         run: |
           git config user.name "sunshine-release-bot"
           git config user.email "actions@users.noreply.github.com"
-          if ! git diff --quiet -- release.json; then
-            git add release.json
+          if [ -n "$(git status --porcelain -- release.json download/latest.txt)" ]; then
+            git add release.json download/latest.txt
             git commit -m "release.json: follow the GitHub releases"
             git push
           fi

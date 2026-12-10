@@ -1,0 +1,5 @@
+file SunshineOS_13.4.7.1.13_Release_2026-12-09.iso
+sha256 343892f53410864e9feeb111e9759fd29b5f9360e1e08017f5aaf985e3c304f8
+part https://github.com/tak0dan/SunshineOS/releases/download/v13.4.7.1.13-release-2026-12-09/SunshineOS_13.4.7.1.13_Release_2026-12-09.iso.part01
+part https://github.com/tak0dan/SunshineOS/releases/download/v13.4.7.1.13-release-2026-12-09/SunshineOS_13.4.7.1.13_Release_2026-12-09.iso.part02
+part https://github.com/tak0dan/SunshineOS/releases/download/v13.4.7.1.13-release-2026-12-09/SunshineOS_13.4.7.1.13_Release_2026-12-09.iso.part03

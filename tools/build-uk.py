@@ -28,6 +28,8 @@ P = [
  ('<button type="button" id="cycle2">Change the theme</button>', '<button type="button" id="cycle2">Змінити тему</button>'),
  ('color:var(--brand-ink)">Install</a>', 'color:var(--brand-ink)">Встановити</a>'),
  ('</svg>Download</a>', '</svg>Завантажити</a>'),
+ ('Download blocked on your network? Script for <a href="download/', 'Мережа блокує завантаження? Скрипт для <a href="../download/'),
+ ('<a href="download/sunshineos-download.cmd" download>Windows', '<a href="../download/sunshineos-download.cmd" download>Windows'),
  ('See the tools</a>', 'Інструменти</a>'),
  ('<h2 class="hh">A beautiful desktop. A system built to work.</h2>', '<h2 class="hh">Красиве середовище. Система, створена для роботи.</h2>'),
  ('Sunshine OS combines the freedom and freshness of Arch Linux with the convenience of a carefully configured desktop experience. Get the latest packages, a unified software store, an intuitive Hyprland desktop and a complete set of tools for system maintenance and recovery. From graphical application management to Btrfs snapshots and dedicated repair utilities, everything is designed to make your everyday computing experience both enjoyable and dependable.',
