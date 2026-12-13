@@ -1,11 +1,5 @@
 file SunshineOS_13.4.7.1.16_Release_2026-12-12.iso
-sha256 0b43fc74ef64bb85d09104937b953e9309f23c3eded5532904c1009d9ba07713
-part https://github.com/tak0dan/SunshineOS/releases/download/v13.4.7.1.16-release-2026-12-12-performance/SunshineOS_13.4.7.1.16_Release_2026-12-12.iso.part01
-part https://github.com/tak0dan/SunshineOS/releases/download/v13.4.7.1.16-release-2026-12-12-performance/SunshineOS_13.4.7.1.16_Release_2026-12-12.iso.part02
-part https://github.com/tak0dan/SunshineOS/releases/download/v13.4.7.1.16-release-2026-12-12-performance/SunshineOS_13.4.7.1.16_Release_2026-12-12.iso.part03
-part https://github.com/tak0dan/SunshineOS/releases/download/v13.4.7.1.16-release-2026-12-12-performance/SunshineOS_13.4.7.1.16_Release_2026-12-12.iso.part04
-part https://github.com/tak0dan/SunshineOS/releases/download/v13.4.7.1.16-release-2026-12-12-performance/SunshineOS_13.4.7.1.16_Release_2026-12-12.iso.part05
-part https://github.com/tak0dan/SunshineOS/releases/download/v13.4.7.1.16-release-2026-12-12-performance/SunshineOS_13.4.7.1.16_Release_2026-12-12.iso.part06
-part https://github.com/tak0dan/SunshineOS/releases/download/v13.4.7.1.16-release-2026-12-12-performance/SunshineOS_13.4.7.1.16_Release_2026-12-12.iso.part07
-part https://github.com/tak0dan/SunshineOS/releases/download/v13.4.7.1.16-release-2026-12-12-performance/SunshineOS_13.4.7.1.16_Release_2026-12-12.iso.part08
-part https://github.com/tak0dan/SunshineOS/releases/download/v13.4.7.1.16-release-2026-12-12-performance/SunshineOS_13.4.7.1.16_Release_2026-12-12.iso.part09
+sha256 49a9b29ecda665778c417ec19bdc527787391b5ee429cb500430e195538238f1
+part https://github.com/tak0dan/SunshineOS/releases/download/v13.4.7.1.16-release-2026-12-12/SunshineOS_13.4.7.1.16_Release_2026-12-12.iso.part01
+part https://github.com/tak0dan/SunshineOS/releases/download/v13.4.7.1.16-release-2026-12-12/SunshineOS_13.4.7.1.16_Release_2026-12-12.iso.part02
+part https://github.com/tak0dan/SunshineOS/releases/download/v13.4.7.1.16-release-2026-12-12/SunshineOS_13.4.7.1.16_Release_2026-12-12.iso.part03

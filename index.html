@@ -91,6 +91,15 @@ header.nav.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdro
 .btn.primary:hover{background:color-mix(in srgb,var(--brand) 86%,white)}
 .btn.secondary{background:var(--surface);color:var(--text);border-color:var(--border-strong)}
 .btn.secondary:hover{background:var(--surface-2)}
+.btn.engine{border-color:var(--brand)}
+.btn.engine:hover{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.engine-note{max-width:34rem;color:var(--text-secondary);font-size:12px;line-height:1.55;margin:10px 0 0}
+.engine-choice{display:block;margin:10px 0 5px}
+.engine-choice select{display:block;margin-top:5px;width:min(100%,24rem);padding:9px 12px;color:var(--text);background:var(--surface);border:1px solid var(--brand);font:inherit}
+.iso-variants{display:grid;gap:6px;margin-top:8px;width:100%}
+.iso-variants a{display:flex;justify-content:space-between;gap:12px;padding:7px 9px;border:1px solid var(--border-subtle);color:var(--text-secondary);font-size:12px;text-decoration:none}
+.iso-variants a:hover{border-color:var(--brand);color:var(--text)}
+.iso-variants[hidden]{display:none}
 .tl{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14px;font-weight:500;color:var(--text);text-decoration:underline;text-underline-offset:4px;transition:color .15s;white-space:nowrap}
 .tl:hover{color:var(--brand)}
 .tl svg{width:20px;height:20px}
@@ -416,8 +425,13 @@ a.lang{width:auto;padding:0 10px;font:500 13px "JetBrains Mono",ui-monospace,mon
         <div class="dl">
           <a class="btn primary" id="dlbtn" href="https://github.com/tak0dan/SunshineOS/releases"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.25 14.75V20.25H3.75V14.75M12 3.75L12 14M8.5 11.5L12 15L15.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><span id="dlbtntext">Checking the latest ISO&hellip;</span></a>
           <span class="sm" id="dlsm"></span>
+          <div class="iso-variants" id="iso-variants" hidden aria-label="ISO compression variants"></div>
+          <p class="engine-note">Cloudflare is the recommended download. The in-page engine is a slower Nginx-backed fallback that saves the ISO through your browser. If it is too slow, use the Linux or Windows download script below. Requires a Chromium based browser with streaming file save support.</p>
+          <label class="sm engine-choice" for="engine-variant">Choose a compression profile for the in-page engine<select id="engine-variant" disabled></select></label>
+          <button class="btn secondary engine" id="enginebtn" type="button" disabled>Download with in-page engine</button>
+          <p class="sm" id="engine-status" role="status" aria-live="polite"></p>
           <a class="btn secondary" id="alled" href="editions/">All editions</a>
-          <span class="sm">Download blocked on your network? Script for <a href="download/sunshineos-download.sh" download>Linux</a> <a href="download/sunshineos-download.cmd" download>Windows</a></span>
+          <span class="sm">Cloudflare blocked? Use the in-page engine above. If it is too slow, download the script for <a href="download/sunshineos-download.sh" download>Linux</a> or <a href="download/sunshineos-download.cmd" download>Windows</a>.</span>
         </div>
       </div>
       <div class="row">
@@ -627,7 +641,7 @@ cd SunshineOS
 var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var UK=document.documentElement.lang==="uk";
-var I18={"Checking the latest ISO…":"Перевіряємо останній ISO…"," is available":" доступний","Latest ISO: ":"Останній ISO: ",", published ":", опубліковано ","Your download is starting. Look in your browser's downloads.":"Завантаження починається. Дивіться завантаження у вашому браузері.","All files":"Усі файли","Download the ISO":"Завантажити ISO"," GB":" ГБ"," MB":" МБ"};
+var I18={"Checking the latest ISO…":"Перевіряємо останній ISO…"," is available":" доступний","Latest ISO: ":"Останній ISO: ",", published ":", опубліковано ","Your download is starting. Look in your browser's downloads.":"Завантаження починається. Дивіться завантаження у вашому браузері.","All files":"Усі файли","Download the ISO":"Завантажити ISO","Download complete: ":"Завантаження завершено: ","Download canceled.":"Завантаження скасовано.","Part ":"Частина "," of ":" із "," GB":" ГБ"," MB":" МБ"};
 function tr(k){return UK&&I18[k]||k}
 /* years of the war: since 20 February 2014 (Crimea), full-scale since 24 February 2022 */
 function yrs(from){var n=new Date(),y=n.getFullYear()-from[0];if(n<new Date(from[0]+y,from[1]-1,from[2]))y--;return y}
@@ -904,47 +918,81 @@ Field($("#px"),hero,{intro:true,interactive:true});
 })();
 Field($("#fpx"),$("footer"),{up:true});
 
-/* Releases and the ISO download. The ISO is stored on GitHub Releases in parts (GitHub caps a release file at 2 GB). A Cloudflare Worker
-   (worker/iso-download.js in the Sunshine OS repo) streams the parts back as ONE file and answers with "Content-Disposition: attachment",
-   so a click on the button is a normal link: the browser saves the file and stays on this page. release.json, next to this page,
-   lists the releases; tools/release-github.sh in the repo adds an entry on every publish. */
+/* Releases and the ISO download. The primary button uses the Cloudflare download endpoint. The secondary in-page engine fetches
+   release chunks from the Nginx endpoint shipped with this site, then writes them to disk sequentially. */
 var RELS="https://github.com/tak0dan/SunshineOS/releases/tag/";
 function mb(n){return n>1e9?(n/1e9).toFixed(2)+tr(" GB"):Math.round(n/1e6)+tr(" MB")}
 function fd(s){try{return new Date(s).toLocaleDateString(UK?"uk":"en",{year:"numeric",month:"long",day:"numeric"})}catch(e){return s}}
-var isoUrl="",btn=$("#dlbtn");
+var isoUrl="",selectedIso=null,availableIsos=[],btn=$("#dlbtn"),engine=$("#enginebtn"),engineVariant=$("#engine-variant");
 btn.addEventListener("click",function(e){
   if(!isoUrl){e.preventDefault();location.href="https://github.com/tak0dan/SunshineOS/releases";return}
   $("#dlsm").textContent=tr("Your download is starting. Look in your browser's downloads.");   /* default action: the link downloads */
+});
+if(window.showSaveFilePicker&&window.ReadableStream){
+  fetch("/iso-engine/health",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+    if(d.status==="ok"&&selectedIso)engine.disabled=false;
+  }).catch(function(){engine.title="The in-page Nginx engine is not available on this site host yet.";$("#engine-status").textContent=tr("The in-page engine is not available on this site host yet.")});
+}
+engineVariant.addEventListener("change",function(){selectedIso=availableIsos.find(function(r){return r.tag===engineVariant.value})||null});
+engine.addEventListener("click",async function(){
+  if(!selectedIso||!window.showSaveFilePicker){$("#engine-status").textContent="Use a Chromium based browser with file saving support for the in-page downloader.";return}
+  var handle,writer,loaded=0,total=selectedIso.size||0;
+  try{
+    handle=await window.showSaveFilePicker({suggestedName:selectedIso.file});
+    writer=await handle.createWritable();
+      var pieces=selectedIso.parts&&selectedIso.parts.length?selectedIso.parts:[null];
+    for(var i=0;i<pieces.length;i++){
+      if(!pieces[i]||!selectedIso.tag)throw new Error("This release does not have downloadable parts for the in-page engine.");
+      var partName=decodeURIComponent(new URL(pieces[i].url).pathname.split("/").pop());
+      var partUrl=new URL("/iso-engine/"+encodeURIComponent(selectedIso.tag)+"/"+encodeURIComponent(partName),location.origin).href;
+      var response=await fetch(partUrl,{cache:"no-store"});
+      if(!response.ok||!response.body)throw new Error("Part "+(i+1)+" request failed (HTTP "+response.status+").");
+      var reader=response.body.getReader(),partLoaded=0;
+      for(;;){var chunk=await reader.read();if(chunk.done)break;await writer.write(chunk.value);loaded+=chunk.value.byteLength;partLoaded+=chunk.value.byteLength;
+        $("#engine-status").textContent=tr("Part ")+(i+1)+tr(" of ")+pieces.length+" · "+(total?mb(loaded)+tr(" of ")+mb(total):mb(loaded))+"…";
+      }
+      if(pieces[i]&&partLoaded!==pieces[i].size)throw new Error("Part "+(i+1)+" has the wrong size; the partial ISO was discarded.");
+    }
+    await writer.close();writer=null;$("#engine-status").textContent=tr("Download complete: ")+selectedIso.file;
+  }catch(e){if(writer)try{await writer.abort()}catch(_){};$("#engine-status").textContent=e.name==="AbortError"?tr("Download canceled."):e.message||"The in-page download failed."}
 });
 fetch("release.json",{cache:"no-cache"})
 .then(function(r){if(!r.ok)throw 0;return r.json()})
 .then(function(d){
   /* the newest file named SunshineOS_<version>_Release_<date>.iso wins (newest date first, then highest version) */
-  var rs=(d.releases||[]).filter(function(r){return r.url&&/^SunshineOS_.+_Release_.+\.iso$/.test(r.file||"")&&(!r.edition||r.edition==="Sol")});
-  rs.sort(function(a,b){return String(b.date).localeCompare(String(a.date))||String(b.version).localeCompare(String(a.version),undefined,{numeric:true})});
+  var rs=(d.releases||[]).filter(function(r){return r.url&&/^SunshineOS_.+_(Release|Testing)_.+\.iso$/.test(r.file||"")&&(!r.edition||r.edition==="Sol")&&(r.channel==="Release"||(r.channel==="Testing"&&r.compression==="alpha"))});
+  rs.sort(function(a,b){return String(b.date).localeCompare(String(a.date))||String(b.version).localeCompare(String(a.version),undefined,{numeric:true})||((a.compression==="standard"?0:1)-(b.compression==="standard"?0:1))});
   if(!rs.length)throw 0;
-  var top=rs[0];isoUrl=top.url;btn.href=top.url;
+  var top=rs.find(function(r){return r.channel==="Release"})||null;if(!top)throw 0;
+  var group=rs.filter(function(r){return r.date===top.date&&r.version===top.version&&r.edition===top.edition});
+  availableIsos=group.filter(function(r){return r.parts&&r.parts.length&&r.tag});
+  var labels=UK?{standard:"Стандартний · Zstd 15",compact:"Компактний · Zstd 22",performance:"Продуктивність · Zstd 11",alpha:"Альфа · Zstd 1"}:{standard:"Standard · Zstd 15",compact:"Compact · Zstd 22",performance:"Performance · Zstd 11",alpha:"Alpha · Zstd 1"};
+  selectedIso=group.find(function(r){return r.compression==="standard"})||top;
+  if(availableIsos.length){engineVariant.disabled=false;engineVariant.innerHTML="";availableIsos.forEach(function(r){var opt=document.createElement("option");opt.value=r.tag;opt.textContent=(labels[r.compression]||r.compression)+" · "+mb(r.size||0);engineVariant.appendChild(opt)});engineVariant.value=selectedIso.tag}
+  isoUrl=selectedIso.url+(selectedIso.url.indexOf("?")<0?"?":"&")+"channel="+encodeURIComponent(selectedIso.channel||"Release")+"&compression="+encodeURIComponent(selectedIso.compression||"standard");btn.href=isoUrl;
   $("#releases").hidden=false;$$(".rl").forEach(function(a){a.hidden=false});
   var lab="Sunshine OS "+top.version;$("#relpilltext").textContent=lab+tr(" is available");$("#relpill").hidden=false;
   $("#dlinfo").textContent=tr("Latest ISO: ")+lab+tr(", published ")+fd(top.date)+".";
   /* everything on the button comes from release.json: version from the entry, architecture from the entry or the file name, size from the real parts */
   var am=/(x86_64|aarch64|arm64|i686)/i.exec(top.arch||top.file||""),arch=am?am[1]:"x86_64";
-  var sz=(top.parts&&top.parts.length)?top.parts.reduce(function(a,p){return a+(p.size||0)},0):top.size;
-  top.size=sz||top.size;
-  $("#dlbtntext").textContent=lab+" ("+arch+") · "+mb(top.size);
+  var sz=(selectedIso.parts&&selectedIso.parts.length)?selectedIso.parts.reduce(function(a,p){return a+(p.size||0)},0):selectedIso.size;
+  selectedIso.size=sz||selectedIso.size;
+  $("#dlbtntext").textContent=lab+" ("+arch+") · "+mb(selectedIso.size);
   /* the USB command uses the real file name from release.json; replace sdX with your USB stick */
-  $("#ddcmd").textContent="cd ~/Downloads\nsudo dd if="+top.file+" of=/dev/sdX bs=4M status=progress oflag=sync";
-  $("#dlsm").innerHTML='<a href="'+esc(top.link||RELS+top.tag)+'">'+tr("All files")+'</a><span title="'+esc(top.sha256)+'">SHA-256 '+esc(top.sha256.slice(0,12))+'&hellip;</span>';
+  $("#ddcmd").textContent="cd ~/Downloads\nsudo dd if="+selectedIso.file+" of=/dev/sdX bs=4M status=progress oflag=sync";
+  $("#dlsm").innerHTML='<a href="'+esc(selectedIso.link||RELS+selectedIso.tag)+'">'+tr("All files")+'</a><span title="'+esc(selectedIso.sha256||"")+'">SHA-256 '+esc((selectedIso.sha256||"").slice(0,12))+'&hellip;</span>';
+  var vl=$("#iso-variants");if(group.length>1){vl.hidden=false;vl.innerHTML="";["standard","compact","performance","alpha"].forEach(function(profile){var r=group.find(function(x){return x.compression===profile});if(!r)return;var u=r.url+(r.url.indexOf("?")<0?"?":"&")+"channel="+encodeURIComponent(r.channel||"Release")+"&compression="+profile;var a=document.createElement("a");a.href=u;a.innerHTML='<span>'+labels[profile]+'</span><span>'+mb(r.size||0)+'</span>';vl.appendChild(a)})}
+  if(window.showSaveFilePicker&&window.ReadableStream&&availableIsos.length)fetch("/iso-engine/health",{cache:"no-store"}).then(function(r){if(r.ok)engine.disabled=false;else throw 0}).catch(function(){$("#engine-status").textContent=tr("The in-page engine is not available on this site host yet.")});
   /* README button: https://…/sunshineos-site/?download=1#install starts the download from here, the visitor stays on this page */
   if(/[?&]download=1/.test(location.search)){
     $("#dlsm").textContent=tr("Your download is starting. Look in your browser's downloads.");
     try{history.replaceState(null,"",location.pathname+"#install")}catch(e){}
-    setTimeout(function(){location.assign(top.url)},700);
+    setTimeout(function(){location.assign(isoUrl)},700);
   }
   var ul=$("#newslist");ul.innerHTML="";
   rs.slice(0,6).forEach(function(r){
     var li=document.createElement("li");li.className="rv";
-    li.innerHTML='<a href="'+esc(r.link||RELS+r.tag)+'"><time datetime="'+esc(r.date)+'">'+esc(fd(r.date))+'</time><span class="ti">Sunshine OS '+esc(r.version)+'</span><span class="ex">'+esc(mb(r.size))+", SHA-256 "+esc(r.sha256.slice(0,12))+"&hellip;</span></a>";
+    li.innerHTML='<a href="'+esc(r.link||RELS+r.tag)+'"><time datetime="'+esc(r.date)+'">'+esc(fd(r.date))+'</time><span class="ti">Sunshine OS '+esc(r.version)+(r.compression?" · "+esc(labels[r.compression]||r.compression):"")+'</span><span class="ex">'+esc(mb(r.size))+", SHA-256 "+esc((r.sha256||"").slice(0,12))+"&hellip;</span></a>";
     ul.appendChild(li);rio.observe(li);
   });
 }).catch(function(){

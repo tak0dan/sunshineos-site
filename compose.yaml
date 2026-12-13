@@ -1,0 +1,25 @@
+services:
+  iso-parts:
+    build: ./engine
+    restart: unless-stopped
+    environment:
+      PORT: "3000"
+    expose:
+      - "3000"
+    networks:
+      - site
+
+  nginx:
+    build:
+      context: .
+      dockerfile: engine/site.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - iso-parts
+    ports:
+      - "8080:80"
+    networks:
+      - site
+
+networks:
+  site:

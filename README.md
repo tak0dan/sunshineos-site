@@ -28,8 +28,23 @@ system maintenance and recovery.
 
 ## Install
 
-The download button reads `release.json`, so the file name, version, architecture and size on the button always match the
-newest published ISO. The page also shows the USB command with the real file name, and the SHA-256 of the image.
+The gold download button remains the primary Cloudflare download. The current release's four compression builds appear below it:
+Standard (Zstd 15), Compact (Zstd 22), Performance (Zstd 11) and Alpha (Zstd 1). The secondary in-page engine fetches the
+selected image parts through the same site's Nginx endpoint and writes them to disk sequentially in the browser. The Linux
+and Windows download scripts are tertiary options for networks where Cloudflare is blocked and the browser engine is too slow.
+The page also shows the USB command with the real file name and the SHA-256 of the Standard image.
+
+GitHub Pages cannot run Nginx, so the browser engine is enabled only when the page is served by the included site container.
+To run the complete site locally, install Docker Compose and start it from this repository:
+
+```sh
+docker compose up --build
+# open http://localhost:8080
+```
+
+For a public deployment, serve this container at the website origin behind HTTPS. The Nginx endpoint accepts only ISO part
+paths from SunshineOS GitHub Releases; it follows GitHub's signed asset redirect server-side and streams the response without
+buffering it to disk or memory.
 
 ![Install section](assets/screenshots/install.png)
 
@@ -85,7 +100,10 @@ Edit `index.html`, add the translation of any new text to `tools/build-uk.py`, r
 ## Releasing
 
 `tools/release-github.sh` in the [Sunshine OS repository](https://github.com/tak0dan/SunshineOS) uploads the ISO and adds an
-entry to `release.json`. Push that file and the page shows the new version without any edit to `index.html`.
+entry to `release.json`. Its release title identifies the compression profile, and the site groups builds with the same version
+and date. Push that file and the page shows available builds without any edit to `index.html`. The Cloudflare Worker remains
+the primary download path. The in-page engine is served by `engine/server.mjs` behind the Nginx route in `engine/nginx.conf`;
+keep this endpoint at the website origin so the browser can read and combine the parts.
 
 ## Run locally
 

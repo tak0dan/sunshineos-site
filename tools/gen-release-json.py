@@ -52,8 +52,13 @@ for r in releases:
         if a["name"] == iso + ".sha256":
             try: sha = get(a["browser_download_url"], True).decode().split()[0]
             except Exception as e: print("no checksum for", iso, e, file=sys.stderr)
+    title = (r.get("name") or "") + " " + r.get("tag_name", "") + " " + iso
+    labels = {"15": "standard", "22": "compact", "11": "performance", "1": "alpha"}
+    zstd = re.search(r"zstd[ _-]?(15|22|11|1)(?:\D|$)", title, re.I)
+    named = re.search(r"\b(standard|compact|performance|alpha)\b", title, re.I)
+    compression = labels[zstd.group(1)] if zstd else (named.group(1).lower() if named else "standard")
     entries.append({"version": m["ver"], "edition": m["ed"] or "Sol", "channel": m["ch"], "date": m["day"], "tag": r["tag_name"], "file": iso,
-                    "size": sum(a["size"] for a in parts), "sha256": sha, "url": DL,
+                    "compression": compression, "size": sum(a["size"] for a in parts), "sha256": sha, "url": DL,
                     "parts": [{"url": a["browser_download_url"], "size": a["size"]} for a in parts]})
 # ---- declared entries: an ISO hosted anywhere, listed by writing it into releases/declared.json
 #   { "releases": [ { "file": "SunshineOS_13.4.7.1.7_Release_2026-12-01.iso",        (required; same naming scheme as the others)
@@ -78,17 +83,20 @@ for d in declared:
         if not sha and d.get("sha256_url"): sha = get(d["sha256_url"], True).decode().split()[0]
         if sha and not re.fullmatch(r"[0-9a-fA-F]{64}", sha): raise ValueError("sha256 is not 64 hex digits")
         if iso in have: print("declared entry", iso, "ignored: a GitHub release with that file name exists", file=sys.stderr); continue
+        compression = d.get("compression", "standard")
+        if compression not in {"standard", "compact", "performance", "alpha"}: raise ValueError("compression must be standard, compact, performance or alpha")
         e = {"version": m["ver"], "edition": m["ed"] or "Sol", "channel": m["ch"], "date": m["day"], "tag": d.get("tag", ""), "file": iso,
-             "size": sum(sizes), "sha256": sha.lower(), "url": DL, "parts": [{"url": u, "size": n} for u, n in zip(urls, sizes)]}
+             "compression": compression, "size": sum(sizes), "sha256": sha.lower(), "url": DL, "parts": [{"url": u, "size": n} for u, n in zip(urls, sizes)]}
         if d.get("link"): e["link"] = d["link"]
         entries.append(e)
     except Exception as ex:
         print("declared entry skipped:", d.get("file", "?"), "-", ex, file=sys.stderr)
-entries.sort(key=lambda e: (e["date"], [int(x) for x in e["version"].split(".")]), reverse=True)
+entries.sort(key=lambda e: (e["date"], [int(x) for x in e["version"].split(".")], e.get("compression") != "standard"), reverse=True)
 if not entries: sys.exit("no release with ISO parts found: release.json left unchanged")
 text = json.dumps({"releases": entries}, indent=2) + "\n"
 # the same choice as the download button, as plain text for the download scripts (they work where the Worker is blocked)
 stable = [e for e in entries if e["channel"] == "Release" and e["edition"] == "Sol" and e["sha256"]]
+stable.sort(key=lambda e: (e["date"], [int(x) for x in e["version"].split(".")], e.get("compression") == "standard"), reverse=True)
 if stable:
     latest = os.path.join(os.path.dirname(out) or ".", "download", "latest.txt")
     os.makedirs(os.path.dirname(latest), exist_ok=True)
