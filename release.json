@@ -5,6 +5,32 @@
       "edition": "Sol",
       "channel": "Release",
       "date": "2026-12-14",
+      "tag": "v13.4.8.1.17-release-2026-12-14-performance",
+      "file": "SunshineOS_13.4.8.1.17_Release_2026-12-14.iso",
+      "compression": "performance",
+      "size": 4730445824,
+      "sha256": "d0fde4e1eaeb3ec033b94f76cc4f0155153dc3d70b8feef30ffad6d2f9a7e812",
+      "url": "https://sunshineos-download.sunshineos.workers.dev/",
+      "parts": [
+        {
+          "url": "https://github.com/tak0dan/SunshineOS/releases/download/v13.4.8.1.17-release-2026-12-14-performance/SunshineOS_13.4.8.1.17_Release_2026-12-14.iso.part01",
+          "size": 1992294400
+        },
+        {
+          "url": "https://github.com/tak0dan/SunshineOS/releases/download/v13.4.8.1.17-release-2026-12-14-performance/SunshineOS_13.4.8.1.17_Release_2026-12-14.iso.part02",
+          "size": 1992294400
+        },
+        {
+          "url": "https://github.com/tak0dan/SunshineOS/releases/download/v13.4.8.1.17-release-2026-12-14-performance/SunshineOS_13.4.8.1.17_Release_2026-12-14.iso.part03",
+          "size": 745857024
+        }
+      ]
+    },
+    {
+      "version": "13.4.8.1.17",
+      "edition": "Sol",
+      "channel": "Release",
+      "date": "2026-12-14",
       "tag": "v13.4.8.1.17-release-2026-12-14-compact",
       "file": "SunshineOS_13.4.8.1.17_Release_2026-12-14.iso",
       "compression": "compact",
