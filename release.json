@@ -79,6 +79,32 @@
       ]
     },
     {
+      "version": "1.17",
+      "edition": "Sol",
+      "channel": "Testing",
+      "date": "2026-12-14",
+      "tag": "v1.17-testing-2026-12-14-alpha",
+      "file": "SunshineOS_1.17_Testing_2026-12-14.iso",
+      "compression": "alpha",
+      "size": 5362792448,
+      "sha256": "eb602910c9a4ac797fa6e9da7dbcd408fe9d8238c2f6f5333377cf9f60a02608",
+      "url": "https://sunshineos-download.sunshineos.workers.dev/",
+      "parts": [
+        {
+          "url": "https://github.com/tak0dan/SunshineOS/releases/download/v1.17-testing-2026-12-14-alpha/SunshineOS_1.17_Testing_2026-12-14.iso.part01",
+          "size": 1992294400
+        },
+        {
+          "url": "https://github.com/tak0dan/SunshineOS/releases/download/v1.17-testing-2026-12-14-alpha/SunshineOS_1.17_Testing_2026-12-14.iso.part02",
+          "size": 1992294400
+        },
+        {
+          "url": "https://github.com/tak0dan/SunshineOS/releases/download/v1.17-testing-2026-12-14-alpha/SunshineOS_1.17_Testing_2026-12-14.iso.part03",
+          "size": 1378203648
+        }
+      ]
+    },
+    {
       "version": "13.4.7.1.16",
       "edition": "Sol",
       "channel": "Release",
