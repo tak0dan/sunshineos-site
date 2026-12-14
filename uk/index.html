@@ -426,7 +426,7 @@ a.lang{width:auto;padding:0 10px;font:500 13px "JetBrains Mono",ui-monospace,mon
           <a class="btn primary" id="dlbtn" href="https://github.com/tak0dan/SunshineOS/releases"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.25 14.75V20.25H3.75V14.75M12 3.75L12 14M8.5 11.5L12 15L15.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><span id="dlbtntext">Перевіряємо останній ISO&hellip;</span></a>
           <span class="sm" id="dlsm"></span>
           <div class="iso-variants" id="iso-variants" hidden aria-label="Варіанти стиснення ISO"></div>
-          <p class="engine-note">Рекомендований спосіб завантаження — Cloudflare. Вбудований у сторінку рушій на базі Nginx — повільніший запасний варіант, який зберігає ISO через браузер. Якщо він надто повільний, скористайтеся скриптом завантаження для Linux або Windows. Потрібен браузер на Chromium із потоковим збереженням файлів.</p>
+          <p class="engine-note">Рекомендований спосіб завантаження — Cloudflare. Вбудований рушій JavaScript завантажує вибрані частини ISO та збирає їх в один файл у браузері. Цей спосіб може бути повільнішим; якщо він працює надто повільно, скористайтеся скриптом для Linux або Windows. Потрібен браузер Chromium із потоковим збереженням файлів.</p>
           <label class="sm engine-choice" for="engine-variant">Виберіть профіль стиснення для завантажувача<select id="engine-variant" disabled></select></label>
           <button class="btn secondary engine" id="enginebtn" type="button" disabled>Завантажити в браузері</button>
           <p class="sm" id="engine-status" role="status" aria-live="polite"></p>
@@ -918,8 +918,8 @@ Field($("#px"),hero,{intro:true,interactive:true});
 })();
 Field($("#fpx"),$("footer"),{up:true});
 
-/* Releases and the ISO download. The primary button uses the Cloudflare download endpoint. The secondary in-page engine fetches
-   release chunks from the Nginx endpoint shipped with this site, then writes them to disk sequentially. */
+/* Releases and the ISO download. The primary button uses the Cloudflare download endpoint. The secondary in-page JavaScript
+   engine fetches the published parts sequentially and assembles one file in the browser. */
 var RELS="https://github.com/tak0dan/SunshineOS/releases/tag/";
 function mb(n){return n>1e9?(n/1e9).toFixed(2)+tr(" GB"):Math.round(n/1e6)+tr(" MB")}
 function fd(s){try{return new Date(s).toLocaleDateString(UK?"uk":"en",{year:"numeric",month:"long",day:"numeric"})}catch(e){return s}}
@@ -928,19 +928,14 @@ btn.addEventListener("click",function(e){
   if(!isoUrl){e.preventDefault();location.href="https://github.com/tak0dan/SunshineOS/releases";return}
   $("#dlsm").textContent=tr("Your download is starting. Look in your browser's downloads.");   /* default action: the link downloads */
 });
-if(window.showSaveFilePicker&&window.ReadableStream){
-  fetch("/iso-engine/health",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-    if(d.status==="ok"&&selectedIso)engine.disabled=false;
-  }).catch(function(){engine.title="The in-page Nginx engine is not available on this site host yet.";$("#engine-status").textContent=tr("Вбудований рушій поки недоступний на цьому сервері сайту.")});
-}
 engineVariant.addEventListener("change",function(){selectedIso=availableIsos.find(function(r){return r.tag===engineVariant.value})||null});
 engine.addEventListener("click",async function(){
-  if(!selectedIso||!window.showSaveFilePicker){$("#engine-status").textContent="Use a Chromium based browser with file saving support for the in-page downloader.";return}
+  if(!selectedIso||!window.showSaveFilePicker){$("#engine-status").textContent=tr("Використовуйте браузер Chromium із підтримкою потокового збереження файлів.");return}
   var handle,writer,loaded=0,total=selectedIso.size||0;
   try{
     handle=await window.showSaveFilePicker({suggestedName:selectedIso.file});
     writer=await handle.createWritable();
-      var pieces=selectedIso.parts&&selectedIso.parts.length?selectedIso.parts:[null];
+    var pieces=selectedIso.parts&&selectedIso.parts.length?selectedIso.parts:[null];
     for(var i=0;i<pieces.length;i++){
       if(!pieces[i]||!selectedIso.tag)throw new Error("This release does not have downloadable parts for the in-page engine.");
       var partName=decodeURIComponent(new URL(pieces[i].url).pathname.split("/").pop());
@@ -982,7 +977,8 @@ fetch("../release.json",{cache:"no-cache"})
   $("#ddcmd").textContent="cd ~/Downloads\nsudo dd if="+selectedIso.file+" of=/dev/sdX bs=4M status=progress oflag=sync";
   $("#dlsm").innerHTML='<a href="'+esc(selectedIso.link||RELS+selectedIso.tag)+'">'+tr("All files")+'</a><span title="'+esc(selectedIso.sha256||"")+'">SHA-256 '+esc((selectedIso.sha256||"").slice(0,12))+'&hellip;</span>';
   var vl=$("#iso-variants");if(group.length>1){vl.hidden=false;vl.innerHTML="";["standard","compact","performance","alpha"].forEach(function(profile){var r=group.find(function(x){return x.compression===profile});if(!r)return;var u=r.url+(r.url.indexOf("?")<0?"?":"&")+"channel="+encodeURIComponent(r.channel||"Release")+"&compression="+profile;var a=document.createElement("a");a.href=u;a.innerHTML='<span>'+labels[profile]+'</span><span>'+mb(r.size||0)+'</span>';vl.appendChild(a)})}
-  if(window.showSaveFilePicker&&window.ReadableStream&&availableIsos.length)fetch("/iso-engine/health",{cache:"no-store"}).then(function(r){if(r.ok)engine.disabled=false;else throw 0}).catch(function(){$("#engine-status").textContent=tr("Вбудований рушій поки недоступний на цьому сервері сайту.")});
+  if(!window.showSaveFilePicker||!window.ReadableStream){engine.title=tr("Використовуйте браузер Chromium із підтримкою потокового збереження файлів.");$("#engine-status").textContent=tr("Використовуйте браузер Chromium із підтримкою потокового збереження файлів.")}
+  else if(availableIsos.length)fetch("/iso-engine/health",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(d.status==="ok")engine.disabled=false;else throw 0}).catch(function(){engine.title=tr("Вбудований рушій поки недоступний на цьому сервері сайту.");$("#engine-status").textContent=tr("Вбудований рушій поки недоступний на цьому сервері сайту.")});
   /* README button: https://…/sunshineos-site/?download=1#install starts the download from here, the visitor stays on this page */
   if(/[?&]download=1/.test(location.search)){
     $("#dlsm").textContent=tr("Your download is starting. Look in your browser's downloads.");

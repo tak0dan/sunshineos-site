@@ -88,6 +88,15 @@ header.nav.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdro
 .btn.primary:hover{background:color-mix(in srgb,var(--brand) 86%,white)}
 .btn.secondary{background:var(--surface);color:var(--text);border-color:var(--border-strong)}
 .btn.secondary:hover{background:var(--surface-2)}
+.btn.engine{border-color:var(--brand)}
+.btn.engine:hover{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.engine-note{max-width:34rem;color:var(--text-secondary);font-size:12px;line-height:1.55;margin:10px 0 0}
+.engine-choice{display:block;margin:10px 0 5px}
+.engine-choice select{display:block;margin-top:5px;width:min(100%,24rem);padding:9px 12px;color:var(--text);background:var(--surface);border:1px solid var(--brand);font:inherit}
+.iso-variants{display:grid;gap:6px;margin-top:8px;width:100%}
+.iso-variants a{display:flex;justify-content:space-between;gap:12px;padding:7px 9px;border:1px solid var(--border-subtle);color:var(--text-secondary);font-size:12px;text-decoration:none}
+.iso-variants a:hover{border-color:var(--brand);color:var(--text)}
+.iso-variants[hidden]{display:none}
 .tl{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14px;font-weight:500;color:var(--text);text-decoration:underline;text-underline-offset:4px;transition:color .15s;white-space:nowrap}
 .tl:hover{color:var(--brand)}
 .tl svg{width:20px;height:20px}

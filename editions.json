@@ -38,12 +38,12 @@
     {
       "name": "Sirius",
       "tagline": {
-        "en": "The declarative branch: packages and services described in one place. Still being tested.",
-        "uk": "Декларативна гілка: пакунки та служби описуються в одному місці. Ще тестується."
+        "en": "The experimental Nix branch, selectable in the shared ISO.",
+        "uk": "Експериментальна гілка Nix, доступна у спільному ISO."
       },
       "about": {
-        "en": "Everything of Sol, plus the Nix package manager (service enabled), the Sunshine Store running on UNI (pacman, AUR, Flatpak, AppImage in your own order of preference) and an automatic NixOS entry in the GRUB menu. It can still break: do not install it on a machine you rely on.",
-        "uk": "Усе, що є в Sol, плюс менеджер пакунків Nix (служба ввімкнена), Sunshine Store на основі UNI (pacman, AUR, Flatpak, AppImage у вашому порядку пріоритету) та автоматичний пункт NixOS у меню GRUB. Вона ще може ламатися: не встановлюйте її на комп'ютер, на який покладаєтеся."
+        "en": "Sol plus the Nix package manager and a declarative package and service setup. On the Starmap, allow unfree software and Nix experimental features are optional checkboxes and default off. Sirius requires an internet connection in the live installer.",
+        "uk": "Sol із менеджером пакунків Nix та декларативним описом пакунків і служб. На зоряній мапі можна окремо дозволити невільне ПЗ та експериментальні можливості Nix; типово обидва параметри вимкнені. Для вибору Sirius потрібен інтернет у живому інсталяторі."
       },
       "screenshots": [
         {
@@ -67,7 +67,11 @@
             "uk": "Шпалери Sirius"
           }
         }
-      ]
+      ],
+      "status": {
+        "en": "Choose Sirius on the Starmap in the shared SunshineOS ISO. It is not a separate ISO.",
+        "uk": "Оберіть Sirius на зоряній мапі спільного ISO SunshineOS. Це не окремий ISO."
+      }
     },
     {
       "name": "Betelgeuse",
@@ -250,6 +254,38 @@
           }
         }
       ]
+    },
+    {
+      "name": "Eirwen",
+      "tagline": {
+        "en": "A complete, plain-configuration NixOS Sun.",
+        "uk": "Повноцінне Сонце NixOS зі звичайною конфігурацією."
+      },
+      "about": {
+        "en": "Eirwen installs NixOS as the primary system, based on a rewrite of Tak_OS. Its readable configuration.nix is the system manifesto and can be edited with a GUI. Flakes and unfree software are disabled by default; each can be opted into on the Starmap. Eirwen needs internet access and is disabled in the installer while offline.",
+        "uk": "Eirwen встановлює NixOS як основну систему на основі переписаного Tak_OS. Її читабельний configuration.nix — маніфест системи, який можна редагувати у графічному редакторі. Flakes та невільне ПЗ типово вимкнені; кожен параметр можна окремо ввімкнути на зоряній мапі. Для Eirwen потрібен інтернет, тому без мережі в інсталяторі вона вимкнена."
+      },
+      "status": {
+        "en": "Select Eirwen from the Starmap in the shared ISO; it is not a separate ISO.",
+        "uk": "Оберіть Eirwen на зоряній мапі спільного ISO; це не окремий ISO."
+      },
+      "screenshots": []
+    },
+    {
+      "name": "Eliz",
+      "tagline": {
+        "en": "A warm, polished Sun with recovery and repair tools.",
+        "uk": "Тепле, вишукане Сонце з інструментами відновлення й ремонту."
+      },
+      "about": {
+        "en": "Eliz is a daily-use SunshineOS Sun dedicated to Yelyzaveta. It includes guided health checks and repair, recovery points around updates, rollback support, useful maintenance tools, and a broad selection of everyday software. Its palette is pink with a golden glow.",
+        "uk": "Eliz — Сонце SunshineOS для щоденного використання, присвячене Yelyzaveta. Воно містить зрозумілу перевірку й ремонт системи, точки відновлення під час оновлень, відкат, корисні інструменти обслуговування та широкий набір програм. Його палітра — рожева із золотим сяйвом."
+      },
+      "status": {
+        "en": "Select Eliz from the Starmap in the shared ISO; it is not a separate ISO.",
+        "uk": "Оберіть Eliz на зоряній мапі спільного ISO; це не окремий ISO."
+      },
+      "screenshots": []
     }
   ]
 }
