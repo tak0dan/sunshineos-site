@@ -426,12 +426,12 @@ a.lang{width:auto;padding:0 10px;font:500 13px "JetBrains Mono",ui-monospace,mon
           <a class="btn primary" id="dlbtn" href="https://github.com/tak0dan/SunshineOS/releases"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.25 14.75V20.25H3.75V14.75M12 3.75L12 14M8.5 11.5L12 15L15.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><span id="dlbtntext">Перевіряємо останній ISO&hellip;</span></a>
           <span class="sm" id="dlsm"></span>
           <div class="iso-variants" id="iso-variants" hidden aria-label="Варіанти стиснення ISO"></div>
-          <p class="engine-note">Рекомендований спосіб завантаження — Cloudflare. Вбудований рушій JavaScript завантажує вибрані частини ISO та збирає їх в один файл у браузері. Цей спосіб може бути повільнішим; якщо він працює надто повільно, скористайтеся скриптом для Linux або Windows. Потрібен браузер Chromium із потоковим збереженням файлів.</p>
+          <p class="engine-note">Рекомендований спосіб завантаження — Cloudflare. Вбудований рушій JavaScript отримує частини ISO з GitHub і збирає їх в один файл у браузері. Це може бути повільніше, а деякі мережі або браузери блокують запити до GitHub з іншого джерела; у такому разі скористайтеся скриптом для Linux або Windows нижче. Потрібен браузер Chromium із потоковим збереженням файлів.</p>
           <label class="sm engine-choice" for="engine-variant">Виберіть профіль стиснення для завантажувача<select id="engine-variant" disabled></select></label>
           <button class="btn secondary engine" id="enginebtn" type="button" disabled>Завантажити в браузері</button>
           <p class="sm" id="engine-status" role="status" aria-live="polite"></p>
           <a class="btn secondary" id="alled" href="editions/">All editions</a>
-          <span class="sm">Cloudflare заблоковано? Скористайтеся вбудованим завантажувачем вище. Якщо він надто повільний, завантажте скрипт для <a href="../download/sunshineos-download.sh" download>Linux</a> або <a href="../download/sunshineos-download.cmd" download>Windows</a>.</span>
+          <span class="sm">Cloudflare заблоковано? Спробуйте вбудований рушій вище. Якщо запити до GitHub заблоковано або завантаження надто повільне, завантажте скрипт для <a href="../download/sunshineos-download.sh" download>Linux</a> або <a href="../download/sunshineos-download.cmd" download>Windows</a>.</span>
         </div>
       </div>
       <div class="row">
@@ -635,13 +635,15 @@ cd SunshineOS
   </div>
 </footer>
 
-<script>
+<script type="module">
+import { streamIsoParts } from "./download/iso-engine.mjs";
 (function(){
 "use strict";
 var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var UK=document.documentElement.lang==="uk";
 var I18={"Checking the latest ISO…":"Перевіряємо останній ISO…"," is available":" доступний","Latest ISO: ":"Останній ISO: ",", published ":", опубліковано ","Your download is starting. Look in your browser's downloads.":"Завантаження починається. Дивіться завантаження у вашому браузері.","All files":"Усі файли","Download the ISO":"Завантажити ISO","Download complete: ":"Завантаження завершено: ","Download canceled.":"Завантаження скасовано.","Part ":"Частина "," of ":" із "," GB":" ГБ"," MB":" МБ"};
+I18["GitHub blocked the browser request. Use the Linux or Windows download script instead."]="GitHub заблокував запит браузера. Скористайтеся скриптом для Linux або Windows.";
 function tr(k){return UK&&I18[k]||k}
 /* years of the war: since 20 February 2014 (Crimea), full-scale since 24 February 2022 */
 function yrs(from){var n=new Date(),y=n.getFullYear()-from[0];if(n<new Date(from[0]+y,from[1]-1,from[2]))y--;return y}
@@ -931,25 +933,13 @@ btn.addEventListener("click",function(e){
 engineVariant.addEventListener("change",function(){selectedIso=availableIsos.find(function(r){return r.tag===engineVariant.value})||null});
 engine.addEventListener("click",async function(){
   if(!selectedIso||!window.showSaveFilePicker){$("#engine-status").textContent=tr("Використовуйте браузер Chromium із підтримкою потокового збереження файлів.");return}
-  var handle,writer,loaded=0,total=selectedIso.size||0;
+  var handle,writer;
   try{
     handle=await window.showSaveFilePicker({suggestedName:selectedIso.file});
     writer=await handle.createWritable();
-    var pieces=selectedIso.parts&&selectedIso.parts.length?selectedIso.parts:[null];
-    for(var i=0;i<pieces.length;i++){
-      if(!pieces[i]||!selectedIso.tag)throw new Error("This release does not have downloadable parts for the in-page engine.");
-      var partName=decodeURIComponent(new URL(pieces[i].url).pathname.split("/").pop());
-      var partUrl=new URL("/iso-engine/"+encodeURIComponent(selectedIso.tag)+"/"+encodeURIComponent(partName),location.origin).href;
-      var response=await fetch(partUrl,{cache:"no-store"});
-      if(!response.ok||!response.body)throw new Error("Part "+(i+1)+" request failed (HTTP "+response.status+").");
-      var reader=response.body.getReader(),partLoaded=0;
-      for(;;){var chunk=await reader.read();if(chunk.done)break;await writer.write(chunk.value);loaded+=chunk.value.byteLength;partLoaded+=chunk.value.byteLength;
-        $("#engine-status").textContent=tr("Part ")+(i+1)+tr(" of ")+pieces.length+" · "+(total?mb(loaded)+tr(" of ")+mb(total):mb(loaded))+"…";
-      }
-      if(pieces[i]&&partLoaded!==pieces[i].size)throw new Error("Part "+(i+1)+" has the wrong size; the partial ISO was discarded.");
-    }
-    await writer.close();writer=null;$("#engine-status").textContent=tr("Download complete: ")+selectedIso.file;
-  }catch(e){if(writer)try{await writer.abort()}catch(_){};$("#engine-status").textContent=e.name==="AbortError"?tr("Download canceled."):e.message||"The in-page download failed."}
+    await streamIsoParts(selectedIso,{writer:writer,onProgress:function(p){$("#engine-status").textContent=tr("Part ")+p.part+tr(" of ")+p.parts+" · "+mb(p.loaded)+tr(" of ")+mb(p.total)+"…"}});
+    writer=null;$("#engine-status").textContent=tr("Download complete: ")+selectedIso.file;
+  }catch(e){if(writer)try{await writer.abort()}catch(_){};var message=e.message||"The in-page download failed.";$("#engine-status").textContent=e.name==="AbortError"?tr("Download canceled."):message.indexOf("The browser could not read this GitHub release part")===0?tr("GitHub blocked the browser request. Use the Linux or Windows download script instead."):message}
 });
 fetch("../release.json",{cache:"no-cache"})
 .then(function(r){if(!r.ok)throw 0;return r.json()})
@@ -978,7 +968,7 @@ fetch("../release.json",{cache:"no-cache"})
   $("#dlsm").innerHTML='<a href="'+esc(selectedIso.link||RELS+selectedIso.tag)+'">'+tr("All files")+'</a><span title="'+esc(selectedIso.sha256||"")+'">SHA-256 '+esc((selectedIso.sha256||"").slice(0,12))+'&hellip;</span>';
   var vl=$("#iso-variants");if(group.length>1){vl.hidden=false;vl.innerHTML="";["standard","compact","performance","alpha"].forEach(function(profile){var r=group.find(function(x){return x.compression===profile});if(!r)return;var u=r.url+(r.url.indexOf("?")<0?"?":"&")+"channel="+encodeURIComponent(r.channel||"Release")+"&compression="+profile;var a=document.createElement("a");a.href=u;a.innerHTML='<span>'+labels[profile]+'</span><span>'+mb(r.size||0)+'</span>';vl.appendChild(a)})}
   if(!window.showSaveFilePicker||!window.ReadableStream){engine.title=tr("Використовуйте браузер Chromium із підтримкою потокового збереження файлів.");$("#engine-status").textContent=tr("Використовуйте браузер Chromium із підтримкою потокового збереження файлів.")}
-  else if(availableIsos.length)fetch("/iso-engine/health",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(d.status==="ok")engine.disabled=false;else throw 0}).catch(function(){engine.title=tr("Вбудований рушій поки недоступний на цьому сервері сайту.");$("#engine-status").textContent=tr("Вбудований рушій поки недоступний на цьому сервері сайту.")});
+  else if(availableIsos.length)engine.disabled=false;
   /* README button: https://…/sunshineos-site/?download=1#install starts the download from here, the visitor stays on this page */
   if(/[?&]download=1/.test(location.search)){
     $("#dlsm").textContent=tr("Your download is starting. Look in your browser's downloads.");

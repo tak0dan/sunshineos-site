@@ -29,24 +29,15 @@ system maintenance and recovery.
 ## Install
 
 The gold download button remains the primary Cloudflare download. The current release's four compression builds appear below it:
-Standard (Zstd 15), Compact (Zstd 22), Performance (Zstd 11) and Alpha (Zstd 1). The secondary in-page JavaScript engine fetches the
-selected image parts sequentially and writes them into one ISO in the browser. The Linux
-and Windows download scripts are tertiary options for networks where Cloudflare is blocked and the browser engine is too slow.
-The page also shows the USB command with the real file name and the SHA-256 of the Standard image.
+Standard (Zstd 15), Compact (Zstd 22), Performance (Zstd 11) and Alpha (Zstd 1). The secondary in-page JavaScript engine fetches
+selected image parts sequentially from GitHub and writes them into one ISO in the browser. Browser cross-origin or network policies
+may block these requests; the page reports that failure and points to the Linux and Windows scripts, which are tertiary options
+when Cloudflare is blocked or the browser engine is too slow. The page also shows the USB command with the real file name and the
+SHA-256 of the Standard image.
 
-GitHub Pages cannot run the site server, so the browser engine is enabled only when the page is served by the included Node.js site container.
-To run the complete site locally, install Docker Compose and start it from this repository:
-
-```sh
-docker compose up --build
-# open http://localhost:8080
-```
-
-For a public deployment, serve this container at the website origin behind HTTPS. The browser runs the download flow and combines
-the parts directly into the file selected by the visitor. The Node.js server serves the page and provides a same-origin byte
-stream for GitHub release parts, since GitHub's asset host does not allow browser cross-origin reads. It validates each release
-path and streams GitHub's signed asset response without buffering the ISO to disk or memory. No Nginx service or Cloudflare Worker
-is used by this engine.
+The engine is browser-only and works from the static GitHub Pages site; it needs no server, proxy, or container. It requires a
+Chromium browser with streaming file saving. GitHub may deny a browser's cross-origin request, depending on the network and
+browser, so the page keeps the Linux and Windows scripts available as a fallback.
 
 ![Install section](assets/screenshots/install.png)
 
@@ -104,8 +95,7 @@ Edit `index.html`, add the translation of any new text to `tools/build-uk.py`, r
 `tools/release-github.sh` in the [Sunshine OS repository](https://github.com/tak0dan/SunshineOS) uploads the ISO and adds an
 entry to `release.json`. Its release title identifies the compression profile, and the site groups builds with the same version
 and date. Push that file and the page shows available builds without any edit to `index.html`. The Cloudflare Worker remains
-the primary download path. The in-page JavaScript engine is in `index.html`; `engine/server.mjs` serves the site and streams
-validated release parts to it. Deploy the Node.js container at the website origin so the browser can read and combine the parts.
+the primary download path. The browser-only engine logic is in `download/iso-engine.mjs` and is loaded by `index.html`.
 
 ## Run locally
 
