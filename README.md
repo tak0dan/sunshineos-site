@@ -48,6 +48,22 @@ package-manager repair, disk encryption, and more.
 
 ![Features](assets/screenshots/features.png)
 
+## Suns and Moons
+
+The shared ISO uses a Starmap to choose a Sun and, where offered, optional Moons. Each Sun has its own system base,
+software profile, identity and wallpaper set. Read the current descriptions and release readiness on the
+[Suns page](suns/). Update that page whenever a notable Sun, Moon, installer or package-support change is published.
+
+Page source lives in `tools/make-suns.py`; edition cards use `editions.json` and `tools/make-editions.py`. After changing
+either source, regenerate both English and Ukrainian pages and review the generated diffs before publishing.
+
+```sh
+python3 tools/make-suns.py
+python3 tools/make-editions.py
+```
+
+See [docs/UPDATING-SUNS.md](docs/UPDATING-SUNS.md) for the update and release checklist.
+
 ## System tools
 
 Commands for checking and repairing the system: `sunshine-doctor`, `sunshine-snapshot`, `sunshine-identity`,
