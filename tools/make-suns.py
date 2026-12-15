@@ -14,7 +14,7 @@ UI = {
 
 ARTICLE = {
  "en": {
-  "lead": "When you install Sunshine OS, the installer shows a sky. Every star on it is an edition, and the one you click becomes your Sun. A sun can have moons: small, optional sets of choices that orbit it. There are six suns. Sol, Sirius and Betelgeuse come first, and Betelgeuse has seven moons; Capella, Polaris and Canopus follow. Each has its own logo and wallpapers.",
+  "lead": "When you install Sunshine OS, the installer shows a sky. Every star on it is an edition, and the one you click becomes your Sun. A sun can have moons: small, optional sets of choices that orbit it. The Starmap includes Arch-based and NixOS Suns in one shared ISO, plus future Suns that are shown but remain disabled until ready. Each Sun has its own approach, logo and wallpapers.",
   "suns": [
    {"id": "sol", "name": "Sol", "tag": "The main edition",
     "body": ["Sol is the Sunshine OS most people should install. It is Arch Linux with KDE Plasma and the Hyprland desktop, the Sunshine tools, Btrfs snapshots with restore points, and the Sunshine Store. It is the edition that gets tested the most and the only one released on the Release channel today.",
@@ -73,6 +73,8 @@ EXTRA = {
    "body": ["Polaris is a privacy-hardened XFCE desktop with security tools already installed, dressed in ASCII wallpapers. The firewall (nftables) blocks everything by default. Traffic can be sent through Tor, with bridge selection and a kill switch that cuts the network if Tor goes away.",
             "The tools are the usual ones for testing: Nmap, Wireshark, Metasploit and Ghidra, among others, and BlackArch can be set up from the Store. A lab mode opens the local network when you want to test on purpose, and closes it again when you are done; every change can be rolled back.",
             "The Tor routing, the kill switch and the lab mode were tested in a container with real network behaviour. The bridges and the XFCE look are still untested, so treat Polaris as a preview."]},
+  {"id": "midra", "name": "Midra", "tag": "A Gentoo Sun for a future release",
+   "body": ["Midra is planned around a Gentoo Stage 3 base, with a command interpreter that accepts familiar pacman-style commands and translates them into Portage operations.", "The concept uses a neon toxic yellow-orange palette and frenzy-flame artwork. Midra is a roadmap entry: it is visible as a future star but is disabled and cannot be selected in the installer yet."]},
   {"id": "canopus", "name": "Canopus", "tag": "For the people who build Sunshine OS",
    "body": ["Canopus is the image for the developers of Sunshine OS itself. One checkout builds the ISO, the Docker builder image, the WSL image and the store package; the command is <code>sunshine-hack</code>.",
             "Every part of the system is a component that can be swapped for another: a changed app catalogue, a new <code>sunshine-update</code>, other Calamares branding. The local choices live in one git-ignored file, and the tracked files are never edited. A virtual machine boots the unpacked filesystem directly (QEMU with virtiofs), so the loop is: edit, sync, boot in seconds, with no ISO to compress.",
@@ -87,6 +89,8 @@ EXTRA = {
    "body": ["Polaris — це XFCE з посиленою приватністю та вже встановленими інструментами безпеки, у ASCII-шпалерах. Брандмауер (nftables) за замовчуванням блокує все. Трафік можна пустити через Tor, з вибором мостів і вимикачем, що відрізає мережу, якщо Tor зникає.",
             "Інструменти — звичні для тестування: Nmap, Wireshark, Metasploit, Ghidra та інші, а BlackArch можна налаштувати зі Store. Режим лабораторії відкриває локальну мережу, коли ви тестуєте навмисно, і закриває її після; кожну зміну можна відкотити.",
             "Маршрутизацію через Tor, вимикач і режим лабораторії перевірено в контейнері зі справжньою мережею. Мости та вигляд XFCE ще не перевірені, тож вважайте Polaris попереднім переглядом."]},
+  {"id": "midra", "name": "Midra", "tag": "Gentoo у майбутньому випуску",
+   "body": ["Midra планується на базі Gentoo Stage 3 з інтерпретатором команд: він прийматиме звичний синтаксис pacman і перетворюватиме його на операції Portage.", "Концепція має неонову токсично-жовто-помаранчеву палітру та вогняне оформлення. Midra поки що лише у планах: зоря показана як майбутня, вимкнена і недоступна для вибору в інсталяторі."]},
   {"id": "canopus", "name": "Canopus", "tag": "Для тих, хто будує Sunshine OS",
    "body": ["Canopus — образ для розробників самої Sunshine OS. З одного репозиторію збираються ISO, образ Docker-збирача, образ WSL і пакунок Store; команда — <code>sunshine-hack</code>.",
             "Кожна частина системи — компонент, який можна замінити іншим: змінений каталог програм, новий <code>sunshine-update</code>, інше оформлення Calamares. Локальний вибір живе в одному файлі поза git, а відстежувані файли ніколи не змінюються. Віртуальна машина завантажує розпаковану файлову систему напряму (QEMU з virtiofs), тож цикл такий: змінив, синхронізував, завантажив за секунди, без стискання ISO.",
