@@ -100,3 +100,7 @@ python3 -m http.server 8000
 [Буча](https://uk.wikipedia.org/wiki/Бучанська_різанина) · [Ірпінь](https://uk.wikipedia.org/wiki/Битва_за_Ірпінь) · [Крим](https://uk.wikipedia.org/wiki/Анексія_Криму_(2014)) · [Донецьк і Луганськ](https://uk.wikipedia.org/wiki/Війна_на_сході_України) · [Кримські татари](https://uk.wikipedia.org/wiki/Депортація_кримських_татар) · [Викрадені діти](https://uk.wikipedia.org/wiki/Викрадення_дітей_під_час_російського_вторгнення_в_Україну) · [Воєнні злочини](https://uk.wikipedia.org/wiki/Воєнні_злочини_Росії) · [Повномасштабне вторгнення](https://uk.wikipedia.org/wiki/Російське_вторгнення_в_Україну_(з_2022))
 
 <p align="center"><b>#StayWithUkraine</b> &nbsp;·&nbsp; <b>#russiaIsATerroristState</b></p>
+
+## Сонця й місяці
+
+Спільний ISO використовує зоряну мапу для вибору Сонця та, де є, місяців. Доступно вісім Сонць (Sol, Sirius, Betelgeuse, Capella, Polaris, Canopus, Eirwen, Eliz); Priorus (основа Arch, Gentoo Portage, фіолетовий і жовтий) і Midra (Gentoo Stage 3 з KDE Plasma, попередній перегляд) працюють лише онлайн і ще не перевірені від початку до кінця. Опис і готовність дивіться на [сторінці сонць](uk/suns/).

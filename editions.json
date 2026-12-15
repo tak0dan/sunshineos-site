@@ -288,18 +288,34 @@
       "screenshots": []
     },
     {
-      "name": "Midra",
+      "name": "Priorus",
       "tagline": {
-        "en": "A planned Gentoo Sun with familiar pacman-style commands.",
-        "uk": "Заплановане Сонце Gentoo зі звичними командами pacman."
+        "en": "New: Arch base, Gentoo Portage for your software. Online-only.",
+        "uk": "Нове: основа Arch, Gentoo Portage для вашого ПЗ. Лише онлайн."
       },
       "about": {
-        "en": "Midra is planned around a Gentoo Stage 3 base with Portage and a command layer that translates a reviewed subset of pacman syntax. Its visual identity uses a sulfur-yellow eclipse with a black core, turbulent flame ribbons and soot-dark shadows. Its five wallpapers follow the shared SunshineOS scenes: a girl holding the Sun, the celestial gate, an orbital Sun, a radiant flame bloom and a mountain dawn.",
-        "uk": "Midra планується на базі Gentoo Stage 3 з Portage та шаром команд, який перетворює перевірену частину синтаксису pacman. Її візуальний образ — сірчано-жовте затемнення з чорним ядром, мінливими язиками полум’я та темними тінями. П’ять шпалер відтворюють спільні сцени SunshineOS: дівчина із Сонцем у руках, небесна брама, орбітальне Сонце, сяйний вогняний цвіт і гірський світанок."
+        "en": "Priorus keeps the Arch base (kernel, boot loader, firmware, drivers and desktop session stay with pacman) and lets Gentoo Portage build and install the software you add, with a generated file map that stops Portage from overwriting pacman-owned files. It uses the same pacman-style command interpreter as Midra. Its colours are purple with a yellow accent (provisional until the Priorus star file is published).",
+        "uk": "Priorus зберігає основу Arch (ядро, завантажувач, мікропрограми, драйвери й сеанс стільниці лишаються за pacman), а Gentoo Portage збирає й встановлює ваше ПЗ; згенерована мапа файлів не дає Portage перезаписати файли pacman. Інтерпретатор команд у стилі pacman той самий, що й у Midra. Кольори — фіолетовий із жовтим акцентом (тимчасово, доки не опубліковано файл зорі Priorus)."
       },
       "status": {
-        "en": "Visible as a planned Sun on the Starmap, but not installable yet. The Gentoo setup requires internet access.",
-        "uk": "Видиме на зоряній мапі як заплановане Сонце, але поки недоступне для встановлення. Налаштування Gentoo потребує інтернету."
+        "en": "New and not yet tested end to end. Online-only: needs a network connection in the live installer. Selectable from the Starmap only when the ISO offers it.",
+        "uk": "Новий, ще не перевірений від початку до кінця. Лише онлайн: потрібне мережеве з'єднання в живому інсталяторі. Вибір на мапі лише коли ISO його пропонує."
+      },
+      "screenshots": []
+    },
+    {
+      "name": "Midra",
+      "tagline": {
+        "en": "Preview: Gentoo Stage 3 with KDE Plasma, online-only.",
+        "uk": "Попередній перегляд: Gentoo Stage 3 з KDE Plasma, лише онлайн."
+      },
+      "about": {
+        "en": "Midra pulls a Gentoo Stage 3 at installation and builds the system with KDE Plasma through Portage, with a command layer that translates a reviewed subset of pacman syntax. Its identity is a sulfur-yellow eclipse with a black core and turbulent flame ribbons; five wallpapers follow the shared SunshineOS scenes.",
+        "uk": "Midra під час встановлення завантажує Gentoo Stage 3 і збирає систему з KDE Plasma через Portage, з шаром команд, що перетворює перевірену частину синтаксису pacman. Образ — сірчано-жовте затемнення з чорним ядром і язиками полум'я; п'ять шпалер відтворюють спільні сцени SunshineOS."
+      },
+      "status": {
+        "en": "Preview. Visible on the Starmap but disabled and not installable yet; online-only. It becomes selectable only after its installation test passes.",
+        "uk": "Попередній перегляд. Видима на мапі, але вимкнена й поки не встановлюється; лише онлайн. Стане доступною після проходження тесту встановлення."
       },
       "screenshots": []
     }
