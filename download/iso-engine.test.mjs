@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { streamIsoParts } from "./iso-engine.mjs";
 
 const tag = "v13.4.8.1.18-release-2026-12-14";
@@ -14,13 +15,21 @@ function response(data, status = 200) {
 function setup(parts, answers) {
   const written = [];
   const progress = [];
-  const release = { tag, parts: parts.map(([name, data]) => ({ url: asset(name), size: data.reduce((n, c) => n + c.length, 0) })) };
+  const release = {
+    tag,
+    sha256: createHash("sha256").update(Buffer.concat(parts.flatMap(([, chunks]) => chunks.map((chunk) => Buffer.from(chunk))))).digest("hex"),
+    parts: parts.map(([name, data]) => ({ url: asset(name), size: data.reduce((n, c) => n + c.length, 0) })),
+  };
   const fetchImpl = async (url, options) => {
     assert.equal(options.mode, "cors");
     assert.equal(options.cache, "no-store");
     return answers ? answers(url) : response(parts.find(([name]) => url.endsWith(name))[1]);
   };
-  const writer = { async write(chunk) { written.push(...chunk); }, async close() { this.closed = true; } };
+  const writer = {
+    async write(chunk) { written.push(...chunk); },
+    async close() { this.closed = true; },
+    async abort(error) { this.aborted = error; },
+  };
   return { release, fetchImpl, writer, written, progress, onProgress: (item) => progress.push(item) };
 }
 
@@ -29,14 +38,34 @@ test("streams multiple parts in order, reports progress, and closes the file", a
   const result = await streamIsoParts(s.release, s);
   assert.deepEqual(s.written, [1, 2, 3, 4, 5]);
   assert.equal(s.writer.closed, true);
-  assert.deepEqual(result, { loaded: 5, total: 5 });
+  assert.deepEqual(result, { loaded: 5, total: 5, sha256: s.release.sha256 });
   assert.equal(s.progress.at(-1).loaded, 5);
+  assert.equal(s.writer.aborted, undefined);
 });
 
 test("rejects missing parts before requesting or writing", async () => {
   const s = setup([]); s.release.parts = [];
   await assert.rejects(streamIsoParts(s.release, s), /does not have downloadable parts/);
   assert.deepEqual(s.written, []);
+});
+
+test("rejects missing or malformed SHA-256 metadata before requesting a part", async () => {
+  for (const digest of [undefined, "abc", "g".repeat(64)]) {
+    const s = setup([[filepart(1), [bytes(1)]]]);
+    s.release.sha256 = digest;
+    let called = false;
+    s.fetchImpl = async () => { called = true; };
+    await assert.rejects(streamIsoParts(s.release, s), /valid SHA-256 checksum/);
+    assert.equal(called, false);
+  }
+});
+
+test("rejects a same-size payload with the wrong SHA-256 and aborts the partial file", async () => {
+  const s = setup([[filepart(1), [bytes(1, 2, 3)]]]);
+  s.release.sha256 = "0".repeat(64);
+  await assert.rejects(streamIsoParts(s.release, s), /failed SHA-256 verification/);
+  assert.equal(s.writer.closed, undefined);
+  assert.match(s.writer.aborted.message, /failed SHA-256/);
 });
 
 test("rejects malformed, zero, unsafe, and mismatched part metadata", async (t) => {
@@ -62,6 +91,7 @@ test("reports cross-origin/network blocks with script fallback", async () => {
   await assert.rejects(streamIsoParts(s.release, s), /cross-origin access was blocked.*download script/);
   assert.deepEqual(s.written, []);
   assert.equal(s.writer.closed, undefined);
+  assert.match(s.writer.aborted.message, /cross-origin access was blocked/);
 });
 
 test("rejects HTTP errors, missing streams, truncated data, and oversized data", async (t) => {
@@ -75,7 +105,23 @@ test("rejects HTTP errors, missing streams, truncated data, and oversized data",
     const s = setup([[filepart(1), [bytes(1, 2)]]], answer);
     await assert.rejects(streamIsoParts(s.release, s), pattern);
     assert.equal(s.writer.closed, undefined);
+    assert.ok(s.writer.aborted);
   });
+});
+
+test("cancels the active response stream and aborts the output writer", async () => {
+  const s = setup([[filepart(1), [bytes(1, 2)]]]);
+  const controller = new AbortController();
+  s.fetchImpl = async (_url, { signal }) => {
+    assert.equal(signal, controller.signal);
+    return { ok: true, status: 200, body: new ReadableStream({ start(c) {
+      c.enqueue(bytes(1));
+      setTimeout(() => controller.abort(new DOMException("Canceled", "AbortError")), 0);
+    } }) };
+  };
+  await assert.rejects(streamIsoParts(s.release, { ...s, signal: controller.signal }), { name: "AbortError" });
+  assert.equal(s.writer.closed, undefined);
+  assert.equal(s.writer.aborted.name, "AbortError");
 });
 
 test("seeded randomized hostile URLs never reach fetch", async () => {

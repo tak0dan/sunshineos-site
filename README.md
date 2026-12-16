@@ -30,14 +30,16 @@ system maintenance and recovery.
 
 The gold download button remains the primary Cloudflare download. The current release's four compression builds appear below it:
 Standard (Zstd 15), Compact (Zstd 22), Performance (Zstd 11) and Alpha (Zstd 1). The secondary in-page JavaScript engine fetches
-selected image parts sequentially from GitHub and writes them into one ISO in the browser. Browser cross-origin or network policies
+selected image parts sequentially from GitHub, assembles them in the browser and verifies the final SHA-256 before saving. A cancel
+button stops the active request and discards the partial file. Browser cross-origin or network policies
 may block these requests; the page reports that failure and points to the Linux and Windows scripts, which are tertiary options
 when Cloudflare is blocked or the browser engine is too slow. The page also shows the USB command with the real file name and the
 SHA-256 of the Standard image.
 
 The engine is browser-only and works from the static GitHub Pages site; it needs no server, proxy, or container. It requires a
-Chromium browser with streaming file saving. GitHub may deny a browser's cross-origin request, depending on the network and
-browser, so the page keeps the Linux and Windows scripts available as a fallback.
+Chromium browser with streaming file saving. The hash implementation is vendored locally, so the engine makes no runtime request to a
+third-party hashing CDN. GitHub may deny a browser's cross-origin request, depending on the network and browser, so the page keeps the
+Linux and Windows scripts available as a fallback.
 
 ![Install section](assets/screenshots/install.png)
 
