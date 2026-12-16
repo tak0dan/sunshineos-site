@@ -54,7 +54,7 @@ package-manager repair, disk encryption, and more.
 
 The shared ISO uses a Starmap to choose a Sun and, where offered, optional Moons. Each Sun has its own system base,
 software profile, identity and wallpaper set. Read the current descriptions and release readiness on the
-[Suns page](suns/). Eight Suns are available (Sol, Sirius, Betelgeuse, Capella, Polaris, Canopus, Eirwen, Eliz); Priorus (Arch base, Gentoo Portage, purple and yellow) and Midra (Gentoo Stage 3 with KDE Plasma, preview) are online-only and not yet tested end to end. Update that page whenever a notable Sun, Moon, installer or package-support change is published.
+[Suns page](suns/). Ten Suns are represented on the Starmap: Sol, Sirius, Betelgeuse, Capella, Polaris, Canopus, Eirwen, Eliz, Priorus and Midra. Eight are listed as available; Priorus and Midra remain online-only previews pending end-to-end installation tests. Update that page whenever a notable Sun, Moon, installer or package-support change is published.
 
 Page source lives in `tools/make-suns.py`; edition cards use `editions.json` and `tools/make-editions.py`. After changing
 either source, regenerate both English and Ukrainian pages and review the generated diffs before publishing.
