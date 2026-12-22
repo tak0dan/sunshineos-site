@@ -4,6 +4,9 @@ header and footer are taken from index.html and uk/index.html (like tools/make-e
 a sun is used when assets/suns/<id>.jpg exists. usage: python3 tools/make-suns.py"""
 import re, pathlib, html
 root = pathlib.Path(__file__).resolve().parent.parent
+import sys
+sys.path.insert(0, str(root / "tools"))
+from scale_css import scale_last_style
 
 UI = {
  "en": {"lang": "en", "title": "The suns of Sunshine OS", "desc": "Sol, Sirius, Betelgeuse and its moons, Priorus, Midra and the other suns: the editions of Sunshine OS you choose on the star map.",
@@ -140,7 +143,8 @@ def build(code):
     style = re.search(r"<style>.*?</style>", src, re.S).group(0)
     header = re.search(r"<header class=\"nav\".*?</header>", src, re.S).group(0)
     footer = re.search(r"<footer>.*?</footer>", src, re.S).group(0)
-    fonts = re.search(r"<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">.*?rel=\"stylesheet\">", src, re.S).group(0)
+    fonts = re.search(r"<link rel=\"preload\" href=\"(?:\.\./)?assets/fonts/geist-latin.woff2\".*?fonts.css\">", src, re.S).group(0)
+    fonts = re.sub(r'(href)="(?:\.\./)?assets/', lambda m: '%s="%s' % (m.group(1), t["assets"]), fonts)
     themescript = re.search(r"<script>\ntry\{var t=localStorage.*?</script>", src, re.S).group(0)
     def fix(h):
         h = re.sub(r'(href|src)="(?:\.\./)?assets/', lambda m: '%s="%s' % (m.group(1), t["assets"]), h)
@@ -225,6 +229,7 @@ FOOTER
         page = page.replace(k, v)
     out = root / ("suns" if code == "en" else "uk/suns")
     out.mkdir(parents=True, exist_ok=True)
+    page = scale_last_style(page)
     (out / "index.html").write_text(page, encoding="utf-8")
     print("wrote", out / "index.html", len(page), "bytes")
 

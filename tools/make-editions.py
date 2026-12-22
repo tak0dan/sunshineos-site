@@ -6,6 +6,9 @@ after re-running this script. The content comes from editions.json (what each ed
 usage: python3 tools/make-editions.py"""
 import re, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
+import sys
+sys.path.insert(0, str(root / "tools"))
+from scale_css import scale_last_style
 
 L = {
  "en": {"title": "All editions", "intro": "Sunshine OS comes in editions. An edition is a line of the distribution; the channel says how finished a build is.",
@@ -28,7 +31,8 @@ def build(code):
     style = re.search(r"<style>.*?</style>", src, re.S).group(0)
     header = re.search(r"<header class=\"nav\".*?</header>", src, re.S).group(0)
     footer = re.search(r"<footer>.*?</footer>", src, re.S).group(0)
-    fonts = re.search(r"<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">.*?rel=\"stylesheet\">", src, re.S).group(0)
+    fonts = re.search(r"<link rel=\"preload\" href=\"(?:\.\./)?assets/fonts/geist-latin.woff2\".*?fonts.css\">", src, re.S).group(0)
+    fonts = re.sub(r'(href)="(?:\.\./)?assets/', lambda m: '%s="%s' % (m.group(1), t["assets"]), fonts)
     themescript = re.search(r"<script>\ntry\{var t=localStorage.*?</script>", src, re.S).group(0)
     def fix(h):
         h = re.sub(r'(href|src)="(?:\.\./)?assets/', lambda m: '%s="%s' % (m.group(1), t["assets"]), h)
@@ -137,6 +141,7 @@ Promise.all([fetch(D+"editions.json",{{cache:"no-cache"}}).then(function(r){{ret
 '''
     out = root / ("editions" if code == "en" else "uk/editions")
     out.mkdir(parents=True, exist_ok=True)
+    page = scale_last_style(page)
     (out / "index.html").write_text(page, encoding="utf-8")
     print("wrote", out / "index.html", len(page), "bytes")
 
