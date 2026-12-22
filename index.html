@@ -14,9 +14,9 @@
 <link rel="alternate" hreflang="uk" href="https://tak0dan.github.io/sunshineos-site/uk/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'" rel="stylesheet">
 <script>
-try{var t=localStorage.getItem("sunshine-theme");if(["sunrise","noon","ember","dusk","midnight"].indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}
+try{var t=localStorage.getItem("sunshine-theme");if(["sunrise","noon","ember","dusk","midnight"].indexOf(t)>-1)document.documentElement.dataset.theme=t;else if(!t&&matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.dataset.theme="noon"}catch(e){}
 </script>
 <style>
 :root,[data-theme="sunrise"]{
@@ -66,7 +66,7 @@ header.nav.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdro
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 15px "JetBrains Mono",monospace}
 .brand img{width:24px;height:24px}
 .navlinks{display:none;align-items:center;margin-left:8px}
-@media(min-width:768px){.navlinks{display:flex}}
+@media(min-width:1024px){.navlinks{display:flex}}
 .navlinks a{padding:6px 12px;font-size:14px;white-space:nowrap;color:var(--text-secondary);text-decoration:none;transition:background-color .15s}
 .navlinks a:hover{background:var(--surface-2);color:var(--text)}
 .navr{margin-left:auto;display:flex;align-items:center;gap:6px}
@@ -75,13 +75,13 @@ header.nav.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdro
 .ib:active{transform:scale(.96)}
 .ib svg{width:20px;height:20px}
 .hide-s{display:none}
-@media(min-width:768px){.hide-s{display:inline-flex}.menu-b{display:none}}
+@media(min-width:1024px){.hide-s{display:inline-flex}.menu-b{display:none}}
 .navr .btn{margin-left:8px;height:32px;padding:0 16px;font-size:14px}
 #menu{display:none;position:absolute;left:0;right:0;top:56px;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-subtle)}
 #menu.open{display:block}
 #menu nav{max-width:72rem;margin:0 auto;padding:8px 16px;display:flex;flex-direction:column}
 #menu a,#menu button{padding:12px 0;font-size:15px;color:var(--text-secondary);text-decoration:none;text-align:left;background:none;border:0;cursor:pointer;font-family:Geist,sans-serif}
-@media(min-width:768px){#menu{display:none!important}}
+@media(min-width:1024px){#menu{display:none!important}}
 
 /* buttons / links */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 20px;font-size:15px;font-weight:500;border:1px solid transparent;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s,transform .15s}
@@ -117,8 +117,6 @@ header.nav.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdro
 .pill svg{width:16px;height:16px;flex:none}
 .pill[hidden]{display:none}
 .stage{--S:768px;--G:120px;position:relative;width:var(--S);max-width:100%;height:var(--S)}
-@media(max-width:1180px){.stage{--S:512px;--G:80px}}
-@media(max-width:760px){.stage{--S:320px;--G:50px}}
 /* the halo: a half circle of pixel rays around the A, drawn on the same cell grid as the logo (page only) */
 .stage{--c:calc(var(--S) / 64)}
 #halo{position:absolute;left:calc(var(--c) * -20);top:calc(var(--c) * -20);width:calc(var(--c) * 104);height:calc(var(--c) * 76);image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none}
@@ -336,6 +334,128 @@ a.lang{width:auto;padding:0 10px;font:500 13px "JetBrains Mono",ui-monospace,mon
 #ukraine a:hover{color:#fff;background:#b10f0f}
 #ukraine ul{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;padding:0;font-size:14px}
 #ukraine .tags{margin-top:40px;padding-top:24px;border-top:1px solid #5a0f0f;display:flex;flex-wrap:wrap;gap:8px 28px;font:600 15px "JetBrains Mono",ui-monospace,monospace}
+
+/* ---- phone first: touch targets, no sideways overflow, colour scheme ---- */
+:root{color-scheme:dark}[data-theme="noon"]{color-scheme:light}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-wrap:break-word}
+body{overflow-x:clip}
+.row>*,.about>*,.head>*,.dl>*,.blk,.cmd,.fig{min-width:0}
+.btn{height:auto;min-height:44px;min-width:44px;padding-top:8px;padding-bottom:8px;white-space:normal;text-align:center;line-height:1.3}
+.navr .btn{height:auto;min-height:44px}
+.ib{width:44px;height:44px}
+a.lang{min-width:44px}
+.brand{min-height:44px}
+.navlinks a{display:inline-flex;align-items:center;min-height:44px}
+.pill{min-height:44px}
+.tl{min-height:44px}
+.tabs button,.dn,.themes button{min-height:44px;padding-left:14px;padding-right:14px}
+.themes{gap:0 4px}
+.themes li{align-items:center}
+.iso-variants a{min-height:44px;align-items:center}
+.engine-choice select{min-height:44px}
+footer .fl{display:inline-flex;align-items:center;min-height:44px}
+footer ul{gap:0}
+.fig a{display:inline-flex;align-items:center;min-height:44px}
+.dl .sm a{display:inline-block;padding:10px 4px}
+.dl .sm{gap:4px 12px}
+.dl #alled{height:auto;min-height:44px}
+.stage{--S:320px;--G:50px}
+@media(min-width:761px){.stage{--S:512px;--G:80px}}
+@media(min-width:1600px){.stage{--S:640px;--G:100px}}
+@media(min-width:2200px){.stage{--S:768px;--G:120px}}
+@media(min-width:2500px){.stage{--S:896px;--G:140px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caret{animation:none}}
+
+/* ---- sun cards, family of tools, status ---- */
+.chip{display:inline-block;margin-left:8px;padding:2px 8px;border:1px solid var(--border-strong);font:500 11px/1.5 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.02em;text-transform:uppercase;color:var(--text-secondary);vertical-align:middle;white-space:nowrap}
+.chip.st-stable{border-color:var(--ok);color:var(--ok)}
+.chip.st-beta,.chip.st-alpha{border-color:var(--brand);color:var(--brand)}
+.chip.st-preview,.chip.st-dev{border-color:var(--mid);color:var(--mid)}
+.sunlist,.famlist{display:grid;gap:16px;list-style:none;padding:0;grid-template-columns:minmax(0,1fr)}
+.scard,.fcard{min-width:0;display:flex;gap:16px;align-items:flex-start;background:var(--surface);padding:20px;box-shadow:0 0 0 1px var(--border-subtle);transition:box-shadow .15s}
+.scard:hover,.fcard:hover{box-shadow:0 0 0 1px var(--border-strong)}
+.scard img{flex:none;width:64px;height:64px;object-fit:contain}
+.scard h3,.fcard h3{font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.4}
+.scard p,.fcard p{margin-top:8px;font-size:14px;line-height:1.6;color:var(--text-secondary);text-wrap:pretty}
+.fcard{flex-direction:column;gap:0}
+.fcard .m{margin-top:10px;font:400 12px/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--text-muted)}
+.fcard a.ln{display:inline-flex;align-items:center;min-height:44px}
+.statgrid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+.statgrid ul{margin-top:12px;padding-left:18px;color:var(--text-secondary);font-size:15px;line-height:1.65}
+.statgrid li{margin-top:6px}
+.statgrid h3{font-size:18px;font-weight:500;border-top:1px solid var(--border-strong);padding-top:16px}
+@media(min-width:640px){.sunlist,.famlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:768px){.statgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}}
+
+/* ---- PC first: use the whole screen from 1024 px up ---- */
+@media(min-width:1024px){
+  .navin,#menu nav,footer .in,.inner{max-width:none;padding-left:clamp(24px,4.5vw,160px);padding-right:clamp(24px,4.5vw,160px)}
+  .navin{height:64px}
+  .hero{margin-top:-64px;padding-top:64px}
+  .navlinks a{font-size:15px;padding:6px 16px}
+  .sunlist{grid-template-columns:repeat(auto-fill,minmax(22rem,1fr))}
+  .famlist{grid-template-columns:repeat(auto-fill,minmax(20rem,1fr))}
+  .statgrid{grid-template-columns:repeat(auto-fit,minmax(22rem,1fr))}
+  .cols3{grid-template-columns:repeat(auto-fill,minmax(20rem,1fr));gap:40px 32px}
+  .cmds{grid-template-columns:repeat(auto-fill,minmax(24rem,1fr))}
+  .about{grid-template-columns:1.2fr 1fr;gap:clamp(48px,6vw,160px)}
+  .quote{max-width:40rem;justify-self:stretch}
+  .shots{grid-template-columns:repeat(auto-fill,minmax(26rem,1fr))}
+  .head .t{max-width:48rem}
+  .term2 pre{min-height:520px}
+}
+@media(min-width:1280px){
+  /* hero: the logo on the left, the words on the right */
+  .hero .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr repeat(5,auto) 1fr;column-gap:clamp(32px,5vw,140px);align-items:center;justify-items:start;text-align:left;padding:48px clamp(24px,4.5vw,160px) 72px}
+  .hero .col>.stage{grid-column:1;grid-row:1/-1;justify-self:center;align-self:center}
+  .hero .col>:not(.stage){grid-column:2}
+  .hero .col>.pill{grid-row:2;margin-bottom:24px}
+  .hero .col>h1{grid-row:3}
+  .hero .col>h2.hh{grid-row:3;margin-top:0;max-width:none;font-size:clamp(34px,3.1vw,84px)}
+  .hero .col>p.d{grid-row:4;max-width:44em;font-size:clamp(16px,1.2vw,30px);text-wrap:pretty}
+  .hero .col>p.d.tag{grid-row:5;font-size:clamp(16px,1.2vw,30px)}
+  .hero .col>.cta{grid-row:6;justify-content:flex-start}
+  .hero h2.hh+p.d{margin-top:20px}
+  .hero .col>.pill[hidden]{display:none}
+  /* install: the download takes the full width, the other steps sit in two columns */
+  .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(48px,6vw,160px)}
+  .rows>.row:first-child{grid-column:1/-1}
+  .rows>.row{grid-template-columns:1fr;gap:20px}
+  .rows>.row:first-child{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(32px,5vw,120px)}
+  .spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(48px,6vw,160px)}
+  .news{grid-template-columns:repeat(3,1fr)}
+  #ukraine .inner{max-width:none}
+  #ukraine p{max-width:90ch}
+}
+@media(min-width:1600px){
+  html{font-size:18px}
+  body{font-size:18px}
+  h2.h,.about h2{font-size:clamp(32px,2.2vw,56px)}
+  .sub,.blk p,.about p,.row .d,.cmd p,.srow dd,.scard p,.fcard p,.statgrid ul{font-size:clamp(15px,.95vw,24px)}
+  .row .d,.about p,.sub{max-width:52rem}
+  .blk h3,.row h4,.scard h3,.fcard h3,.statgrid h3{font-size:clamp(18px,1.25vw,30px)}
+  .btn,.tl,.navlinks a{font-size:clamp(15px,.9vw,22px)}
+  .btn{min-height:52px;padding-left:28px;padding-right:28px}
+  .cmd b,.srow dt{font-size:clamp(14px,.9vw,22px)}
+  .term2 pre{font-size:clamp(14px,.95vw,22px)}
+  .fig b{font-size:clamp(30px,2.2vw,56px)}
+}
+@media(min-width:2200px){
+  .sunlist{grid-template-columns:repeat(auto-fill,minmax(30rem,1fr))}
+  .cols3{grid-template-columns:repeat(auto-fill,minmax(26rem,1fr))}
+  .scard img{width:96px;height:96px}
+}
+.dl .sm a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 6px}
+footer .fl{min-width:44px;padding:0 4px}
+h2.h a{display:inline-block;padding:7px 0}
+#ukraine .tags a,#ukraine ul a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 6px}
+img{height:auto}
+.navlinks a.ua{display:none}@media(min-width:1360px){.navlinks a.ua{display:inline-flex}}
+@media(min-width:1024px){.shots{grid-template-columns:repeat(auto-fit,minmax(26rem,1fr))}}
+@media(min-width:1600px){.engine-note,.row .m,.dl .sm,.iso-variants a,.engine-choice,#parts,.cmd p,.fig span{font-size:clamp(13px,.8vw,20px)}.engine-note{max-width:60rem}.row .d,.row .m{max-width:44rem}pre.code{font-size:clamp(13px,.8vw,20px)}.chip{font-size:12px}.scard,.fcard{padding:28px}}
+@media(min-width:1920px){.cmds{grid-template-columns:repeat(auto-fill,minmax(26rem,1fr))}.famlist{grid-template-columns:repeat(auto-fill,minmax(24rem,1fr))}}
+.hero .col>:not(.stage){position:relative;z-index:2}
+@media(min-width:1280px){.hero .col{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.hero .col>:not(.stage){margin-left:clamp(0px,2.5vw,80px)}}
 </style>
 </head>
 <body>
@@ -343,7 +463,7 @@ a.lang{width:auto;padding:0 10px;font:500 13px "JetBrains Mono",ui-monospace,mon
 
 <header class="nav" id="nav">
   <div class="navin">
-    <a class="brand" href="#top"><img class="pixel" src="assets/favicon.png" alt="">Sunshine OS</a>
+    <a class="brand" href="#top"><img width="64" height="64" class="pixel" src="assets/favicon.png" alt="">Sunshine OS</a>
     <nav class="navlinks" aria-label="Main">
       <a href="#features">Features</a>
       <a href="#tools">Tools</a>
@@ -398,7 +518,7 @@ a.lang{width:auto;padding:0 10px;font:500 13px "JetBrains Mono",ui-monospace,mon
       <figure class="quote">
         <div class="qm" aria-hidden="true">&ldquo;</div>
         <blockquote>Standalone Arch-based distribution, built with archiso inside a container. Nothing here modifies the build host.</blockquote>
-        <figcaption><img class="pixel" src="assets/logo-pixel.png" alt=""><span><b>README.md</b><small>tak0dan/SunshineOS</small></span></figcaption>
+        <figcaption><img width="768" height="768" class="pixel" src="assets/logo-pixel.png" alt=""><span><b>README.md</b><small>tak0dan/SunshineOS</small></span></figcaption>
       </figure>
     </div>
   </div>
@@ -406,8 +526,8 @@ a.lang{width:auto;padding:0 10px;font:500 13px "JetBrains Mono",ui-monospace,mon
     <div class="inner">
       <div class="head"><div class="t"><h2 class="h"><a href="#look">The look</a></h2><p class="sub">A warm, dark palette by default: gold on deep indigo. The default wallpapers ship with the system.</p></div></div>
       <div class="shots mt6">
-        <figure class="shot rv"><img src="assets/desktop.jpg" alt="Sunshine OS desktop wallpaper" loading="lazy"><figcaption><b>Desktop wallpaper</b><span>default</span></figcaption></figure>
-        <figure class="shot rv"><img src="assets/login.jpg" alt="Sunshine OS login wallpaper" loading="lazy"><figcaption><b>Login wallpaper</b><span>default</span></figcaption></figure>
+        <figure class="shot rv"><img width="1672" height="941" src="assets/desktop.jpg" alt="Sunshine OS desktop wallpaper" loading="lazy"><figcaption><b>Desktop wallpaper</b><span>default</span></figcaption></figure>
+        <figure class="shot rv"><img width="1671" height="941" src="assets/login.jpg" alt="Sunshine OS login wallpaper" loading="lazy"><figcaption><b>Login wallpaper</b><span>default</span></figcaption></figure>
       </div>
     </div>
   </div>
@@ -477,6 +597,25 @@ cd SunshineOS
   </div>
 </section>
 
+<section class="sec deep" id="suns">
+  <div class="inner">
+    <div class="head"><div class="t"><h2 class="h"><a href="#suns">The suns</a></h2><p class="sub">Eleven suns: eight are available on the Starmap of the shared ISO, Priorus and Midra are online-only previews, and Temple is still a separate project. Labels come from the repository files; anything untested is called untested.</p></div>
+      <div class="more"><a class="tl" href="suns/">Read about every sun<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 5.75L20.25 12L14 18.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><path d="M19.5 12H3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a></div></div>
+    <ul class="sunlist mt6">
+<li class="scard rv"><img class="pixel" src="assets/suns/sol-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Sol<span class="chip st-stable">Released</span></h3><p>Main edition: Arch Linux, KDE Plasma and Hyprland, the Sunshine tools, Btrfs restore points and the Store.</p></div></li>
+<li class="scard rv"><img class="pixel" src="assets/suns/sirius-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Sirius<span class="chip st-alpha">Alpha</span></h3><p>Sol plus Nix: packages and services declared in one file with sunshine-declare. Needs the Nix binary cache during install. A fresh UEFI/Btrfs install passed in the VM matrix.</p></div></li>
+<li class="scard rv"><img class="pixel" src="assets/suns/betelgeuse-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Betelgeuse<span class="chip st-beta">Beta</span></h3><p>SteamOS-style base: read-only /usr, snapshot rollback, factory reset, Steam Console session. Seven moons: Luna, Io, Titan, Europa, Ganymede, Triton, Antares. Installed with all seven in a VM (BIOS) and booted.</p></div></li>
+<li class="scard rv"><img class="pixel" src="assets/suns/capella-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Capella<span class="chip st-beta">Beta</span></h3><p>A developer setup: the sunshine-dev command, project templates, editors and build tuning. Its package has 22 tests.</p></div></li>
+<li class="scard rv"><img class="pixel" src="assets/suns/polaris-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Polaris<span class="chip st-beta">Beta</span></h3><p>Privacy-hardened XFCE: default-deny firewall, Tor-routed traffic, bridges, kill switch and a lab mode. Tested against a real Tor in a container; bridges with real transports are untested.</p></div></li>
+<li class="scard rv"><img class="pixel" src="assets/suns/canopus-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Canopus<span class="chip st-beta">Beta</span></h3><p>For the developers of Sunshine OS: builds, test VMs and swappable components. The VM tooling has only been tested with stubs.</p></div></li>
+<li class="scard rv"><img class="pixel" src="assets/suns/eirwen-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Eirwen · WISE J085510.83<span class="chip st-alpha">Alpha</span></h3><p>A rewritten NixOS base with a graphical configuration workflow and blue-cyan art. Needs a network. A full install test on the current image is still pending.</p></div></li>
+<li class="scard rv"><img class="pixel" src="assets/suns/eliz-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Eliz(Y3l4Z-4V3T4)<span class="chip st-beta">Beta</span></h3><p>The easiest everyday Plasma Sun: guided repair, recovery points, rollback, pink-and-gold art. Installed in a VM sample; full ISO integration tests are pending.</p></div></li>
+<li class="scard rv"><img class="pixel" src="assets/suns/priorus-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Priorus<span class="chip st-preview">Preview</span></h3><p>Arch underneath, Gentoo Portage for the software you add. Online-only. Not installed end to end yet and not ready for the shared ISO.</p></div></li>
+<li class="scard rv"><img class="pixel" src="assets/suns/midra-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Midra<span class="chip st-preview">Preview</span></h3><p>Gentoo Stage 3 with KDE Plasma and a pacman-style command layer. Disabled on the Starmap: it cannot yet install a bootable system.</p></div></li>
+<li class="scard rv"><img class="pixel" src="assets/suns/temple-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Temple<span class="chip st-dev">In development</span></h3><p>TempleOS, converted: a CD adds components to a fresh TempleOS (milestone 1: TOOM with Freedoom and TinkerOS Minesweeper) and writes its own undo script. VM only, not in the installer, and no CD is published because TOOM has no licence.</p></div></li>
+    </ul>
+  </div>
+</section>
 <section class="sec" id="store">
   <div class="inner">
     <article class="about">
@@ -487,13 +626,31 @@ cd SunshineOS
         <a class="btn primary store-cta" href="https://tak0dan.github.io/sunshine-store/"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M8 7H17V16" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>Visit SunshineOS Store</a>
       </div>
       <figure class="shot rv">
-        <a href="https://tak0dan.github.io/sunshine-store/" aria-label="Visit SunshineOS Store"><img src="assets/store-home.png" alt="SunshineOS Store app catalog with search, categories and package sources" loading="lazy"></a>
+        <a href="https://tak0dan.github.io/sunshine-store/" aria-label="Visit SunshineOS Store"><img width="1280" height="900" src="assets/store-home.png" alt="SunshineOS Store app catalog with search, categories and package sources" loading="lazy"></a>
         <figcaption><b>Browse apps, updates and desktop add-ons</b></figcaption>
       </figure>
     </article>
   </div>
 </section>
 
+<section class="sec" id="family">
+  <div class="inner">
+    <div class="head"><div class="t"><h2 class="h"><a href="#family">Tools of the family</a></h2><p class="sub">The Sunshine OS utilities and their versions for NixOS, Gentoo and Temple. Versions come from the package files; “untested” means exactly that.</p></div></div>
+    <ul class="famlist mt6">
+<li class="fcard rv"><h3>Sunshine Toolbox</h3><p>Queueable maintenance, repair and setup tools in one PyQt6 window.</p><p class="m">1.1.0</p><a class="ln" href="https://github.com/tak0dan/sunshine-toolbox-qt">Source</a></li>
+<li class="fcard rv"><h3>Sunshine Store + UNI</h3><p>One front end for pacman, the AUR, Flatpak, AppImage and Snap, on top of the UNI engine; a Windows build exists, Windows install tests are not done.</p><p class="m">UNI 0.8.9</p><a class="ln" href="https://github.com/tak0dan/sunshine-store">Source</a></li>
+<li class="fcard rv"><h3>spkg</h3><p>Restyles the output of pacman; pipes and scripts still see plain pacman. On for new installs, off with one command.</p><p class="m">0.1.0</p><a class="ln" href="https://github.com/tak0dan/spkg">Source</a></li>
+<li class="fcard rv"><h3>sunshine-update</h3><p>The Evolution Engine: updates the system, AUR and Flatpak, pulls signed tool updates first and keeps the identity as Sunshine OS.</p><p class="m">1.0.0</p><a class="ln" href="https://github.com/tak0dan/sunshine-evolution">Source</a></li>
+<li class="fcard rv"><h3>sunshine-doctor</h3><p>Checks identity, package manager, boot files, services and restore points; --fix repairs only what is safe.</p><p class="m">&nbsp;</p><a class="ln" href="https://github.com/tak0dan/sunshine-tools">Source</a></li>
+<li class="fcard rv"><h3>sunshine-bootguard</h3><p>Off by default. If an update fails to reach the desktop three times, the system from before it is brought back. Listed as not tested on real hardware in the 1.9 notes.</p><p class="m">&nbsp;</p><a class="ln" href="https://github.com/tak0dan/SunshineOS">Source</a></li>
+<li class="fcard rv"><h3>sunshine-hwdetect</h3><p>Detects the hardware and installs the drivers, libraries and firmware this computer needs.</p><p class="m">0.1.0</p><a class="ln" href="https://github.com/tak0dan/sunshine-hwdetect">Source</a></li>
+<li class="fcard rv"><h3>Atomic / immutable</h3><p>Betelgeuse already keeps /usr read-only. A Fedora-level atomic design (a btrfs deployment per update) is research and design only; nothing is merged.</p><p class="m">design</p><a class="ln" href="https://github.com/tak0dan/SunshineOS">Source</a></li>
+<li class="fcard rv"><h3>Tools for NixOS</h3><p>doctor, update with generation rollback, backup and health for Sirius and Eirwen. Built and evaluated in a container, tested with stubs; not yet run on an installed sun.</p><p class="m">0.1.1</p><a class="ln" href="https://github.com/tak0dan/sunshine-tools-nixos">Source</a></li>
+<li class="fcard rv"><h3>Tools for Gentoo</h3><p>doctor, update, snapshots, kernel and repositories for Midra and Priorus. Tested with a stubbed Portage and in a stage3 container; not yet run on an installed system.</p><p class="m">0.1.1</p><a class="ln" href="https://github.com/tak0dan/sunshine-tools-gentoo">Source</a></li>
+<li class="fcard rv"><h3>Tools for Temple</h3><p>doctor, backup, update and undo in HolyC. Early: the lint passes, the QEMU suite is written but has not been run.</p><p class="m">0.1.0</p><a class="ln" href="https://github.com/tak0dan/sunshine-tools-temple">Source</a></li>
+    </ul>
+  </div>
+</section>
 <section class="sec" id="tools">
   <div class="inner">
     <div class="head"><div class="t"><h2 class="h"><a href="#tools">System tools</a></h2><p class="sub">Commands included for checking and repairing the system. Animated from the real output of the tools. Switch day and night to see the time-specific messages.</p></div>
@@ -569,6 +726,17 @@ cd SunshineOS
   </div>
 </section>
 
+<section class="sec deep" id="status">
+  <div class="inner">
+    <div class="head"><div class="t"><h2 class="h"><a href="#status">Status, tests and licences</a></h2><p class="sub">What is verified, what is not, and under which terms everything is published. Numbers are from the repository files of 2026-12-22.</p></div></div>
+    <div class="statgrid mt6">
+<div><h3>Tested</h3><ul><li>Source test suite: 1,166 passed, 1 skipped.</li><li>A refreshed test ISO passed its 31 offline smoke checks.</li><li>Install matrix in QEMU: 36 results, 33 passed; 3 special-password login failures are under diagnosis. The 301-case run is still going.</li><li>Cross-firmware boots (BIOS and UEFI on one disk) passed for Polaris, Capella, Sol and Sirius samples.</li></ul></div>
+<div><h3>Not tested</h3><ul><li>Priorus and Midra installs: they block the shared ISO.</li><li>Eirwen end to end on the current image.</li><li>Sunshine OS in WSL on Windows (only the static checks ran) and the Windows installs of the Store.</li><li>Automatic boot rollback and the newer boot entries on real hardware; the tools for NixOS, Gentoo and Temple on installed systems.</li></ul></div>
+<div><h3>Licences</h3><ul><li>Code: GPL-3.0-or-later.</li><li>The download worker: AGPL-3.0-or-later.</li><li>Art: the SunshineOS Image License. Personal non-profit use and links are allowed; free platforms that earn nothing and GPL or AGPL forks may carry the images.</li></ul></div>
+<div><h3>Repositories</h3><ul><li><a class="ln" href="https://github.com/tak0dan/SunshineOS">SunshineOS</a></li><li><a class="ln" href="https://github.com/tak0dan/sunshineos-site">sunshineos-site</a></li><li><a class="ln" href="https://github.com/tak0dan/sunshineos-wallpapers">sunshineos-wallpapers</a></li><li><a class="ln" href="https://github.com/tak0dan/sunshineos-repo">sunshineos-repo</a></li><li><a class="ln" href="https://github.com/tak0dan/sunshine-tools-nixos">sunshine-tools-nixos</a> · <a class="ln" href="https://github.com/tak0dan/sunshine-tools-gentoo">gentoo</a> · <a class="ln" href="https://github.com/tak0dan/sunshine-tools-temple">temple</a></li></ul></div>
+    </div>
+  </div>
+</section>
 <section class="sec" id="releases" hidden>
   <div class="inner">
     <div class="head"><div class="t"><h2 class="h"><a href="#releases">Releases</a></h2><p class="sub">Published on GitHub. The newest ISO is what the download button above points to.</p></div>
@@ -583,14 +751,14 @@ cd SunshineOS
     </div>
     <div class="gallery" id="gallery"><h3 class="h" style="font-size:18px;margin:28px 0 4px">From the test VM</h3><p class="sub">Unretouched screens from Sunshine OS virtual machine checks: boot, desktop choice, the Welcome installer and the installed desktop.</p>
       <div class="shots">
-        <figure class="shot"><a href="assets/releases/01-grub-menu.jpg" target="_blank" rel="noopener"><img src="assets/releases/01-grub-menu.jpg" alt="Sunshine OS GRUB boot menu in UEFI mode" loading="lazy"></a><figcaption><b>UEFI boot menu</b><span>GRUB, Sol 13.4.7.1.6</span></figcaption></figure>
-        <figure class="shot"><a href="assets/releases/02-boot-splash.jpg" target="_blank" rel="noopener"><img src="assets/releases/02-boot-splash.jpg" alt="Sunshine OS boot splash and console output" loading="lazy"></a><figcaption><b>Boot splash and console</b><span>first seconds of the live session</span></figcaption></figure>
-        <figure class="shot"><a href="assets/releases/03-desktop-choice.jpg" target="_blank" rel="noopener"><img src="assets/releases/03-desktop-choice.jpg" alt="Desktop selection screen offering Sunshine Hyprland or Plasma" loading="lazy"></a><figcaption><b>Hyprland or Plasma</b><span>desktop choice at login</span></figcaption></figure>
-        <figure class="shot"><a href="assets/releases/04-welcome-installer.jpg" target="_blank" rel="noopener"><img src="assets/releases/04-welcome-installer.jpg" alt="Welcome window with the Install Sunshine OS button" loading="lazy"></a><figcaption><b>Welcome and installer</b><span>one click starts Calamares</span></figcaption></figure>
-        <figure class="shot"><a href="assets/releases/05-terminal-tools.jpg" target="_blank" rel="noopener"><img src="assets/releases/05-terminal-tools.jpg" alt="Terminal running Sunshine OS system tools" loading="lazy"></a><figcaption><b>System tools</b><span>check and repair from the terminal</span></figcaption></figure>
-        <figure class="shot"><a href="assets/releases/06-terminal-prompt.jpg" target="_blank" rel="noopener"><img src="assets/releases/06-terminal-prompt.jpg" alt="Privilege prompt shown in the same terminal window" loading="lazy"></a><figcaption><b>Prompt in the terminal</b><span>no hidden second password window</span></figcaption></figure>
-        <figure class="shot"><a href="assets/releases/07-hyprland-desktop.jpg" target="_blank" rel="noopener"><img src="assets/releases/07-hyprland-desktop.jpg" alt="Installed Sunshine OS desktop with Hyprland" loading="lazy"></a><figcaption><b>Hyprland desktop</b><span>after installation from the audit VM</span></figcaption></figure>
-        <figure class="shot"><a href="assets/releases/08-gate-dawn-installed-desktop.png" target="_blank" rel="noopener"><img src="assets/releases/08-gate-dawn-installed-desktop.png" alt="Sunshine OS installed desktop with the Gate Dawn wallpaper" loading="lazy"></a><figcaption><b>Gate Dawn desktop</b><span>first boot after installation from the release ISO</span></figcaption></figure>
+        <figure class="shot"><a href="assets/releases/01-grub-menu.jpg" target="_blank" rel="noopener"><img width="960" height="600" src="assets/releases/01-grub-menu.jpg" alt="Sunshine OS GRUB boot menu in UEFI mode" loading="lazy"></a><figcaption><b>UEFI boot menu</b><span>GRUB, Sol 13.4.7.1.6</span></figcaption></figure>
+        <figure class="shot"><a href="assets/releases/02-boot-splash.jpg" target="_blank" rel="noopener"><img width="960" height="600" src="assets/releases/02-boot-splash.jpg" alt="Sunshine OS boot splash and console output" loading="lazy"></a><figcaption><b>Boot splash and console</b><span>first seconds of the live session</span></figcaption></figure>
+        <figure class="shot"><a href="assets/releases/03-desktop-choice.jpg" target="_blank" rel="noopener"><img width="960" height="600" src="assets/releases/03-desktop-choice.jpg" alt="Desktop selection screen offering Sunshine Hyprland or Plasma" loading="lazy"></a><figcaption><b>Hyprland or Plasma</b><span>desktop choice at login</span></figcaption></figure>
+        <figure class="shot"><a href="assets/releases/04-welcome-installer.jpg" target="_blank" rel="noopener"><img width="960" height="600" src="assets/releases/04-welcome-installer.jpg" alt="Welcome window with the Install Sunshine OS button" loading="lazy"></a><figcaption><b>Welcome and installer</b><span>one click starts Calamares</span></figcaption></figure>
+        <figure class="shot"><a href="assets/releases/05-terminal-tools.jpg" target="_blank" rel="noopener"><img width="960" height="600" src="assets/releases/05-terminal-tools.jpg" alt="Terminal running Sunshine OS system tools" loading="lazy"></a><figcaption><b>System tools</b><span>check and repair from the terminal</span></figcaption></figure>
+        <figure class="shot"><a href="assets/releases/06-terminal-prompt.jpg" target="_blank" rel="noopener"><img width="960" height="600" src="assets/releases/06-terminal-prompt.jpg" alt="Privilege prompt shown in the same terminal window" loading="lazy"></a><figcaption><b>Prompt in the terminal</b><span>no hidden second password window</span></figcaption></figure>
+        <figure class="shot"><a href="assets/releases/07-hyprland-desktop.jpg" target="_blank" rel="noopener"><img width="960" height="600" src="assets/releases/07-hyprland-desktop.jpg" alt="Installed Sunshine OS desktop with Hyprland" loading="lazy"></a><figcaption><b>Hyprland desktop</b><span>after installation from the audit VM</span></figcaption></figure>
+        <figure class="shot"><a href="assets/releases/08-gate-dawn-installed-desktop.png" target="_blank" rel="noopener"><img width="1280" height="800" src="assets/releases/08-gate-dawn-installed-desktop.png" alt="Sunshine OS installed desktop with the Gate Dawn wallpaper" loading="lazy"></a><figcaption><b>Gate Dawn desktop</b><span>first boot after installation from the release ISO</span></figcaption></figure>
       </div>
     </div>
     <ul class="news" id="newslist"><li style="padding:20px 0;color:var(--text-secondary);font-size:14px">Looking up releases&hellip;</li></ul>
@@ -624,7 +792,7 @@ cd SunshineOS
   <div class="in">
     <div class="top">
       <div class="about2">
-        <a class="brand" href="#top" aria-label="Sunshine OS home"><img class="pixel" src="assets/favicon.png" alt="">Sunshine OS</a>
+        <a class="brand" href="#top" aria-label="Sunshine OS home"><img width="64" height="64" class="pixel" src="assets/favicon.png" alt="">Sunshine OS</a>
         <p>An operating system based on Arch Linux, for terminal and desktop.</p>
       </div>
       <div class="fcols">

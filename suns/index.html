@@ -11,9 +11,9 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'" rel="stylesheet">
 <script>
-try{var t=localStorage.getItem("sunshine-theme");if(["sunrise","noon","ember","dusk","midnight"].indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}
+try{var t=localStorage.getItem("sunshine-theme");if(["sunrise","noon","ember","dusk","midnight"].indexOf(t)>-1)document.documentElement.dataset.theme=t;else if(!t&&matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.dataset.theme="noon"}catch(e){}
 </script>
 <style>
 :root,[data-theme="sunrise"]{
@@ -63,7 +63,7 @@ header.nav.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdro
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 15px "JetBrains Mono",monospace}
 .brand img{width:24px;height:24px}
 .navlinks{display:none;align-items:center;margin-left:8px}
-@media(min-width:768px){.navlinks{display:flex}}
+@media(min-width:1024px){.navlinks{display:flex}}
 .navlinks a{padding:6px 12px;font-size:14px;white-space:nowrap;color:var(--text-secondary);text-decoration:none;transition:background-color .15s}
 .navlinks a:hover{background:var(--surface-2);color:var(--text)}
 .navr{margin-left:auto;display:flex;align-items:center;gap:6px}
@@ -72,13 +72,13 @@ header.nav.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdro
 .ib:active{transform:scale(.96)}
 .ib svg{width:20px;height:20px}
 .hide-s{display:none}
-@media(min-width:768px){.hide-s{display:inline-flex}.menu-b{display:none}}
+@media(min-width:1024px){.hide-s{display:inline-flex}.menu-b{display:none}}
 .navr .btn{margin-left:8px;height:32px;padding:0 16px;font-size:14px}
 #menu{display:none;position:absolute;left:0;right:0;top:56px;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-subtle)}
 #menu.open{display:block}
 #menu nav{max-width:72rem;margin:0 auto;padding:8px 16px;display:flex;flex-direction:column}
 #menu a,#menu button{padding:12px 0;font-size:15px;color:var(--text-secondary);text-decoration:none;text-align:left;background:none;border:0;cursor:pointer;font-family:Geist,sans-serif}
-@media(min-width:768px){#menu{display:none!important}}
+@media(min-width:1024px){#menu{display:none!important}}
 
 /* buttons / links */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 20px;font-size:15px;font-weight:500;border:1px solid transparent;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s,transform .15s}
@@ -114,8 +114,6 @@ header.nav.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdro
 .pill svg{width:16px;height:16px;flex:none}
 .pill[hidden]{display:none}
 .stage{--S:768px;--G:120px;position:relative;width:var(--S);max-width:100%;height:var(--S)}
-@media(max-width:1180px){.stage{--S:512px;--G:80px}}
-@media(max-width:760px){.stage{--S:320px;--G:50px}}
 /* the halo: a half circle of pixel rays around the A, drawn on the same cell grid as the logo (page only) */
 .stage{--c:calc(var(--S) / 64)}
 #halo{position:absolute;left:calc(var(--c) * -20);top:calc(var(--c) * -20);width:calc(var(--c) * 104);height:calc(var(--c) * 76);image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none}
@@ -333,6 +331,128 @@ a.lang{width:auto;padding:0 10px;font:500 13px "JetBrains Mono",ui-monospace,mon
 #ukraine a:hover{color:#fff;background:#b10f0f}
 #ukraine ul{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;padding:0;font-size:14px}
 #ukraine .tags{margin-top:40px;padding-top:24px;border-top:1px solid #5a0f0f;display:flex;flex-wrap:wrap;gap:8px 28px;font:600 15px "JetBrains Mono",ui-monospace,monospace}
+
+/* ---- phone first: touch targets, no sideways overflow, colour scheme ---- */
+:root{color-scheme:dark}[data-theme="noon"]{color-scheme:light}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-wrap:break-word}
+body{overflow-x:clip}
+.row>*,.about>*,.head>*,.dl>*,.blk,.cmd,.fig{min-width:0}
+.btn{height:auto;min-height:44px;min-width:44px;padding-top:8px;padding-bottom:8px;white-space:normal;text-align:center;line-height:1.3}
+.navr .btn{height:auto;min-height:44px}
+.ib{width:44px;height:44px}
+a.lang{min-width:44px}
+.brand{min-height:44px}
+.navlinks a{display:inline-flex;align-items:center;min-height:44px}
+.pill{min-height:44px}
+.tl{min-height:44px}
+.tabs button,.dn,.themes button{min-height:44px;padding-left:14px;padding-right:14px}
+.themes{gap:0 4px}
+.themes li{align-items:center}
+.iso-variants a{min-height:44px;align-items:center}
+.engine-choice select{min-height:44px}
+footer .fl{display:inline-flex;align-items:center;min-height:44px}
+footer ul{gap:0}
+.fig a{display:inline-flex;align-items:center;min-height:44px}
+.dl .sm a{display:inline-block;padding:10px 4px}
+.dl .sm{gap:4px 12px}
+.dl #alled{height:auto;min-height:44px}
+.stage{--S:320px;--G:50px}
+@media(min-width:761px){.stage{--S:512px;--G:80px}}
+@media(min-width:1600px){.stage{--S:640px;--G:100px}}
+@media(min-width:2200px){.stage{--S:768px;--G:120px}}
+@media(min-width:2500px){.stage{--S:896px;--G:140px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caret{animation:none}}
+
+/* ---- sun cards, family of tools, status ---- */
+.chip{display:inline-block;margin-left:8px;padding:2px 8px;border:1px solid var(--border-strong);font:500 11px/1.5 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.02em;text-transform:uppercase;color:var(--text-secondary);vertical-align:middle;white-space:nowrap}
+.chip.st-stable{border-color:var(--ok);color:var(--ok)}
+.chip.st-beta,.chip.st-alpha{border-color:var(--brand);color:var(--brand)}
+.chip.st-preview,.chip.st-dev{border-color:var(--mid);color:var(--mid)}
+.sunlist,.famlist{display:grid;gap:16px;list-style:none;padding:0;grid-template-columns:minmax(0,1fr)}
+.scard,.fcard{min-width:0;display:flex;gap:16px;align-items:flex-start;background:var(--surface);padding:20px;box-shadow:0 0 0 1px var(--border-subtle);transition:box-shadow .15s}
+.scard:hover,.fcard:hover{box-shadow:0 0 0 1px var(--border-strong)}
+.scard img{flex:none;width:64px;height:64px;object-fit:contain}
+.scard h3,.fcard h3{font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.4}
+.scard p,.fcard p{margin-top:8px;font-size:14px;line-height:1.6;color:var(--text-secondary);text-wrap:pretty}
+.fcard{flex-direction:column;gap:0}
+.fcard .m{margin-top:10px;font:400 12px/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--text-muted)}
+.fcard a.ln{display:inline-flex;align-items:center;min-height:44px}
+.statgrid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+.statgrid ul{margin-top:12px;padding-left:18px;color:var(--text-secondary);font-size:15px;line-height:1.65}
+.statgrid li{margin-top:6px}
+.statgrid h3{font-size:18px;font-weight:500;border-top:1px solid var(--border-strong);padding-top:16px}
+@media(min-width:640px){.sunlist,.famlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:768px){.statgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}}
+
+/* ---- PC first: use the whole screen from 1024 px up ---- */
+@media(min-width:1024px){
+  .navin,#menu nav,footer .in,.inner{max-width:none;padding-left:clamp(24px,4.5vw,160px);padding-right:clamp(24px,4.5vw,160px)}
+  .navin{height:64px}
+  .hero{margin-top:-64px;padding-top:64px}
+  .navlinks a{font-size:15px;padding:6px 16px}
+  .sunlist{grid-template-columns:repeat(auto-fill,minmax(22rem,1fr))}
+  .famlist{grid-template-columns:repeat(auto-fill,minmax(20rem,1fr))}
+  .statgrid{grid-template-columns:repeat(auto-fit,minmax(22rem,1fr))}
+  .cols3{grid-template-columns:repeat(auto-fill,minmax(20rem,1fr));gap:40px 32px}
+  .cmds{grid-template-columns:repeat(auto-fill,minmax(24rem,1fr))}
+  .about{grid-template-columns:1.2fr 1fr;gap:clamp(48px,6vw,160px)}
+  .quote{max-width:40rem;justify-self:stretch}
+  .shots{grid-template-columns:repeat(auto-fill,minmax(26rem,1fr))}
+  .head .t{max-width:48rem}
+  .term2 pre{min-height:520px}
+}
+@media(min-width:1280px){
+  /* hero: the logo on the left, the words on the right */
+  .hero .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr repeat(5,auto) 1fr;column-gap:clamp(32px,5vw,140px);align-items:center;justify-items:start;text-align:left;padding:48px clamp(24px,4.5vw,160px) 72px}
+  .hero .col>.stage{grid-column:1;grid-row:1/-1;justify-self:center;align-self:center}
+  .hero .col>:not(.stage){grid-column:2}
+  .hero .col>.pill{grid-row:2;margin-bottom:24px}
+  .hero .col>h1{grid-row:3}
+  .hero .col>h2.hh{grid-row:3;margin-top:0;max-width:none;font-size:clamp(34px,3.1vw,84px)}
+  .hero .col>p.d{grid-row:4;max-width:44em;font-size:clamp(16px,1.2vw,30px);text-wrap:pretty}
+  .hero .col>p.d.tag{grid-row:5;font-size:clamp(16px,1.2vw,30px)}
+  .hero .col>.cta{grid-row:6;justify-content:flex-start}
+  .hero h2.hh+p.d{margin-top:20px}
+  .hero .col>.pill[hidden]{display:none}
+  /* install: the download takes the full width, the other steps sit in two columns */
+  .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(48px,6vw,160px)}
+  .rows>.row:first-child{grid-column:1/-1}
+  .rows>.row{grid-template-columns:1fr;gap:20px}
+  .rows>.row:first-child{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(32px,5vw,120px)}
+  .spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(48px,6vw,160px)}
+  .news{grid-template-columns:repeat(3,1fr)}
+  #ukraine .inner{max-width:none}
+  #ukraine p{max-width:90ch}
+}
+@media(min-width:1600px){
+  html{font-size:18px}
+  body{font-size:18px}
+  h2.h,.about h2{font-size:clamp(32px,2.2vw,56px)}
+  .sub,.blk p,.about p,.row .d,.cmd p,.srow dd,.scard p,.fcard p,.statgrid ul{font-size:clamp(15px,.95vw,24px)}
+  .row .d,.about p,.sub{max-width:52rem}
+  .blk h3,.row h4,.scard h3,.fcard h3,.statgrid h3{font-size:clamp(18px,1.25vw,30px)}
+  .btn,.tl,.navlinks a{font-size:clamp(15px,.9vw,22px)}
+  .btn{min-height:52px;padding-left:28px;padding-right:28px}
+  .cmd b,.srow dt{font-size:clamp(14px,.9vw,22px)}
+  .term2 pre{font-size:clamp(14px,.95vw,22px)}
+  .fig b{font-size:clamp(30px,2.2vw,56px)}
+}
+@media(min-width:2200px){
+  .sunlist{grid-template-columns:repeat(auto-fill,minmax(30rem,1fr))}
+  .cols3{grid-template-columns:repeat(auto-fill,minmax(26rem,1fr))}
+  .scard img{width:96px;height:96px}
+}
+.dl .sm a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 6px}
+footer .fl{min-width:44px;padding:0 4px}
+h2.h a{display:inline-block;padding:7px 0}
+#ukraine .tags a,#ukraine ul a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 6px}
+img{height:auto}
+.navlinks a.ua{display:none}@media(min-width:1360px){.navlinks a.ua{display:inline-flex}}
+@media(min-width:1024px){.shots{grid-template-columns:repeat(auto-fit,minmax(26rem,1fr))}}
+@media(min-width:1600px){.engine-note,.row .m,.dl .sm,.iso-variants a,.engine-choice,#parts,.cmd p,.fig span{font-size:clamp(13px,.8vw,20px)}.engine-note{max-width:60rem}.row .d,.row .m{max-width:44rem}pre.code{font-size:clamp(13px,.8vw,20px)}.chip{font-size:12px}.scard,.fcard{padding:28px}}
+@media(min-width:1920px){.cmds{grid-template-columns:repeat(auto-fill,minmax(26rem,1fr))}.famlist{grid-template-columns:repeat(auto-fill,minmax(24rem,1fr))}}
+.hero .col>:not(.stage){position:relative;z-index:2}
+@media(min-width:1280px){.hero .col{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.hero .col>:not(.stage){margin-left:clamp(0px,2.5vw,80px)}}
 </style>
 <style>
 .art{max-width:46rem}
@@ -348,13 +468,23 @@ a.lang{width:auto;padding:0 10px;font:500 13px "JetBrains Mono",ui-monospace,mon
 .moonlist li+li{margin-top:8px}.moonlist b{color:var(--text)}
 .status{border-top:1px solid var(--border-subtle);padding:32px 0}
 .status h2{font-size:22px;font-weight:600}.status p{margin-top:12px;color:var(--text-secondary);line-height:1.75}
-.back{display:inline-block;margin-bottom:24px;color:var(--text-secondary);font-size:14px}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:16px;color:var(--text-secondary);font-size:14px}
+@media(min-width:1024px){
+.art{max-width:none}
+.art .lead{max-width:70rem;font-size:clamp(18px,1.3vw,28px)}
+.sun{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(32px,5vw,140px);align-items:start}
+.sun>h2{grid-column:1/-1}
+.sun>.sunfigs{grid-column:1;grid-row:2/span 40;margin-top:8px}
+.sun>:not(h2):not(.sunfigs){grid-column:2}
+.sun p,.moonlist{font-size:clamp(16px,1.05vw,24px)}
+.status{max-width:70rem}
+}
 </style>
 </head>
 <body>
 <header class="nav solid" id="nav">
   <div class="navin">
-    <a class="brand" href="../#top"><img class="pixel" src="../assets/favicon.png" alt="">Sunshine OS</a>
+    <a class="brand" href="../#top"><img width="64" height="64" class="pixel" src="../assets/favicon.png" alt="">Sunshine OS</a>
     <nav class="navlinks" aria-label="Main">
       <a href="../#features">Features</a>
       <a href="../#tools">Tools</a>
@@ -385,17 +515,18 @@ a.lang{width:auto;padding:0 10px;font:500 13px "JetBrains Mono",ui-monospace,mon
   <a class="back" href="../#install">&larr; Back to the main page</a>
   <h1 class="h" style="font-size:36px;font-weight:600;letter-spacing:-.03em">The suns of Sunshine OS</h1>
   <p class="lead">When you install Sunshine OS, the installer shows a sky. Every star on it is an edition, and the one you click becomes your Sun. A sun can have moons: small, optional sets of choices that orbit it. The Starmap includes Arch-based and NixOS Suns in one shared ISO, plus Priorus and Midra, which are shown on the Starmap and are online-only (Midra stays disabled until its install test passes). Eight Suns are available: Sol, Sirius, Betelgeuse, Capella, Polaris, Canopus, Eirwen and Eliz. Each Sun has its own approach, logo and wallpapers.</p>
-  <section class="sun" id="sol"><h2>Sol <span class="tg">The main edition</span></h2><div class="sunfigs"><figure class="sf map"><img src="../assets/suns/sol-map.jpg" alt="Sol: On the star map" loading="lazy"><figcaption>On the star map</figcaption></figure><figure class="sf logo"><img src="../assets/suns/sol-logo.png" alt="Sol: The logo" loading="lazy"><figcaption>The logo</figcaption></figure><figure class="sf wall"><img src="../assets/suns/sol.jpg" alt="Sol: Wallpaper" loading="lazy"><figcaption>Wallpaper</figcaption></figure></div><p>Sol is the Sunshine OS most people should install. It is Arch Linux with KDE Plasma and the Hyprland desktop, the Sunshine tools, Btrfs snapshots with restore points, and the Sunshine Store. It is the edition that gets tested the most and the only one released on the Release channel today.</p><p>Nothing in Sol is hidden behind a switch you have to find. It updates with one button, repairs itself with the doctor, and can be rolled back from the boot menu if an update goes wrong.</p></section>
-  <section class="sun" id="sirius"><h2>Sirius <span class="tg">Declared, not assembled</span></h2><div class="sunfigs"><figure class="sf map"><img src="../assets/suns/sirius-map.jpg" alt="Sirius: On the star map" loading="lazy"><figcaption>On the star map</figcaption></figure><figure class="sf logo"><img src="../assets/suns/sirius-logo.png" alt="Sirius: The logo" loading="lazy"><figcaption>The logo</figcaption></figure><figure class="sf wall"><img src="../assets/suns/sirius.jpg" alt="Sirius: Wallpaper" loading="lazy"><figcaption>Wallpaper</figcaption></figure></div><p>Sirius is Sol plus Nix. Core packages and services are written in one file, and the system is made to match it: <code>sunshine-declare plan</code> shows what would change, <code>apply</code> does it, and <code>rollback</code> returns to the previous file. Nix is a first-class package manager next to pacman, and an entry for NixOS appears automatically in the boot menu.</p><p>Sirius is still being tested. It is the right choice if you like having your machine described in a file you can keep in git, and the wrong choice for a computer you cannot afford to break.</p></section>
-  <section class="sun" id="betelgeuse"><h2>Betelgeuse <span class="tg">A SteamOS-style system in the Sunshine look</span></h2><div class="sunfigs"><figure class="sf map"><img src="../assets/suns/betelgeuse-map.jpg" alt="Betelgeuse: On the star map" loading="lazy"><figcaption>On the star map</figcaption></figure><figure class="sf moons"><img src="../assets/suns/betelgeuse-moons.jpg" alt="Betelgeuse: With two moons ticked: they start to orbit the sun" loading="lazy"><figcaption>With two moons ticked: they start to orbit the sun</figcaption></figure><figure class="sf logo"><img src="../assets/suns/betelgeuse-logo.png" alt="Betelgeuse: The logo" loading="lazy"><figcaption>The logo</figcaption></figure><figure class="sf wall"><img src="../assets/suns/betelgeuse.jpg" alt="Betelgeuse: Wallpaper" loading="lazy"><figcaption>Wallpaper</figcaption></figure></div><p>Betelgeuse takes the idea of a console-like system, where the operating system stays out of your way and can always be put back, and dresses it in the Sunshine style. Its base protects <code>/usr</code> by keeping it read-only, takes snapshots so a bad update can be rolled back, offers a one-click factory reset, and adds the Steam Console session next to the desktop.</p><p>On its own, that base is deliberately plain. What makes it yours are its moons. Tick any combination on the star map, next to the sun's description, and the installer adds exactly those. A moon only contains Sunshine-specific settings; the applications themselves come from their normal upstream packages.</p><h3>Moons</h3><ul class="moonlist"><li><b>Luna</b> Work and office. Printing and device discovery are switched on, and Word, Excel, PowerPoint and OpenDocument files open in LibreOffice.</li><li><b>Io</b> Gaming. Kernel and system limits that games like, defaults for Gamemode and MangoHud, and a helper that prints good Steam launch options.</li><li><b>Titan</b> Development. Bigger file-watcher limits, sensible shell and editor defaults, and optional git defaults you can turn on and off.</li><li><b>Europa</b> Content creation. Real-time audio limits, a low-latency PipeWire setup, larger shader caches and a place for colour profiles.</li><li><b>Ganymede</b> Study and education. A night-light schedule, a gentle break reminder that stays off until you switch it on, and an index of the documentation on your machine.</li><li><b>Triton</b> Media centre. Access rules for HDMI-CEC and remote controls, a fullscreen Media Centre session and a power key that suspends.</li><li><b>Antares</b> Homelab and cloud. Forwarding and container settings, Cockpit, and firewall profiles for Jellyfin, Nextcloud and WireGuard that describe ports without opening any.</li></ul><p>The moons are independent of each other. A gaming and study machine is Io and Ganymede; a workstation that also streams to the living room is Luna, Europa and Triton.</p></section>
-  <section class="sun" id="capella"><h2>Capella <span class="tg">A workshop for people who build things</span></h2><div class="sunfigs"><figure class="sf map"><img src="../assets/suns/capella-map.jpg" alt="Capella: On the star map" loading="lazy"><figcaption>On the star map</figcaption></figure><figure class="sf logo"><img src="../assets/suns/capella-logo.png" alt="Capella: The logo" loading="lazy"><figcaption>The logo</figcaption></figure><figure class="sf wall"><img src="../assets/suns/capella.jpg" alt="Capella: Wallpaper" loading="lazy"><figcaption>Wallpaper</figcaption></figure></div><p>Capella is a strong developer setup that is ready after the first start. Editors, containers, language tooling and automation are installed together, so you do not spend the first evening assembling them.</p><p>The editors and Git tools are Neovim, VSCodium, Helix, lazygit and the GitHub CLI. Containers come as Docker, Podman and Distrobox, with Kubernetes tools next to them. The Rust, Go, Node.js and Python toolchains come with uv and mise to manage versions. Compilers use build caches (ccache and sccache) and the fast mold linker, so rebuilding is quick. Automation is Ansible, OpenTofu, just and pre-commit.</p><p>Capella is not released yet. The desktop applications it adds are Neovim, VSCodium, GitHub Desktop, Alacritty and Claude.</p></section>
-  <section class="sun" id="polaris"><h2>Polaris <span class="tg">Privacy-hardened, with a pentest lab</span></h2><div class="sunfigs"><figure class="sf map"><img src="../assets/suns/polaris-map.jpg" alt="Polaris: On the star map" loading="lazy"><figcaption>On the star map</figcaption></figure><figure class="sf logo"><img src="../assets/suns/polaris-logo.png" alt="Polaris: The logo" loading="lazy"><figcaption>The logo</figcaption></figure><figure class="sf wall"><img src="../assets/suns/polaris.jpg" alt="Polaris: Wallpaper" loading="lazy"><figcaption>Wallpaper</figcaption></figure></div><p>Polaris is a privacy-hardened XFCE desktop with security tools already installed, dressed in ASCII wallpapers. The firewall (nftables) blocks everything by default. Traffic can be sent through Tor, with bridge selection and a kill switch that cuts the network if Tor goes away.</p><p>The tools are the usual ones for testing: Nmap, Wireshark, Metasploit and Ghidra, among others, and BlackArch can be set up from the Store. A lab mode opens the local network when you want to test on purpose, and closes it again when you are done; every change can be rolled back.</p><p>The Tor routing, the kill switch and the lab mode were tested in a container with real network behaviour. The bridges and the XFCE look are still untested, so treat Polaris as a preview.</p></section>
-  <section class="sun" id="eirwen"><h2>Eirwen <span class="tg">NixOS as the primary system</span></h2><p>Eirwen installs NixOS itself rather than Arch. Its configuration is a plain, readable <code>configuration.nix</code> edited in a graphical editor, and you apply it with <code>nixos-rebuild switch</code>. Flakes are not used. The live installer needs an internet connection to fetch NixOS, and the Starmap greys the star out while offline.</p><p>Its look is blue-cyan with five wallpapers. The installer path and the configuration are written; the full Calamares install and the ISO tests are still pending, so treat Eirwen as a preview.</p></section>
-  <section class="sun" id="eliz"><h2>Eliz(Y3l4Z-4V3T4) <span class="tg">The easiest, most welcoming everyday Sun</span></h2><p>Eliz is Arch with Plasma, built to be easy: guided health checks and repairs, recovery points around updates, rollback support, helpful maintenance tools and a broad selection of everyday software in a warm, polished desktop. Its palette is pink with a golden glow.</p><p>The edition package and the five wallpapers are built. The installation tests from the ISO are still pending, so treat Eliz as a preview.</p></section>
-  <section class="sun" id="priorus"><h2>Priorus <span class="tg">Arch base, Gentoo Portage for your software</span></h2><p>Priorus sits on the Starmap between Sol and Midra. The base stays Arch: the kernel, boot loader, firmware, drivers and the desktop session are managed by pacman. The software you add is built and installed by Gentoo Portage, with a generated file map that keeps Portage from overwriting files that pacman owns. Like Midra, it uses a pacman-style command interpreter on top of Portage.</p><p>Priorus is online-only: it needs a network connection in the live installer, and the Starmap greys the star out while offline. Its colours are purple with a yellow accent (provisional: the final values come from the Priorus star file).</p><p>Priorus is new and has not been installed or tested end to end yet. Nothing here is a promise that it can be selected in the current ISO; the Starmap shows whether it can.</p></section>
-  <section class="sun" id="midra"><h2>Midra <span class="tg">Gentoo Stage 3 with KDE Plasma (preview)</span></h2><p>Midra is a preview Sun. The installer is planned to pull a Gentoo Stage 3 at installation time and build the system with KDE Plasma through Portage, with a command interpreter that accepts familiar pacman-style commands and translates them into Portage operations.</p><p>Its visual identity uses a sulfur-yellow eclipse with a black core, turbulent flame ribbons and soot-dark shadows; the five wallpapers follow the shared SunshineOS scenes. Midra is online-only (it downloads Gentoo during the install). It is visible on the Starmap but disabled and cannot be installed yet; it becomes selectable only after its installation test passes.</p></section>
-  <section class="sun" id="canopus"><h2>Canopus <span class="tg">For the people who build Sunshine OS</span></h2><div class="sunfigs"><figure class="sf map"><img src="../assets/suns/canopus-map.jpg" alt="Canopus: On the star map" loading="lazy"><figcaption>On the star map</figcaption></figure><figure class="sf logo"><img src="../assets/suns/canopus-logo.png" alt="Canopus: The logo" loading="lazy"><figcaption>The logo</figcaption></figure><figure class="sf wall"><img src="../assets/suns/canopus.jpg" alt="Canopus: Wallpaper" loading="lazy"><figcaption>Wallpaper</figcaption></figure></div><p>Canopus is the image for the developers of Sunshine OS itself. One checkout builds the ISO, the Docker builder image, the WSL image and the store package; the command is <code>sunshine-hack</code>.</p><p>Every part of the system is a component that can be swapped for another: a changed app catalogue, a new <code>sunshine-update</code>, other Calamares branding. The local choices live in one git-ignored file, and the tracked files are never edited. A virtual machine boots the unpacked filesystem directly (QEMU with virtiofs), so the loop is: edit, sync, boot in seconds, with no ISO to compress.</p><p>It brings Docker, QEMU/KVM with OVMF, libvirt and Wine for test rigs, and the packaging and check tools: devtools, namcap, ShellCheck, shfmt, pytest, ruff and mypy. The VM tooling is built and tested with stubs; it has not yet been run against real QEMU.</p></section>
-  <div class="status"><h2>Where things stand</h2><p>Sol is released and is the most tested. Sirius is available for testing. Betelgeuse and its moons are built and tested as packages, and Betelgeuse with all seven moons was installed in a virtual machine (BIOS mode) and booted. Capella, Polaris and Canopus are built the same way and are not released yet. Eirwen and Eliz(Y3l4Z-4V3T4) have their installer paths and art written, but their full installation tests from the ISO are pending. Priorus (Arch base, Gentoo Portage, online-only, purple and yellow) is new and untested end to end. Midra (Gentoo Stage 3 with KDE Plasma, online-only) is a preview and is disabled on the Starmap until its installation test passes. This page does not claim that anything untested works. The wallpapers and logos of all the suns are in <a href="https://github.com/tak0dan/sunshineos-wallpapers">their own repository</a>.</p><p><a class="btn secondary" href="../editions/">All editions and downloads</a></p></div>
+  <section class="sun" id="sol"><h2>Sol <span class="tg">The main edition</span></h2><div class="sunfigs"><figure class="sf map"><img src="../assets/suns/sol-map.jpg" alt="Sol: On the star map" loading="lazy" decoding="async" width="1100" height="680"><figcaption>On the star map</figcaption></figure><figure class="sf logo"><img src="../assets/suns/sol-logo.png" alt="Sol: The logo" loading="lazy" decoding="async" width="256" height="256"><figcaption>The logo</figcaption></figure><figure class="sf wall"><img src="../assets/suns/sol.jpg" alt="Sol: Wallpaper" loading="lazy" decoding="async" width="1600" height="900"><figcaption>Wallpaper</figcaption></figure></div><p>Sol is the Sunshine OS most people should install. It is Arch Linux with KDE Plasma and the Hyprland desktop, the Sunshine tools, Btrfs snapshots with restore points, and the Sunshine Store. It is the edition that gets tested the most and the only one released on the Release channel today.</p><p>Nothing in Sol is hidden behind a switch you have to find. It updates with one button, repairs itself with the doctor, and can be rolled back from the boot menu if an update goes wrong.</p></section>
+  <section class="sun" id="sirius"><h2>Sirius <span class="tg">Declared, not assembled</span></h2><div class="sunfigs"><figure class="sf map"><img src="../assets/suns/sirius-map.jpg" alt="Sirius: On the star map" loading="lazy" decoding="async" width="1100" height="680"><figcaption>On the star map</figcaption></figure><figure class="sf logo"><img src="../assets/suns/sirius-logo.png" alt="Sirius: The logo" loading="lazy" decoding="async" width="256" height="256"><figcaption>The logo</figcaption></figure><figure class="sf wall"><img src="../assets/suns/sirius.jpg" alt="Sirius: Wallpaper" loading="lazy" decoding="async" width="1600" height="900"><figcaption>Wallpaper</figcaption></figure></div><p>Sirius is Sol plus Nix. Core packages and services are written in one file, and the system is made to match it: <code>sunshine-declare plan</code> shows what would change, <code>apply</code> does it, and <code>rollback</code> returns to the previous file. Nix is a first-class package manager next to pacman, and an entry for NixOS appears automatically in the boot menu.</p><p>Sirius is still being tested. It is the right choice if you like having your machine described in a file you can keep in git, and the wrong choice for a computer you cannot afford to break.</p></section>
+  <section class="sun" id="betelgeuse"><h2>Betelgeuse <span class="tg">A SteamOS-style system in the Sunshine look</span></h2><div class="sunfigs"><figure class="sf map"><img src="../assets/suns/betelgeuse-map.jpg" alt="Betelgeuse: On the star map" loading="lazy" decoding="async" width="1100" height="680"><figcaption>On the star map</figcaption></figure><figure class="sf moons"><img src="../assets/suns/betelgeuse-moons.jpg" alt="Betelgeuse: With two moons ticked: they start to orbit the sun" loading="lazy" decoding="async" width="1100" height="680"><figcaption>With two moons ticked: they start to orbit the sun</figcaption></figure><figure class="sf logo"><img src="../assets/suns/betelgeuse-logo.png" alt="Betelgeuse: The logo" loading="lazy" decoding="async" width="256" height="256"><figcaption>The logo</figcaption></figure><figure class="sf wall"><img src="../assets/suns/betelgeuse.jpg" alt="Betelgeuse: Wallpaper" loading="lazy" decoding="async" width="1600" height="900"><figcaption>Wallpaper</figcaption></figure></div><p>Betelgeuse takes the idea of a console-like system, where the operating system stays out of your way and can always be put back, and dresses it in the Sunshine style. Its base protects <code>/usr</code> by keeping it read-only, takes snapshots so a bad update can be rolled back, offers a one-click factory reset, and adds the Steam Console session next to the desktop.</p><p>On its own, that base is deliberately plain. What makes it yours are its moons. Tick any combination on the star map, next to the sun's description, and the installer adds exactly those. A moon only contains Sunshine-specific settings; the applications themselves come from their normal upstream packages.</p><h3>Moons</h3><ul class="moonlist"><li><b>Luna</b> Work and office. Printing and device discovery are switched on, and Word, Excel, PowerPoint and OpenDocument files open in LibreOffice.</li><li><b>Io</b> Gaming. Kernel and system limits that games like, defaults for Gamemode and MangoHud, and a helper that prints good Steam launch options.</li><li><b>Titan</b> Development. Bigger file-watcher limits, sensible shell and editor defaults, and optional git defaults you can turn on and off.</li><li><b>Europa</b> Content creation. Real-time audio limits, a low-latency PipeWire setup, larger shader caches and a place for colour profiles.</li><li><b>Ganymede</b> Study and education. A night-light schedule, a gentle break reminder that stays off until you switch it on, and an index of the documentation on your machine.</li><li><b>Triton</b> Media centre. Access rules for HDMI-CEC and remote controls, a fullscreen Media Centre session and a power key that suspends.</li><li><b>Antares</b> Homelab and cloud. Forwarding and container settings, Cockpit, and firewall profiles for Jellyfin, Nextcloud and WireGuard that describe ports without opening any.</li></ul><p>The moons are independent of each other. A gaming and study machine is Io and Ganymede; a workstation that also streams to the living room is Luna, Europa and Triton.</p></section>
+  <section class="sun" id="capella"><h2>Capella <span class="tg">A workshop for people who build things</span></h2><div class="sunfigs"><figure class="sf map"><img src="../assets/suns/capella-map.jpg" alt="Capella: On the star map" loading="lazy" decoding="async" width="1100" height="680"><figcaption>On the star map</figcaption></figure><figure class="sf logo"><img src="../assets/suns/capella-logo.png" alt="Capella: The logo" loading="lazy" decoding="async" width="256" height="256"><figcaption>The logo</figcaption></figure><figure class="sf wall"><img src="../assets/suns/capella.jpg" alt="Capella: Wallpaper" loading="lazy" decoding="async" width="1600" height="900"><figcaption>Wallpaper</figcaption></figure></div><p>Capella is a strong developer setup that is ready after the first start. Editors, containers, language tooling and automation are installed together, so you do not spend the first evening assembling them.</p><p>The editors and Git tools are Neovim, VSCodium, Helix, lazygit and the GitHub CLI. Containers come as Docker, Podman and Distrobox, with Kubernetes tools next to them. The Rust, Go, Node.js and Python toolchains come with uv and mise to manage versions. Compilers use build caches (ccache and sccache) and the fast mold linker, so rebuilding is quick. Automation is Ansible, OpenTofu, just and pre-commit.</p><p>Capella is not released yet. The desktop applications it adds are Neovim, VSCodium, GitHub Desktop and Alacritty.</p></section>
+  <section class="sun" id="polaris"><h2>Polaris <span class="tg">Privacy-hardened, with a pentest lab</span></h2><div class="sunfigs"><figure class="sf map"><img src="../assets/suns/polaris-map.jpg" alt="Polaris: On the star map" loading="lazy" decoding="async" width="1100" height="680"><figcaption>On the star map</figcaption></figure><figure class="sf logo"><img src="../assets/suns/polaris-logo.png" alt="Polaris: The logo" loading="lazy" decoding="async" width="256" height="256"><figcaption>The logo</figcaption></figure><figure class="sf wall"><img src="../assets/suns/polaris.jpg" alt="Polaris: Wallpaper" loading="lazy" decoding="async" width="1600" height="900"><figcaption>Wallpaper</figcaption></figure></div><p>Polaris is a privacy-hardened XFCE desktop with security tools already installed, dressed in ASCII wallpapers. The firewall (nftables) blocks everything by default. Traffic can be sent through Tor, with bridge selection and a kill switch that cuts the network if Tor goes away.</p><p>The tools are the usual ones for testing: Nmap, Wireshark, Metasploit and Ghidra, among others, and BlackArch can be set up from the Store. A lab mode opens the local network when you want to test on purpose, and closes it again when you are done; every change can be rolled back.</p><p>The Tor routing, the kill switch and the lab mode were tested in a container with real network behaviour. The bridges and the XFCE look are still untested, so treat Polaris as a preview.</p></section>
+  <section class="sun" id="eirwen"><h2>Eirwen <span class="tg">NixOS as the primary system</span></h2><div class="sunfigs"><figure class="sf logo"><img src="../assets/suns/eirwen-logo.png" alt="Eirwen: The logo" loading="lazy" decoding="async" width="256" height="256"><figcaption>The logo</figcaption></figure><figure class="sf wall"><img src="../assets/suns/eirwen.jpg" alt="Eirwen: Wallpaper" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Wallpaper</figcaption></figure></div><p>Eirwen installs NixOS itself rather than Arch. Its configuration is a plain, readable <code>configuration.nix</code> edited in a graphical editor, and you apply it with <code>nixos-rebuild switch</code>. Flakes are not used. The live installer needs an internet connection to fetch NixOS, and the Starmap greys the star out while offline.</p><p>Its look is blue-cyan with five wallpapers. The installer path and the configuration are written; the full Calamares install and the ISO tests are still pending, so treat Eirwen as a preview.</p></section>
+  <section class="sun" id="eliz"><h2>Eliz(Y3l4Z-4V3T4) <span class="tg">The easiest, most welcoming everyday Sun</span></h2><div class="sunfigs"><figure class="sf logo"><img src="../assets/suns/eliz-logo.png" alt="Eliz(Y3l4Z-4V3T4): The logo" loading="lazy" decoding="async" width="256" height="256"><figcaption>The logo</figcaption></figure><figure class="sf wall"><img src="../assets/suns/eliz.jpg" alt="Eliz(Y3l4Z-4V3T4): Wallpaper" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Wallpaper</figcaption></figure></div><p>Eliz is Arch with Plasma, built to be easy: guided health checks and repairs, recovery points around updates, rollback support, helpful maintenance tools and a broad selection of everyday software in a warm, polished desktop. Its palette is pink with a golden glow.</p><p>The edition package and the five wallpapers are built. The installation tests from the ISO are still pending, so treat Eliz as a preview.</p></section>
+  <section class="sun" id="priorus"><h2>Priorus <span class="tg">Arch base, Gentoo Portage for your software</span></h2><div class="sunfigs"><figure class="sf logo"><img src="../assets/suns/priorus-logo.png" alt="Priorus: The logo" loading="lazy" decoding="async" width="256" height="252"><figcaption>The logo</figcaption></figure><figure class="sf wall"><img src="../assets/suns/priorus.jpg" alt="Priorus: Wallpaper" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Wallpaper</figcaption></figure></div><p>Priorus sits on the Starmap between Sol and Midra. The base stays Arch: the kernel, boot loader, firmware, drivers and the desktop session are managed by pacman. The software you add is built and installed by Gentoo Portage, with a generated file map that keeps Portage from overwriting files that pacman owns. Like Midra, it uses a pacman-style command interpreter on top of Portage.</p><p>Priorus is online-only: it needs a network connection in the live installer, and the Starmap greys the star out while offline. Its colours are purple with a yellow accent (provisional: the final values come from the Priorus star file).</p><p>Priorus is new and has not been installed or tested end to end yet. Nothing here is a promise that it can be selected in the current ISO; the Starmap shows whether it can.</p></section>
+  <section class="sun" id="midra"><h2>Midra <span class="tg">Gentoo Stage 3 with KDE Plasma (preview)</span></h2><div class="sunfigs"><figure class="sf logo"><img src="../assets/suns/midra-logo.png" alt="Midra: The logo" loading="lazy" decoding="async" width="256" height="256"><figcaption>The logo</figcaption></figure><figure class="sf wall"><img src="../assets/suns/midra.jpg" alt="Midra: Wallpaper" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Wallpaper</figcaption></figure></div><p>Midra is a preview Sun. The installer is planned to pull a Gentoo Stage 3 at installation time and build the system with KDE Plasma through Portage, with a command interpreter that accepts familiar pacman-style commands and translates them into Portage operations.</p><p>Its visual identity uses a sulfur-yellow eclipse with a black core, turbulent flame ribbons and soot-dark shadows; the five wallpapers follow the shared SunshineOS scenes. Midra is online-only (it downloads Gentoo during the install). It is visible on the Starmap but disabled and cannot be installed yet; it becomes selectable only after its installation test passes.</p></section>
+  <section class="sun" id="temple"><h2>Temple <span class="tg">TempleOS, converted (in development)</span></h2><div class="sunfigs"><figure class="sf logo"><img src="../assets/suns/temple-logo.png" alt="Temple: The logo" loading="lazy" decoding="async" width="256" height="256"><figcaption>The logo</figcaption></figure><figure class="sf wall"><img src="../assets/suns/temple.jpg" alt="Temple: Wallpaper" loading="lazy" decoding="async" width="1280" height="720"><figcaption>Wallpaper</figcaption></figure></div><p>Temple is a tribute sun: it does not dress Arch up as a temple, it extends TempleOS itself. A CD is run on a fresh, pure TempleOS V5.03 and adds components from TinkerOS, Shrine and ZealOS in the TempleOS way (ring 0, one address space, HolyC). The first milestone adds TOOM, the HolyC port of DOOM with Freedoom data, and the TinkerOS Minesweeper.</p><p>Every file the conversion would overwrite is backed up first and the whole undo script is written before the first copy, so one include restores the system. A second run changes nothing. The CD is built from pinned sources with one command and checked in a virtual machine with screenshots.</p><p>Temple is in development and is not on the Starmap or in the installer. No CD is published: TOOM has no licence, so the image stays local until its authors agree. The Temple tools (doctor, backup, update, undo) are version 0.1.0; their lint passes and the QEMU suite is written but has not been run. Logo and wallpapers are published in the wallpapers repository. Real hardware is out of scope for now.</p></section>
+  <section class="sun" id="canopus"><h2>Canopus <span class="tg">For the people who build Sunshine OS</span></h2><div class="sunfigs"><figure class="sf map"><img src="../assets/suns/canopus-map.jpg" alt="Canopus: On the star map" loading="lazy" decoding="async" width="1100" height="680"><figcaption>On the star map</figcaption></figure><figure class="sf logo"><img src="../assets/suns/canopus-logo.png" alt="Canopus: The logo" loading="lazy" decoding="async" width="256" height="256"><figcaption>The logo</figcaption></figure><figure class="sf wall"><img src="../assets/suns/canopus.jpg" alt="Canopus: Wallpaper" loading="lazy" decoding="async" width="1600" height="900"><figcaption>Wallpaper</figcaption></figure></div><p>Canopus is the image for the developers of Sunshine OS itself. One checkout builds the ISO, the Docker builder image, the WSL image and the store package; the command is <code>sunshine-hack</code>.</p><p>Every part of the system is a component that can be swapped for another: a changed app catalogue, a new <code>sunshine-update</code>, other Calamares branding. The local choices live in one git-ignored file, and the tracked files are never edited. A virtual machine boots the unpacked filesystem directly (QEMU with virtiofs), so the loop is: edit, sync, boot in seconds, with no ISO to compress.</p><p>It brings Docker, QEMU/KVM with OVMF, libvirt and Wine for test rigs, and the packaging and check tools: devtools, namcap, ShellCheck, shfmt, pytest, ruff and mypy. The VM tooling is built and tested with stubs; it has not yet been run against real QEMU.</p></section>
+  <div class="status"><h2>Where things stand</h2><p>Sol is released and is the most tested. Sirius is available for testing. Betelgeuse and its moons are built and tested as packages, and Betelgeuse with all seven moons was installed in a virtual machine (BIOS mode) and booted. Capella, Polaris and Canopus are built the same way and are not released yet. Eirwen and Eliz(Y3l4Z-4V3T4) have their installer paths and art written, but their full installation tests from the ISO are pending. Priorus (Arch base, Gentoo Portage, online-only, purple and yellow) is new and untested end to end. Midra (Gentoo Stage 3 with KDE Plasma, online-only) is a preview and is disabled on the Starmap until its installation test passes. Temple (TempleOS converted by a CD) is in development, runs only in a virtual machine and is not part of the installer. This page does not claim that anything untested works. The wallpapers and logos of all the suns are in <a href="https://github.com/tak0dan/sunshineos-wallpapers">their own repository</a>.</p><p><a class="btn secondary" href="../editions/">All editions and downloads</a></p></div>
 </div>
 </main>
 <footer>
@@ -403,7 +534,7 @@ a.lang{width:auto;padding:0 10px;font:500 13px "JetBrains Mono",ui-monospace,mon
   <div class="in">
     <div class="top">
       <div class="about2">
-        <a class="brand" href="../#top" aria-label="Sunshine OS home"><img class="pixel" src="../assets/favicon.png" alt="">Sunshine OS</a>
+        <a class="brand" href="../#top" aria-label="Sunshine OS home"><img width="64" height="64" class="pixel" src="../assets/favicon.png" alt="">Sunshine OS</a>
         <p>An operating system based on Arch Linux, for terminal and desktop.</p>
       </div>
       <div class="fcols">

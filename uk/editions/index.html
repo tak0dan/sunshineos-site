@@ -11,9 +11,9 @@
 <link rel="icon" type="image/png" href="../../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'" rel="stylesheet">
 <script>
-try{var t=localStorage.getItem("sunshine-theme");if(["sunrise","noon","ember","dusk","midnight"].indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}
+try{var t=localStorage.getItem("sunshine-theme");if(["sunrise","noon","ember","dusk","midnight"].indexOf(t)>-1)document.documentElement.dataset.theme=t;else if(!t&&matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.dataset.theme="noon"}catch(e){}
 </script>
 <style>
 :root,[data-theme="sunrise"]{
@@ -63,7 +63,7 @@ header.nav.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdro
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 15px "JetBrains Mono",monospace}
 .brand img{width:24px;height:24px}
 .navlinks{display:none;align-items:center;margin-left:8px}
-@media(min-width:768px){.navlinks{display:flex}}
+@media(min-width:1024px){.navlinks{display:flex}}
 .navlinks a{padding:6px 12px;font-size:14px;white-space:nowrap;color:var(--text-secondary);text-decoration:none;transition:background-color .15s}
 .navlinks a:hover{background:var(--surface-2);color:var(--text)}
 .navr{margin-left:auto;display:flex;align-items:center;gap:6px}
@@ -72,13 +72,13 @@ header.nav.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdro
 .ib:active{transform:scale(.96)}
 .ib svg{width:20px;height:20px}
 .hide-s{display:none}
-@media(min-width:768px){.hide-s{display:inline-flex}.menu-b{display:none}}
+@media(min-width:1024px){.hide-s{display:inline-flex}.menu-b{display:none}}
 .navr .btn{margin-left:8px;height:32px;padding:0 16px;font-size:14px}
 #menu{display:none;position:absolute;left:0;right:0;top:56px;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-subtle)}
 #menu.open{display:block}
 #menu nav{max-width:72rem;margin:0 auto;padding:8px 16px;display:flex;flex-direction:column}
 #menu a,#menu button{padding:12px 0;font-size:15px;color:var(--text-secondary);text-decoration:none;text-align:left;background:none;border:0;cursor:pointer;font-family:Geist,sans-serif}
-@media(min-width:768px){#menu{display:none!important}}
+@media(min-width:1024px){#menu{display:none!important}}
 
 /* buttons / links */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 20px;font-size:15px;font-weight:500;border:1px solid transparent;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s,transform .15s}
@@ -114,8 +114,6 @@ header.nav.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdro
 .pill svg{width:16px;height:16px;flex:none}
 .pill[hidden]{display:none}
 .stage{--S:768px;--G:120px;position:relative;width:var(--S);max-width:100%;height:var(--S)}
-@media(max-width:1180px){.stage{--S:512px;--G:80px}}
-@media(max-width:760px){.stage{--S:320px;--G:50px}}
 /* the halo: a half circle of pixel rays around the A, drawn on the same cell grid as the logo (page only) */
 .stage{--c:calc(var(--S) / 64)}
 #halo{position:absolute;left:calc(var(--c) * -20);top:calc(var(--c) * -20);width:calc(var(--c) * 104);height:calc(var(--c) * 76);image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none}
@@ -333,6 +331,128 @@ a.lang{width:auto;padding:0 10px;font:500 13px "JetBrains Mono",ui-monospace,mon
 #ukraine a:hover{color:#fff;background:#b10f0f}
 #ukraine ul{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;padding:0;font-size:14px}
 #ukraine .tags{margin-top:40px;padding-top:24px;border-top:1px solid #5a0f0f;display:flex;flex-wrap:wrap;gap:8px 28px;font:600 15px "JetBrains Mono",ui-monospace,monospace}
+
+/* ---- phone first: touch targets, no sideways overflow, colour scheme ---- */
+:root{color-scheme:dark}[data-theme="noon"]{color-scheme:light}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-wrap:break-word}
+body{overflow-x:clip}
+.row>*,.about>*,.head>*,.dl>*,.blk,.cmd,.fig{min-width:0}
+.btn{height:auto;min-height:44px;min-width:44px;padding-top:8px;padding-bottom:8px;white-space:normal;text-align:center;line-height:1.3}
+.navr .btn{height:auto;min-height:44px}
+.ib{width:44px;height:44px}
+a.lang{min-width:44px}
+.brand{min-height:44px}
+.navlinks a{display:inline-flex;align-items:center;min-height:44px}
+.pill{min-height:44px}
+.tl{min-height:44px}
+.tabs button,.dn,.themes button{min-height:44px;padding-left:14px;padding-right:14px}
+.themes{gap:0 4px}
+.themes li{align-items:center}
+.iso-variants a{min-height:44px;align-items:center}
+.engine-choice select{min-height:44px}
+footer .fl{display:inline-flex;align-items:center;min-height:44px}
+footer ul{gap:0}
+.fig a{display:inline-flex;align-items:center;min-height:44px}
+.dl .sm a{display:inline-block;padding:10px 4px}
+.dl .sm{gap:4px 12px}
+.dl #alled{height:auto;min-height:44px}
+.stage{--S:320px;--G:50px}
+@media(min-width:761px){.stage{--S:512px;--G:80px}}
+@media(min-width:1600px){.stage{--S:640px;--G:100px}}
+@media(min-width:2200px){.stage{--S:768px;--G:120px}}
+@media(min-width:2500px){.stage{--S:896px;--G:140px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caret{animation:none}}
+
+/* ---- sun cards, family of tools, status ---- */
+.chip{display:inline-block;margin-left:8px;padding:2px 8px;border:1px solid var(--border-strong);font:500 11px/1.5 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.02em;text-transform:uppercase;color:var(--text-secondary);vertical-align:middle;white-space:nowrap}
+.chip.st-stable{border-color:var(--ok);color:var(--ok)}
+.chip.st-beta,.chip.st-alpha{border-color:var(--brand);color:var(--brand)}
+.chip.st-preview,.chip.st-dev{border-color:var(--mid);color:var(--mid)}
+.sunlist,.famlist{display:grid;gap:16px;list-style:none;padding:0;grid-template-columns:minmax(0,1fr)}
+.scard,.fcard{min-width:0;display:flex;gap:16px;align-items:flex-start;background:var(--surface);padding:20px;box-shadow:0 0 0 1px var(--border-subtle);transition:box-shadow .15s}
+.scard:hover,.fcard:hover{box-shadow:0 0 0 1px var(--border-strong)}
+.scard img{flex:none;width:64px;height:64px;object-fit:contain}
+.scard h3,.fcard h3{font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.4}
+.scard p,.fcard p{margin-top:8px;font-size:14px;line-height:1.6;color:var(--text-secondary);text-wrap:pretty}
+.fcard{flex-direction:column;gap:0}
+.fcard .m{margin-top:10px;font:400 12px/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--text-muted)}
+.fcard a.ln{display:inline-flex;align-items:center;min-height:44px}
+.statgrid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+.statgrid ul{margin-top:12px;padding-left:18px;color:var(--text-secondary);font-size:15px;line-height:1.65}
+.statgrid li{margin-top:6px}
+.statgrid h3{font-size:18px;font-weight:500;border-top:1px solid var(--border-strong);padding-top:16px}
+@media(min-width:640px){.sunlist,.famlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:768px){.statgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}}
+
+/* ---- PC first: use the whole screen from 1024 px up ---- */
+@media(min-width:1024px){
+  .navin,#menu nav,footer .in,.inner{max-width:none;padding-left:clamp(24px,4.5vw,160px);padding-right:clamp(24px,4.5vw,160px)}
+  .navin{height:64px}
+  .hero{margin-top:-64px;padding-top:64px}
+  .navlinks a{font-size:15px;padding:6px 16px}
+  .sunlist{grid-template-columns:repeat(auto-fill,minmax(22rem,1fr))}
+  .famlist{grid-template-columns:repeat(auto-fill,minmax(20rem,1fr))}
+  .statgrid{grid-template-columns:repeat(auto-fit,minmax(22rem,1fr))}
+  .cols3{grid-template-columns:repeat(auto-fill,minmax(20rem,1fr));gap:40px 32px}
+  .cmds{grid-template-columns:repeat(auto-fill,minmax(24rem,1fr))}
+  .about{grid-template-columns:1.2fr 1fr;gap:clamp(48px,6vw,160px)}
+  .quote{max-width:40rem;justify-self:stretch}
+  .shots{grid-template-columns:repeat(auto-fill,minmax(26rem,1fr))}
+  .head .t{max-width:48rem}
+  .term2 pre{min-height:520px}
+}
+@media(min-width:1280px){
+  /* hero: the logo on the left, the words on the right */
+  .hero .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr repeat(5,auto) 1fr;column-gap:clamp(32px,5vw,140px);align-items:center;justify-items:start;text-align:left;padding:48px clamp(24px,4.5vw,160px) 72px}
+  .hero .col>.stage{grid-column:1;grid-row:1/-1;justify-self:center;align-self:center}
+  .hero .col>:not(.stage){grid-column:2}
+  .hero .col>.pill{grid-row:2;margin-bottom:24px}
+  .hero .col>h1{grid-row:3}
+  .hero .col>h2.hh{grid-row:3;margin-top:0;max-width:none;font-size:clamp(34px,3.1vw,84px)}
+  .hero .col>p.d{grid-row:4;max-width:44em;font-size:clamp(16px,1.2vw,30px);text-wrap:pretty}
+  .hero .col>p.d.tag{grid-row:5;font-size:clamp(16px,1.2vw,30px)}
+  .hero .col>.cta{grid-row:6;justify-content:flex-start}
+  .hero h2.hh+p.d{margin-top:20px}
+  .hero .col>.pill[hidden]{display:none}
+  /* install: the download takes the full width, the other steps sit in two columns */
+  .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(48px,6vw,160px)}
+  .rows>.row:first-child{grid-column:1/-1}
+  .rows>.row{grid-template-columns:1fr;gap:20px}
+  .rows>.row:first-child{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(32px,5vw,120px)}
+  .spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(48px,6vw,160px)}
+  .news{grid-template-columns:repeat(3,1fr)}
+  #ukraine .inner{max-width:none}
+  #ukraine p{max-width:90ch}
+}
+@media(min-width:1600px){
+  html{font-size:18px}
+  body{font-size:18px}
+  h2.h,.about h2{font-size:clamp(32px,2.2vw,56px)}
+  .sub,.blk p,.about p,.row .d,.cmd p,.srow dd,.scard p,.fcard p,.statgrid ul{font-size:clamp(15px,.95vw,24px)}
+  .row .d,.about p,.sub{max-width:52rem}
+  .blk h3,.row h4,.scard h3,.fcard h3,.statgrid h3{font-size:clamp(18px,1.25vw,30px)}
+  .btn,.tl,.navlinks a{font-size:clamp(15px,.9vw,22px)}
+  .btn{min-height:52px;padding-left:28px;padding-right:28px}
+  .cmd b,.srow dt{font-size:clamp(14px,.9vw,22px)}
+  .term2 pre{font-size:clamp(14px,.95vw,22px)}
+  .fig b{font-size:clamp(30px,2.2vw,56px)}
+}
+@media(min-width:2200px){
+  .sunlist{grid-template-columns:repeat(auto-fill,minmax(30rem,1fr))}
+  .cols3{grid-template-columns:repeat(auto-fill,minmax(26rem,1fr))}
+  .scard img{width:96px;height:96px}
+}
+.dl .sm a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 6px}
+footer .fl{min-width:44px;padding:0 4px}
+h2.h a{display:inline-block;padding:7px 0}
+#ukraine .tags a,#ukraine ul a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 6px}
+img{height:auto}
+.navlinks a.ua{display:none}@media(min-width:1360px){.navlinks a.ua{display:inline-flex}}
+@media(min-width:1024px){.shots{grid-template-columns:repeat(auto-fit,minmax(26rem,1fr))}}
+@media(min-width:1600px){.engine-note,.row .m,.dl .sm,.iso-variants a,.engine-choice,#parts,.cmd p,.fig span{font-size:clamp(13px,.8vw,20px)}.engine-note{max-width:60rem}.row .d,.row .m{max-width:44rem}pre.code{font-size:clamp(13px,.8vw,20px)}.chip{font-size:12px}.scard,.fcard{padding:28px}}
+@media(min-width:1920px){.cmds{grid-template-columns:repeat(auto-fill,minmax(26rem,1fr))}.famlist{grid-template-columns:repeat(auto-fill,minmax(24rem,1fr))}}
+.hero .col>:not(.stage){position:relative;z-index:2}
+@media(min-width:1280px){.hero .col{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.hero .col>:not(.stage){margin-left:clamp(0px,2.5vw,80px)}}
 </style>
 <style>
 .ed{border-top:1px solid var(--border-subtle);padding:40px 0}
@@ -361,12 +481,12 @@ a.lang{width:auto;padding:0 10px;font:500 13px "JetBrains Mono",ui-monospace,mon
 <body>
 <header class="nav solid" id="nav">
   <div class="navin">
-    <a class="brand" href="../#top"><img class="pixel" src="../../assets/favicon.png" alt="">Sunshine OS</a>
+    <a class="brand" href="../#top"><img width="64" height="64" class="pixel" src="../../assets/favicon.png" alt="">Sunshine OS</a>
     <nav class="navlinks" aria-label="Головне меню">
       <a href="../#features">Можливості</a>
       <a href="../#tools">Інструменти</a>
       <a href="../#specs">Склад</a>
-      <a href="../#themes">Теми</a><a href="suns/">The suns</a>
+      <a href="../#themes">Теми</a><a href="../suns/">Сонця</a>
       <a href="../#releases" class="rl" hidden>Випуски</a>
       <a class="ua" href="https://unitedhelpukraine.org/how-you-can-help/" target="_blank" rel="noopener"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="6" fill="#0057b7"/><rect y="6" width="18" height="6" fill="#ffd700"/></svg>#StayWithUkraine</a>
     </nav>
@@ -379,7 +499,7 @@ a.lang{width:auto;padding:0 10px;font:500 13px "JetBrains Mono",ui-monospace,mon
     </div>
   </div>
   <div id="menu"><nav aria-label="Сторінки">
-    <a href="../#features">Можливості</a><a href="../#tools">Інструменти</a><a href="../#specs">Склад</a><a href="../#themes">Теми</a><a href="suns/">The suns</a><a href="../#releases" class="rl" hidden>Випуски</a>
+    <a href="../#features">Можливості</a><a href="../#tools">Інструменти</a><a href="../#specs">Склад</a><a href="../#themes">Теми</a><a href="../suns/">Сонця</a><a href="../#releases" class="rl" hidden>Випуски</a>
     <a class="ua" href="https://unitedhelpukraine.org/how-you-can-help/" target="_blank" rel="noopener"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="6" fill="#0057b7"/><rect y="6" width="18" height="6" fill="#ffd700"/></svg>#StayWithUkraine</a>
     <a href="../../editions/" hreflang="en" lang="en">English</a>
     <button type="button" id="cycle2">Змінити тему</button>
@@ -401,11 +521,11 @@ a.lang{width:auto;padding:0 10px;font:500 13px "JetBrains Mono",ui-monospace,mon
   <div class="in">
     <div class="top">
       <div class="about2">
-        <a class="brand" href="../#top" aria-label="Sunshine OS — на початок"><img class="pixel" src="../../assets/favicon.png" alt="">Sunshine OS</a>
+        <a class="brand" href="../#top" aria-label="Sunshine OS — на початок"><img width="64" height="64" class="pixel" src="../../assets/favicon.png" alt="">Sunshine OS</a>
         <p>Операційна система на основі Arch Linux для терміналу та графічного середовища.</p>
       </div>
       <div class="fcols">
-        <nav aria-label="Огляд"><h2>Огляд</h2><ul><li><a class="fl" href="../#features">Можливості</a></li><li><a class="fl" href="suns/">The suns</a></li><li><a class="fl" href="../#tools">Інструменти</a></li><li><a class="fl" href="../#themes">Теми</a></li><li><a class="fl" href="../#install">Встановлення</a></li></ul></nav>
+        <nav aria-label="Огляд"><h2>Огляд</h2><ul><li><a class="fl" href="../#features">Можливості</a></li><li><a class="fl" href="../suns/">Сонця</a></li><li><a class="fl" href="../#tools">Інструменти</a></li><li><a class="fl" href="../#themes">Теми</a></li><li><a class="fl" href="../#install">Встановлення</a></li></ul></nav>
         <nav aria-label="Проєкт"><h2>Проєкт</h2><ul><li><a class="fl" href="https://github.com/tak0dan/SunshineOS">Репозиторій</a></li><li><a class="fl" href="https://github.com/tak0dan/SunshineOS/releases">Випуски</a></li><li><a class="fl" href="https://github.com/tak0dan/SunshineOS/issues">Проблеми</a></li></ul></nav>
       </div>
     </div>
