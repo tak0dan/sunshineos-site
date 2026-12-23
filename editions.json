@@ -266,8 +266,8 @@
     "uk": "Eirwen встановлює NixOS як основну систему на основі переписаного Tak_OS. Її читабельний configuration.nix — маніфест системи, який можна редагувати у графічному редакторі. Flakes та невільне ПЗ типово вимкнені; кожен параметр можна окремо ввімкнути на зоряній мапі. Для Eirwen потрібен інтернет, тому без мережі в інсталяторі вона вимкнена."
    },
    "status": {
-    "en": "Select Eirwen from the Starmap in the shared ISO; it is not a separate ISO.",
-    "uk": "Оберіть Eirwen на зоряній мапі спільного ISO; це не окремий ISO."
+    "en": "Beta. Select Eirwen from the Starmap in the shared ISO (network required); it is not a separate ISO.",
+    "uk": "Beta. Оберіть Eirwen на зоряній мапі спільного ISO (потрібна мережа); це не окремий ISO."
    },
    "screenshots": []
   },
@@ -322,16 +322,16 @@
   {
    "name": "Temple",
    "tagline": {
-    "en": "In development: TempleOS, converted by a CD.",
-    "uk": "У розробці: TempleOS, перетворена диском."
+    "en": "Beta: TempleOS V5.03 converted in place, run in QEMU.",
+    "uk": "Beta: TempleOS V5.03, перетворена на місці, працює в QEMU."
    },
    "about": {
     "en": "Temple extends a fresh TempleOS V5.03 with components from TinkerOS, Shrine and ZealOS. Milestone 1 adds TOOM and the TinkerOS Minesweeper, backs up every file it replaces and writes its own undo script. Its identity is a red flame-A with a stepped temple on the TempleOS blue.",
     "uk": "Temple розширює чисту TempleOS V5.03 компонентами з TinkerOS, Shrine і ZealOS. Перший етап додає TOOM і сапер TinkerOS, зберігає кожен файл, що замінює, і пише власний скрипт скасування. Її ідентичність — червона полум’яна «A» зі ступінчастим храмом на синьому тлі TempleOS."
    },
    "status": {
-    "en": "Not on the Starmap and not an ISO: a conversion CD for TempleOS, tested in a virtual machine only. No CD is published because TOOM has no licence.",
-    "uk": "Немає на зоряній мапі й це не ISO: диск перетворення для TempleOS, перевірений лише у віртуальній машині. Диск не публікується, бо TOOM не має ліцензії."
+    "en": "Beta, on the Starmap (network required). Tested in QEMU only; real hardware is not tested. TOOM is not shipped: it is fetched from its author's repository only if you ask.",
+    "uk": "Beta, є на зоряній мапі (потрібна мережа). Перевірено лише в QEMU; на справжньому залізі не перевірялося. TOOM не постачається: його завантажують із репозиторію автора лише на ваш запит."
    },
    "screenshots": []
   }

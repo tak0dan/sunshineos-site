@@ -1,0 +1,68 @@
+{
+ "items": [
+  {
+   "date": "2026-12-23",
+   "title": "Guided update window",
+   "body": "Updating now happens in one window that shows what will change, takes a snapshot first and tells you what it is doing, instead of a bare terminal.",
+   "url": "",
+   "title_uk": "Кероване вікно оновлення",
+   "body_uk": "Оновлення тепер відбувається в одному вікні: воно показує, що зміниться, спершу робить знімок і пояснює кожен крок, замість голого термінала."
+  },
+  {
+   "date": "2026-12-23",
+   "title": "What's new",
+   "body": "A What's new window shows Sunshine OS news and the latest Arch Linux news, and marks items that need your action before you update.",
+   "url": "",
+   "title_uk": "Що нового",
+   "body_uk": "Вікно «Що нового» показує новини Sunshine OS і свіжі новини Arch Linux та позначає те, що потребує вашої дії перед оновленням."
+  },
+  {
+   "date": "2026-12-23",
+   "title": "Accessibility",
+   "body": "Accessibility options were added to the system. They have not been tested on real hardware or with assistive devices.",
+   "url": "",
+   "title_uk": "Доступність",
+   "body_uk": "До системи додано засоби доступності. Їх не перевіряли на справжньому залізі чи зі спеціальними пристроями."
+  },
+  {
+   "date": "2026-12-23",
+   "title": "Secure Boot tool (preview)",
+   "body": "A preview tool for Secure Boot that signs GRUB and the kernels only. It does not sign anything else, and it is not tested on real hardware. The installer itself still needs Secure Boot off.",
+   "url": "",
+   "title_uk": "Інструмент Secure Boot (попередній перегляд)",
+   "body_uk": "Інструмент Secure Boot у попередньому перегляді: підписує лише GRUB і ядра. Решту не підписує, на справжньому залізі не перевірений. Сам інсталятор і далі потребує вимкненого Secure Boot."
+  },
+  {
+   "date": "2026-12-23",
+   "title": "Doctor v2",
+   "body": "The doctor health check was rewritten and now reports problems with an explanation and a suggested fix.",
+   "url": "",
+   "title_uk": "Doctor v2",
+   "body_uk": "Перевірку стану doctor переписано: тепер вона повідомляє про проблеми з поясненням і пропонує виправлення."
+  },
+  {
+   "date": "2026-12-23",
+   "title": "Interventions channel",
+   "body": "Arch changes that need manual steps are announced on a separate channel, and the updater stops on them instead of upgrading blindly.",
+   "url": "",
+   "title_uk": "Канал втручань",
+   "body_uk": "Зміни Arch, що потребують ручних кроків, оголошуються окремим каналом, і засіб оновлення зупиняється на них замість сліпого оновлення."
+  },
+  {
+   "date": "2026-12-23",
+   "title": "Smaller ISO",
+   "body": "The ISO was made smaller. Current sizes are listed with the downloads on the main page.",
+   "url": "https://tak0dan.github.io/sunshineos-site/",
+   "title_uk": "Менший ISO",
+   "body_uk": "ISO зменшено. Поточні розміри вказано біля завантажень на головній сторінці."
+  },
+  {
+   "date": "2026-12-23",
+   "title": "Eirwen, Midra and Temple are beta",
+   "body": "Eirwen, Midra and Temple are now beta on the Starmap, like Betelgeuse, Capella, Polaris, Canopus, Eliz and Priorus. Sol is stable; Sirius is alpha. All tests so far were in virtual machines, not on real hardware.",
+   "url": "https://tak0dan.github.io/sunshineos-site/suns/",
+   "title_uk": "Eirwen, Midra і Temple — beta",
+   "body_uk": "Eirwen, Midra і Temple тепер beta на зоряній мапі, як Betelgeuse, Capella, Polaris, Canopus, Eliz і Priorus. Sol — stable; Sirius — alpha. Усі тести досі були у віртуальних машинах, а не на справжньому залізі."
+  }
+ ]
+}
