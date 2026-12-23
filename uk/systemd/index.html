@@ -9,6 +9,13 @@
 <meta property="og:title" content="Чому Sunshine OS працює лише на systemd · Sunshine OS">
 <meta name="theme-color" content="#0e0a1a">
 <link rel="icon" type="image/png" href="../../assets/favicon.png">
+<!--hl--><link rel="canonical" href="https://tak0dan.github.io/sunshineos-site/uk/systemd/">
+<link rel="alternate" hreflang="en" href="https://tak0dan.github.io/sunshineos-site/systemd/">
+<link rel="alternate" hreflang="uk" href="https://tak0dan.github.io/sunshineos-site/uk/systemd/">
+<link rel="alternate" hreflang="es" href="https://tak0dan.github.io/sunshineos-site/es/systemd/">
+<link rel="alternate" hreflang="fr" href="https://tak0dan.github.io/sunshineos-site/fr/systemd/">
+<link rel="alternate" hreflang="x-default" href="https://tak0dan.github.io/sunshineos-site/systemd/">
+<meta property="og:locale" content="uk_UA"><!--/hl-->
 <link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/fonts/fonts.css">
 <script>
@@ -76,8 +83,17 @@ header.nav.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdro
 #menu{display:none;position:absolute;left:0;right:0;top:56px;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-subtle)}
 #menu.open{display:block}
 #menu nav{max-width:72rem;margin:0 auto;padding:calc(8px*var(--k)) calc(16px*var(--k));display:flex;flex-direction:column}
-#menu a,#menu button{padding:calc(12px*var(--k)) 0;font-size:calc(15px*var(--k));color:var(--text-secondary);text-decoration:none;text-align:left;background:none;border:0;cursor:pointer;font-family:Geist,sans-serif}
+#menu a,#menu button{min-height:44px;padding:calc(12px*var(--k)) 0;font-size:calc(15px*var(--k));color:var(--text-secondary);text-decoration:none;text-align:left;background:none;border:0;cursor:pointer;font-family:Geist,sans-serif}
 @media(min-width:1024px){#menu{display:none!important}}
+.langs{display:inline-flex;align-items:center}
+.langs.hide-s{display:none}
+.langs a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 6px;font:500 13px "JetBrains Mono",ui-monospace,monospace;color:var(--text-secondary);text-decoration:none}
+.langs a:hover{color:var(--text)}
+.langs a[aria-current]{color:var(--brand)}
+#menu .langs{display:flex;gap:4px;padding:0}
+#menu .langs a{padding:0 12px;font-size:14px;color:var(--text-secondary);text-align:center}
+#menu .langs a[aria-current]{color:var(--brand)}
+@media(min-width:1024px){.langs.hide-s{display:inline-flex}}
 
 /* buttons / links */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:calc(8px*var(--k));height:40px;padding:0 calc(20px*var(--k));font-size:calc(15px*var(--k));font-weight:500;border:1px solid transparent;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s,transform .15s}
@@ -319,7 +335,6 @@ footer .bot{margin-top:calc(48px*var(--k));padding-top:calc(24px*var(--k));borde
 .ua{display:inline-flex;align-items:center;gap:calc(8px*var(--k))}
 .flag{width:18px;height:12px;flex:none;outline:1px solid rgb(255 255 255/.25)}
 .navlinks a.ua{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:calc(13px*var(--k))}
-a.lang{width:auto;padding:0 calc(10px*var(--k));font:500 calc(13px*var(--k)) "JetBrains Mono",ui-monospace,monospace;text-decoration:none}
 .head .more .ua{margin-right:calc(24px*var(--k))}
 #ukraine{background:#000;color:#ff3131;border-top:1px solid #5a0f0f}
 #ukraine .inner{max-width:52rem}
@@ -339,7 +354,6 @@ body{overflow-x:clip}
 .btn{height:auto;min-height:calc(44px*var(--k));min-width:44px;padding-top:calc(8px*var(--k));padding-bottom:calc(8px*var(--k));white-space:normal;text-align:center;line-height:1.3}
 .navr .btn{height:auto;min-height:calc(44px*var(--k))}
 .ib{width:44px;height:44px}
-a.lang{min-width:44px}
 .brand{min-height:calc(44px*var(--k))}
 .navlinks a{display:inline-flex;align-items:center;min-height:calc(44px*var(--k))}
 .pill{min-height:calc(44px*var(--k))}
@@ -502,7 +516,7 @@ img{height:auto}
     </nav>
     <div class="navr">
       <button class="ib hide-s" id="cycle" type="button" aria-label="Змінити тему сайту" title="Змінити тему (T)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M2 12C2 6.71457 6.51697 2.5 12 2.5C17.483 2.5 22 6.71457 22 12C22 13.8878 21.4937 15.1519 20.4345 15.8123C19.4491 16.4266 18.2002 16.3605 17.1496 16.2236C16.7813 16.1757 16.397 16.1121 16.0307 16.0515C15.8617 16.0235 15.6965 15.9962 15.5384 15.9713C15.0184 15.8895 14.5499 15.8295 14.1335 15.8234C13.298 15.8112 12.8925 16.0091 12.671 16.4526C12.539 16.7171 12.5395 17.0363 12.6858 17.4705C12.8149 17.8538 13.0214 18.2277 13.2435 18.63C13.2828 18.7012 13.3226 18.7734 13.3626 18.8465C13.4857 19.0721 13.6169 19.3217 13.7077 19.5624C13.7926 19.7875 13.8875 20.117 13.8161 20.466C13.7303 20.8858 13.4434 21.1713 13.0891 21.3241C12.7768 21.4588 12.3992 21.5 12 21.5C6.51697 21.5 2 17.2854 2 12ZM10.25 6.25C9.42157 6.25 8.75 6.92157 8.75 7.75C8.75 8.57843 9.42157 9.25 10.25 9.25C11.0784 9.25 11.75 8.57843 11.75 7.75C11.75 6.92157 11.0784 6.25 10.25 6.25ZM7.25 10.5C6.42157 10.5 5.75 11.1716 5.75 12C5.75 12.8284 6.42157 13.5 7.25 13.5C8.07843 13.5 8.75 12.8284 8.75 12C8.75 11.1716 8.07843 10.5 7.25 10.5ZM15.25 7.75C14.4216 7.75 13.75 8.42157 13.75 9.25C13.75 10.0784 14.4216 10.75 15.25 10.75C16.0784 10.75 16.75 10.0784 16.75 9.25C16.75 8.42157 16.0784 7.75 15.25 7.75Z" fill="currentColor"/></svg></button>
-      <a class="ib hide-s lang" href="../../suns/" hreflang="en" lang="en" title="English">EN</a>
+      <!--langs--><div class="langs hide-s" role="group" aria-label="Мова"><a href="../../systemd/" hreflang="en" lang="en" data-l="en" title="English">EN</a><a href="../../uk/systemd/" hreflang="uk" lang="uk" data-l="uk" title="Українська" aria-current="true">UA</a><a href="../../es/systemd/" hreflang="es" lang="es" data-l="es" title="Español">ES</a><a href="../../fr/systemd/" hreflang="fr" lang="fr" data-l="fr" title="Français">FR</a></div><script>(function(){var d=document;d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-l]");if(a)try{localStorage.setItem("sunshine-lang",a.getAttribute("data-l"))}catch(x){}});try{var l=localStorage.getItem("sunshine-lang");if(l&&l!==d.documentElement.lang){var a=d.querySelector('a[data-l="'+l+'"]');if(a)location.replace(a.href+location.search+location.hash)}}catch(x){}})()</script><!--/langs-->
       <a class="ib hide-s" href="https://github.com/tak0dan/SunshineOS" aria-label="Sunshine OS на GitHub"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 1.95068C17.525 1.95068 22 6.42568 22 11.9507C21.9995 14.0459 21.3419 16.0883 20.1198 17.7902C18.8977 19.4922 17.1727 20.768 15.1875 21.4382C14.6875 21.5382 14.5 21.2257 14.5 20.9632C14.5 20.6257 14.5125 19.5507 14.5125 18.2132C14.5125 17.2757 14.2 16.6757 13.8375 16.3632C16.0625 16.1132 18.4 15.2632 18.4 11.4257C18.4 10.3257 18.0125 9.43818 17.375 8.73818C17.475 8.48818 17.825 7.46318 17.275 6.08818C17.275 6.08818 16.4375 5.81318 14.525 7.11318C13.725 6.88818 12.875 6.77568 12.025 6.77568C11.175 6.77568 10.325 6.88818 9.525 7.11318C7.6125 5.82568 6.775 6.08818 6.775 6.08818C6.225 7.46318 6.575 8.48818 6.675 8.73818C6.0375 9.43818 5.65 10.3382 5.65 11.4257C5.65 15.2507 7.975 16.1132 10.2 16.3632C9.9125 16.6132 9.65 17.0507 9.5625 17.7007C8.9875 17.9632 7.55 18.3882 6.65 16.8757C6.4625 16.5757 5.9 15.8382 5.1125 15.8507C4.275 15.8632 4.775 16.3257 5.125 16.5132C5.55 16.7507 6.0375 17.6382 6.15 17.9257C6.35 18.4882 7 19.5632 9.5125 19.1007C9.5125 19.9382 9.525 20.7257 9.525 20.9632C9.525 21.2257 9.3375 21.5257 8.8375 21.4382C6.8458 20.7752 5.11342 19.502 3.88611 17.799C2.65881 16.096 1.9989 14.0498 2 11.9507C2 6.42568 6.475 1.95068 12 1.95068Z" fill="currentColor"/></svg></a>
       <a class="btn primary hide-s" href="../#install">Встановити</a>
       <button class="ib menu-b" id="menub" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="2.75" y1="5.75" x2="21.25" y2="5.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><line x1="2.75" y1="12" x2="21.25" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><line x1="2.75" y1="18.25" x2="21.25" y2="18.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></button>
@@ -511,7 +525,7 @@ img{height:auto}
   <div id="menu"><nav aria-label="Сторінки">
     <a href="../#features">Можливості</a><a href="../#tools">Інструменти</a><a href="../#specs">Склад</a><a href="../#themes">Теми</a><a href="./">Сонця</a><a href="../#releases" class="rl" hidden>Випуски</a>
     <a class="ua" href="https://unitedhelpukraine.org/how-you-can-help/" target="_blank" rel="noopener"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="6" fill="#0057b7"/><rect y="6" width="18" height="6" fill="#ffd700"/></svg>#StayWithUkraine</a>
-    <a href="../../suns/" hreflang="en" lang="en">English</a>
+    <!--mlangs--><div class="langs" role="group" aria-label="Мова"><a href="../../systemd/" hreflang="en" lang="en" data-l="en" title="English">EN</a><a href="../../uk/systemd/" hreflang="uk" lang="uk" data-l="uk" title="Українська" aria-current="true">UA</a><a href="../../es/systemd/" hreflang="es" lang="es" data-l="es" title="Español">ES</a><a href="../../fr/systemd/" hreflang="fr" lang="fr" data-l="fr" title="Français">FR</a></div><!--/mlangs-->
     <button type="button" id="cycle2">Змінити тему</button>
     <a href="https://github.com/tak0dan/SunshineOS">GitHub</a>
     <a href="../#install" class="btn primary" style="margin:8px 0 12px;align-self:flex-start;color:var(--brand-ink)">Встановити</a>

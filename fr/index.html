@@ -1,0 +1,1184 @@
+<!doctype html>
+<html lang="fr" data-theme="sunrise">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sunshine OS</title>
+<meta name="description" content="Sunshine OS : un système d'exploitation basé sur Arch pour le terminal et le bureau, avec des instantanés btrfs, des outils de réparation du système et un bureau Hyprland.">
+<meta property="og:site_name" content="Sunshine OS">
+<meta property="og:title" content="Sunshine OS">
+<meta property="og:description" content="Un système d'exploitation basé sur Arch pour le terminal et le bureau, avec des instantanés btrfs, des outils de réparation du système et un bureau Hyprland.">
+<meta name="theme-color" content="#0e0a1a">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<!--hl--><link rel="canonical" href="https://tak0dan.github.io/sunshineos-site/fr/">
+<link rel="alternate" hreflang="en" href="https://tak0dan.github.io/sunshineos-site/">
+<link rel="alternate" hreflang="uk" href="https://tak0dan.github.io/sunshineos-site/uk/">
+<link rel="alternate" hreflang="es" href="https://tak0dan.github.io/sunshineos-site/es/">
+<link rel="alternate" hreflang="fr" href="https://tak0dan.github.io/sunshineos-site/fr/">
+<link rel="alternate" hreflang="x-default" href="https://tak0dan.github.io/sunshineos-site/">
+<meta property="og:locale" content="fr_FR"><!--/hl-->
+<link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<script>
+try{var t=localStorage.getItem("sunshine-theme");if(["sunrise","noon","ember","dusk","midnight"].indexOf(t)>-1)document.documentElement.dataset.theme=t;else if(!t&&matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.dataset.theme="noon"}catch(e){}
+</script>
+<style>
+:root,[data-theme="sunrise"]{
+  --bg:#0e0a1a;--bg-deep:#090612;--surface:#151024;--surface-2:#1e1731;--border-subtle:#261c3b;--border-strong:#3d2f5a;
+  --text:#f3e6d0;--text-secondary:#c9bba7;--text-muted:#8f8374;--brand:#ffb12e;--brand-ink:#1a1020;
+  --field-bg:#0b0816;--crest:#fff2b8;--hover:#ffd25c;--lit:#ffb12e;--mid:#ff8a3a;--dim:#d9531e;--ok:#8fd16a;
+}
+[data-theme="noon"]{
+  --bg:#f4eedd;--bg-deep:#ebe3cd;--surface:#fbf7ea;--surface-2:#efe7d0;--border-subtle:#ddd1b0;--border-strong:#b9a97c;
+  --text:#241a0c;--text-secondary:#5c4d30;--text-muted:#85764f;--brand:#c96a00;--brand-ink:#fff7e6;
+  --field-bg:#efe8d4;--crest:#e89a1a;--hover:#d97f00;--lit:#c96a00;--mid:#a8500a;--dim:#8a3a0a;--ok:#2f7d1f;
+}
+[data-theme="ember"]{
+  --bg:#120a08;--bg-deep:#0c0605;--surface:#1b0f0b;--surface-2:#26150f;--border-subtle:#32190f;--border-strong:#573021;
+  --text:#f4dccf;--text-secondary:#c7a999;--text-muted:#8f7366;--brand:#ff6a2b;--brand-ink:#1a0a06;
+  --field-bg:#0e0706;--crest:#ffd2a8;--hover:#ffa066;--lit:#ff6a2b;--mid:#e0481a;--dim:#a8300f;--ok:#8fd16a;
+}
+[data-theme="dusk"]{
+  --bg:#150e28;--bg-deep:#0f0a1e;--surface:#1d1536;--surface-2:#271c46;--border-subtle:#30245a;--border-strong:#4b3b80;
+  --text:#f0dcea;--text-secondary:#c3adc4;--text-muted:#8d7ba0;--brand:#ff8fa3;--brand-ink:#1a1030;
+  --field-bg:#110b22;--crest:#ffe0b0;--hover:#ffc14d;--lit:#ff8fa3;--mid:#d96a9a;--dim:#8f4fa8;--ok:#8fd16a;
+}
+[data-theme="midnight"]{
+  --bg:#060a18;--bg-deep:#04070f;--surface:#0b1226;--surface-2:#111b36;--border-subtle:#17213f;--border-strong:#2a3866;
+  --text:#e8dfc4;--text-secondary:#b4b3a8;--text-muted:#7b819a;--brand:#f3c55a;--brand-ink:#0a0f20;
+  --field-bg:#050813;--crest:#fff0b8;--hover:#f3c55a;--lit:#c9b46a;--mid:#7aa2ff;--dim:#4a68c8;--ok:#8fd16a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 calc(16px*var(--k))/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .3s,color .3s;min-height:100dvh}
+a{color:inherit}
+img{max-width:100%;display:block}
+.mono,code,kbd,pre,time,.pill,.btn,.tl,.themes button,.tabs button,.n{font-family:"JetBrains Mono",ui-monospace,monospace}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;transform:translateY(-120%);background:var(--bg);color:var(--text);padding:calc(8px*var(--k)) calc(12px*var(--k));font-size:calc(14px*var(--k));z-index:60;text-decoration:underline}
+.skip:focus{transform:translateY(16px)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.pixel{image-rendering:pixelated;image-rendering:crisp-edges}
+@keyframes rise{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+@keyframes blink{0%,70%,100%{opacity:1}85%{opacity:0}}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:40;border-bottom:1px solid transparent;background:transparent;transition:background-color .2s,border-color .2s,backdrop-filter .2s}
+header.nav.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:var(--border-subtle)}
+.navin{max-width:72rem;margin:0 auto;height:56px;display:flex;align-items:center;gap:calc(12px*var(--k));padding:0 calc(16px*var(--k))}
+@media(min-width:640px){.navin{padding:0 calc(24px*var(--k))}}
+.brand{display:flex;align-items:center;gap:calc(10px*var(--k));text-decoration:none;font:500 calc(15px*var(--k)) "JetBrains Mono",monospace}
+.brand img{width:24px;height:24px}
+.navlinks{display:none;align-items:center;margin-left:calc(8px*var(--k))}
+@media(min-width:1024px){.navlinks{display:flex}}
+.navlinks a{padding:calc(6px*var(--k)) calc(12px*var(--k));font-size:calc(14px*var(--k));white-space:nowrap;color:var(--text-secondary);text-decoration:none;transition:background-color .15s}
+.navlinks a:hover{background:var(--surface-2);color:var(--text)}
+.navr{margin-left:auto;display:flex;align-items:center;gap:calc(6px*var(--k))}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;color:var(--text-secondary);background:none;border:0;cursor:pointer;transition:background-color .15s,transform .15s}
+.ib:hover{background:var(--surface-2);color:var(--text)}
+.ib:active{transform:scale(.96)}
+.ib svg{width:20px;height:20px}
+.hide-s{display:none}
+@media(min-width:1024px){.hide-s{display:inline-flex}.menu-b{display:none}}
+.navr .btn{margin-left:calc(8px*var(--k));height:32px;padding:0 calc(16px*var(--k));font-size:calc(14px*var(--k))}
+#menu{display:none;position:absolute;left:0;right:0;top:56px;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-subtle)}
+#menu.open{display:block}
+#menu nav{max-width:72rem;margin:0 auto;padding:calc(8px*var(--k)) calc(16px*var(--k));display:flex;flex-direction:column}
+#menu a,#menu button{min-height:44px;padding:calc(12px*var(--k)) 0;font-size:calc(15px*var(--k));color:var(--text-secondary);text-decoration:none;text-align:left;background:none;border:0;cursor:pointer;font-family:Geist,sans-serif}
+@media(min-width:1024px){#menu{display:none!important}}
+.langs{display:inline-flex;align-items:center}
+.langs.hide-s{display:none}
+.langs a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 6px;font:500 13px "JetBrains Mono",ui-monospace,monospace;color:var(--text-secondary);text-decoration:none}
+.langs a:hover{color:var(--text)}
+.langs a[aria-current]{color:var(--brand)}
+#menu .langs{display:flex;gap:4px;padding:0}
+#menu .langs a{padding:0 12px;font-size:14px;color:var(--text-secondary);text-align:center}
+#menu .langs a[aria-current]{color:var(--brand)}
+@media(min-width:1024px){.langs.hide-s{display:inline-flex}}
+
+/* buttons / links */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:calc(8px*var(--k));height:40px;padding:0 calc(20px*var(--k));font-size:calc(15px*var(--k));font-weight:500;border:1px solid transparent;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s,transform .15s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.primary{background:var(--brand);color:var(--brand-ink)}
+.btn.primary:hover{background:color-mix(in srgb,var(--brand) 86%,white)}
+.btn.secondary{background:var(--surface);color:var(--text);border-color:var(--border-strong)}
+.btn.secondary:hover{background:var(--surface-2)}
+.btn.engine{border-color:var(--brand)}
+.btn.engine:hover{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.engine-note{max-width:34rem;color:var(--text-secondary);font-size:calc(12px*var(--k));line-height:1.55;margin:calc(10px*var(--k)) 0 0}
+.engine-choice{display:block;margin:calc(10px*var(--k)) 0 calc(5px*var(--k))}
+.engine-choice select{display:block;margin-top:calc(5px*var(--k));width:min(100%,24rem);padding:calc(9px*var(--k)) calc(12px*var(--k));color:var(--text);background:var(--surface);border:1px solid var(--brand);font:inherit}
+.iso-variants{display:grid;gap:calc(6px*var(--k));margin-top:calc(8px*var(--k));width:100%}
+.iso-variants a{display:flex;justify-content:space-between;gap:calc(12px*var(--k));padding:calc(7px*var(--k)) calc(9px*var(--k));border:1px solid var(--border-subtle);color:var(--text-secondary);font-size:calc(12px*var(--k));text-decoration:none}
+.iso-variants a:hover{border-color:var(--brand);color:var(--text)}
+.iso-variants[hidden]{display:none}
+.tl{display:inline-flex;align-items:center;gap:calc(8px*var(--k));min-height:calc(40px*var(--k));font-size:calc(14px*var(--k));font-weight:500;color:var(--text);text-decoration:underline;text-underline-offset:4px;transition:color .15s;white-space:nowrap}
+.tl:hover{color:var(--brand)}
+.tl svg{width:20px;height:20px}
+.ln{color:var(--text-secondary);text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:4px;transition:color .15s,text-decoration-color .15s}
+.ln:hover{color:var(--text);text-decoration-color:var(--brand)}
+
+/* hero */
+.hero{position:relative;margin-top:-56px;padding-top:calc(56px*var(--k));min-height:min(100svh,calc(1100px*var(--k)));display:flex;flex-direction:column;overflow:hidden;border-bottom:1px solid var(--border-subtle);background:var(--field-bg)}
+#px,#fpx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .col{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(32px*var(--k)) calc(24px*var(--k)) calc(72px*var(--k));text-align:center}
+.hero .col>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .col>:nth-child(2){animation-delay:.05s}.hero .col>:nth-child(3){animation-delay:1.2s}.hero .col>:nth-child(4){animation-delay:1.35s}.hero .col>:nth-child(5){animation-delay:1.5s}.hero .col>:nth-child(6){animation-delay:1.65s}.hero .col>:nth-child(7){animation-delay:1.8s}
+.pill{display:inline-flex;max-width:100%;align-items:center;gap:calc(8px*var(--k));border:1px solid color-mix(in srgb,var(--brand) 40%,transparent);background:color-mix(in srgb,var(--bg) 60%,transparent);padding:calc(6px*var(--k)) calc(14px*var(--k));font-size:calc(13px*var(--k));line-height:1.4;color:var(--brand);text-decoration:none;transition:color .15s,background-color .15s,border-color .15s;margin-bottom:calc(28px*var(--k))}
+.pill:hover{background:var(--brand);color:var(--bg);border-color:var(--brand)}
+.pill svg{width:16px;height:16px;flex:none}
+.pill[hidden]{display:none}
+.stage{--S:768px;--G:120px;position:relative;width:var(--S);max-width:100%;height:var(--S)}
+/* the halo: a half circle of pixel rays around the A, drawn on the same cell grid as the logo (page only) */
+.stage{--c:calc(var(--S) / 64)}
+#halo{position:absolute;left:calc(var(--c) * -20);top:calc(var(--c) * -20);width:calc(var(--c) * 104);height:calc(var(--c) * 76);image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none}
+/* the animated logo: 64 x 64 cells, 12 / 8 / 5 px per cell */
+#logo{position:absolute;left:0;top:0;width:var(--S);height:calc(var(--S) * 76 / 64);image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none}
+/* the line under the sun reaches below the stage: keep a clear gap (28px) between the end of the line and the paragraph */
+.stage{margin-bottom:calc(var(--c) * 9 - 8px)}
+/* the cut-out strip: base state is the finished look; with JS the strip is hidden until the build-up has finished */
+.band{position:absolute;left:0;right:0;top:calc(50% - var(--G) / 2);height:var(--G);background:color-mix(in srgb,var(--field-bg) 94%,transparent)}
+.edge{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--brand) 14%,var(--brand) 86%,transparent);opacity:.7}
+.edge.e1{top:calc(50% - var(--G) / 2)}
+.edge.e2{top:calc(50% + var(--G) / 2)}
+.stage.js:not(.cut) .band{visibility:hidden}
+.stage.js:not(.lines) .edge{opacity:0}
+/* one animation per line for both phases, so nothing is ever drawn in the wrong place: the line is drawn across the middle of the strip (0 to .5 s), then slides out to its edge while the strip opens (.5 to 1.6 s) */
+.stage.lines .edge.e1{animation:edge1 1.6s both}
+.stage.lines .edge.e2{animation:edge2 1.6s both}
+.stage.cut .band{animation:bandOpen 1.1s cubic-bezier(.65,0,.2,1) both}
+@keyframes bandOpen{from{transform:scaleY(0)}}
+@keyframes edge1{
+  0%{scale:0 1;opacity:0;translate:0 calc(var(--G) / 2);animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+  31.25%{scale:1 1;opacity:.7;translate:0 calc(var(--G) / 2);animation-timing-function:cubic-bezier(.65,0,.2,1)}
+  100%{scale:1 1;opacity:.7;translate:0 0}
+}
+@keyframes edge2{
+  0%{scale:0 1;opacity:0;translate:0 calc(var(--G) / -2);animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+  31.25%{scale:1 1;opacity:.7;translate:0 calc(var(--G) / -2);animation-timing-function:cubic-bezier(.65,0,.2,1)}
+  100%{scale:1 1;opacity:.7;translate:0 0}
+}
+#wm{position:absolute;left:50%;transform:translateX(-50%)}
+.hero h2.hh{margin-top:calc(36px*var(--k));max-width:40rem;font-size:clamp(calc(22px*var(--k)),3.2vw,calc(30px*var(--k)));line-height:1.2;font-weight:600;letter-spacing:-.01em;color:var(--text);text-wrap:balance}
+.hero h2.hh+p.d{margin-top:calc(16px*var(--k));max-width:44rem;text-wrap:pretty}
+.hero p.d{margin-top:calc(36px*var(--k));max-width:40rem;color:var(--text-secondary);font-size:calc(15px*var(--k));line-height:1.75;text-wrap:balance}
+.hero p.d.tag{margin-top:calc(18px*var(--k));max-width:44rem}.hero p.d.tag strong{color:var(--text);font-weight:600}
+.cta{margin-top:calc(32px*var(--k));display:flex;flex-wrap:wrap;gap:calc(12px*var(--k));justify-content:center}
+
+/* sections */
+[hidden]{display:none!important}
+.sec{border-top:1px solid var(--border-subtle)}
+.sec.deep{background:var(--bg-deep)}
+.sec:first-of-type{border-top:0}
+.inner{max-width:72rem;margin:0 auto;padding:calc(48px*var(--k)) calc(16px*var(--k))}
+@media(min-width:640px){.inner{padding-left:calc(24px*var(--k));padding-right:calc(24px*var(--k))}}
+@media(min-width:1024px){.inner{padding-top:calc(96px*var(--k));padding-bottom:calc(96px*var(--k))}}
+.head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:calc(16px*var(--k))}
+.head .t{max-width:36rem}
+h2.h{font-size:calc(24px*var(--k));font-weight:600;letter-spacing:-.025em;line-height:1.25;text-wrap:balance}
+@media(min-width:640px){h2.h{font-size:calc(28px*var(--k))}}
+h2.h a{color:inherit;text-decoration:none}
+.sub{margin-top:calc(8px*var(--k));font-size:calc(15px*var(--k));line-height:1.625;color:var(--text-secondary);text-wrap:pretty}
+.head .more{display:none;flex:none}
+@media(min-width:640px){.head .more{display:block}}
+.mt6{margin-top:calc(24px*var(--k))}@media(min-width:1024px){.mt6{margin-top:calc(40px*var(--k))}}
+.cols3{display:grid;gap:calc(24px*var(--k))}
+@media(min-width:768px){.cols3{grid-template-columns:repeat(3,1fr);gap:calc(32px*var(--k))}}
+.blk{min-width:0;display:flex;flex-direction:column;border-top:1px solid var(--border-strong);padding-top:calc(16px*var(--k))}
+.blk h3{font-size:calc(18px*var(--k));font-weight:500;letter-spacing:-.01em}
+.blk p{margin-top:calc(12px*var(--k));font-size:calc(15px*var(--k));line-height:1.625;color:var(--text-secondary);text-wrap:pretty}
+.blk .tl{margin-top:auto;align-self:flex-start;padding-top:calc(16px*var(--k))}
+code{font-size:.9em;color:var(--brand)}
+kbd{border:1px solid var(--border-strong);padding:calc(2px*var(--k)) calc(6px*var(--k));font-size:calc(11px*var(--k));color:var(--text-secondary)}
+
+/* about */
+.about{display:grid;gap:calc(32px*var(--k))}
+@media(min-width:1024px){.about{grid-template-columns:1.35fr 1fr;gap:calc(80px*var(--k))}}
+.about h2{font-size:calc(24px*var(--k));font-weight:600;letter-spacing:-.025em;line-height:1.25;text-wrap:balance}
+@media(min-width:640px){.about h2{font-size:calc(28px*var(--k))}}
+.about p{margin-top:calc(20px*var(--k));max-width:35.5rem;font-size:calc(15px*var(--k));line-height:1.625;color:var(--text-secondary);text-wrap:pretty}
+.about h2+p{margin-top:calc(24px*var(--k))}
+.store-cta{margin-top:calc(24px*var(--k))}
+.caret{display:inline-block;width:.5ch;height:1.05em;background:var(--brand);vertical-align:-.15em;margin-left:calc(2px*var(--k));animation:blink 1.1s steps(1) infinite}
+.quote{max-width:28rem;border:1px solid var(--border-subtle);background:var(--surface);padding:calc(20px*var(--k));transition:border-color .15s;align-self:center;justify-self:end}
+@media(min-width:1024px){.quote{padding:calc(28px*var(--k))}}
+.quote:hover{border-color:var(--border-strong)}
+.quote .qm{height:40px;font-size:calc(60px*var(--k));line-height:1;font-weight:700;color:var(--brand)}
+.quote blockquote{font-size:calc(20px*var(--k));line-height:1.35;font-weight:500;text-wrap:balance}
+.quote figcaption{margin-top:calc(24px*var(--k));display:flex;align-items:center;gap:calc(14px*var(--k))}
+.quote figcaption img{width:48px;height:48px;border:1px solid var(--border-subtle);background:var(--bg-deep);padding:calc(4px*var(--k))}
+.quote figcaption span{display:flex;flex-direction:column;font-family:"JetBrains Mono",monospace;line-height:1.4}
+.quote figcaption b{font-size:calc(15px*var(--k));font-weight:500}
+.quote figcaption small{font-size:calc(13px*var(--k));color:var(--text-muted)}
+
+/* look */
+.shots{display:grid;gap:calc(16px*var(--k))}
+@media(min-width:768px){.shots{grid-template-columns:1fr 1fr}}
+.shot{position:relative;margin:0}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--border-subtle)}
+.shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:calc(48px*var(--k)) calc(20px*var(--k)) calc(18px*var(--k));background:linear-gradient(to top,rgb(0 0 0/.7),transparent);color:#fff}
+.shot figcaption b{display:block;font-size:calc(16px*var(--k));font-weight:500}
+.shot figcaption span{font:400 calc(13px*var(--k)) "JetBrains Mono",monospace;color:rgb(255 255 255/.7)}
+
+/* install */
+.rows{margin-top:calc(32px*var(--k));border-bottom:1px solid var(--border-subtle)}
+@media(min-width:1024px){.rows{margin-top:calc(48px*var(--k))}}
+.row{display:grid;gap:calc(16px*var(--k));border-top:1px solid var(--border-subtle);padding:calc(32px*var(--k)) 0}
+@media(min-width:768px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:calc(32px*var(--k));align-items:start}}
+@media(min-width:1024px){.row{gap:calc(40px*var(--k))}}
+.row h4{display:flex;align-items:center;gap:calc(10px*var(--k));font-size:calc(18px*var(--k));font-weight:500;letter-spacing:-.01em}
+.row h4 svg{width:20px;height:20px;color:var(--brand);flex:none}
+.row .d{margin-top:calc(12px*var(--k));max-width:28rem;font-size:calc(15px*var(--k));line-height:1.625;color:var(--text-secondary);text-wrap:pretty}
+.row .m{margin-top:calc(8px*var(--k));max-width:28rem;font-size:calc(13px*var(--k));line-height:1.6;color:var(--text-muted)}
+.dl{display:flex;flex-direction:column;align-items:flex-start}
+.dl .btn{height:44px}
+.dl #alled{margin-top:calc(16px*var(--k));height:40px}
+.dl .sm{margin-top:calc(8px*var(--k));display:flex;flex-wrap:wrap;gap:calc(16px*var(--k));font-size:calc(13px*var(--k));color:var(--text-muted)}
+.dl .sm a{color:var(--text-muted);text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:4px}
+.dl .sm a:hover{color:var(--text);text-decoration-color:var(--brand)}
+pre.code{max-width:100%;padding:calc(14px*var(--k)) calc(16px*var(--k));background:var(--surface);border:1px solid var(--border-subtle);font:400 calc(13px*var(--k))/1.7 "JetBrains Mono",monospace;overflow-x:auto;white-space:pre;color:var(--text)}
+#parts{margin-top:calc(16px*var(--k));font-size:calc(14px*var(--k));color:var(--text-secondary)}
+#parts ul{margin:calc(8px*var(--k)) 0 calc(12px*var(--k)) calc(18px*var(--k))}
+#parts[hidden]{display:none}
+
+/* terminal */
+.tabs{display:flex;flex-wrap:wrap;gap:calc(8px*var(--k));margin-top:calc(24px*var(--k))}
+.tabs button{font-size:calc(13px*var(--k));font-weight:500;padding:calc(8px*var(--k)) calc(14px*var(--k));border:1px solid var(--border-strong);background:none;color:var(--text-secondary);cursor:pointer}
+.tabs button:hover{color:var(--text)}
+.tabs button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.term2{margin-top:calc(12px*var(--k));border:1px solid var(--border-strong);background:var(--surface)}
+.term2 .bar{display:flex;gap:calc(7px*var(--k));align-items:center;padding:calc(10px*var(--k)) calc(16px*var(--k));border-bottom:1px solid var(--border-subtle);font:400 calc(12px*var(--k)) "JetBrains Mono",monospace;color:var(--text-muted)}
+.term2 .bar i{width:9px;height:9px;background:var(--border-strong);display:inline-block}
+.term2 pre{padding:calc(20px*var(--k)) calc(22px*var(--k));min-height:calc(440px*var(--k));font:400 calc(14px*var(--k))/1.7 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-x:auto}
+.term2 pre::after{content:"";display:inline-block;width:.6em;height:1.1em;background:var(--brand);vertical-align:-.2em;animation:blink 1.1s steps(1) infinite}
+.term2 .p{color:var(--brand)}.term2 .ok{color:var(--ok)}.term2 .wn{color:var(--brand)}.term2 .sec{font-weight:700}.term2 .d{color:var(--text-muted)}.term2 .sun{display:block;line-height:1.05;font-size:calc(13px*var(--k));margin:calc(6px*var(--k)) 0 calc(10px*var(--k))}
+/* Night demos use the rose-pine pastel blue/pink palette, like the tools' logo animation. */
+.term2.night .p{color:#ea9a97}.term2.night .ok{color:#9ccfd8}.term2.night .wn{color:#c4a7e7}.term2.night .sec{color:#c4a7e7}
+.dn{font:500 calc(13px*var(--k)) "JetBrains Mono",ui-monospace,monospace;padding:calc(8px*var(--k)) calc(14px*var(--k));border:1px solid var(--border-strong);background:none;color:var(--text-secondary);cursor:pointer;white-space:nowrap}
+.dn:hover{color:var(--text)}
+.cmds{display:grid;gap:0 calc(32px*var(--k));margin-top:calc(32px*var(--k));border-top:1px solid var(--border-subtle)}
+@media(min-width:768px){.cmds{grid-template-columns:1fr 1fr}}
+.cmd{padding:calc(16px*var(--k)) 0;border-bottom:1px solid var(--border-subtle)}
+.cmd b{font:500 calc(14px*var(--k)) "JetBrains Mono",monospace;color:var(--brand)}
+.cmd p{margin-top:calc(4px*var(--k));font-size:calc(14px*var(--k));line-height:1.6;color:var(--text-secondary)}
+
+/* themes */
+.palette{display:flex;height:72px;margin-top:calc(24px*var(--k));border:1px solid var(--border-subtle);max-width:36rem}
+.palette i{flex:1}
+.themes{margin-top:calc(20px*var(--k));display:flex;flex-wrap:wrap;align-items:baseline;gap:calc(4px*var(--k)) calc(8px*var(--k));font-size:calc(14px*var(--k));line-height:1.7}
+.themes li{list-style:none;display:inline-flex;align-items:baseline;gap:calc(8px*var(--k))}
+.themes button{background:none;border:0;cursor:pointer;font-size:calc(14px*var(--k));color:var(--text-secondary);text-underline-offset:4px}
+.themes button:hover{color:var(--text);text-decoration:underline}
+.themes button.on{color:var(--brand)}
+.themes span{color:var(--text-muted)}
+
+/* releases */
+.news{margin-top:calc(24px*var(--k));display:grid;border-top:1px solid var(--border-subtle)}
+@media(min-width:1024px){.news{margin-top:calc(32px*var(--k))}}
+@media(min-width:640px){.news{grid-template-columns:1fr 1fr;column-gap:calc(40px*var(--k))}}
+.news li{list-style:none;border-bottom:1px solid var(--border-subtle)}
+.news a{display:flex;flex-direction:column;gap:calc(6px*var(--k));height:100%;padding:calc(20px*var(--k)) 0;text-decoration:none}
+.news time{font-size:calc(12px*var(--k));color:var(--text-muted)}
+.news .ti{font-size:calc(16px*var(--k));font-weight:500;transition:color .15s}
+.news a:hover .ti{color:var(--brand)}
+.news .ex{font-size:calc(13px*var(--k));line-height:1.6;color:var(--text-secondary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.shots{margin-top:calc(28px*var(--k));display:grid;gap:calc(14px*var(--k))}
+@media(min-width:640px){.shots{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.shots{grid-template-columns:repeat(3,1fr);gap:calc(18px*var(--k))}}
+.shot{margin:0;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle);overflow:hidden}
+.shot>a{display:block;background:#101018}
+.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:opacity .18s}
+.shot>a:hover img{opacity:.86}
+.shot figcaption{display:flex;flex-direction:column;gap:calc(3px*var(--k));padding:calc(11px*var(--k)) calc(13px*var(--k)) calc(13px*var(--k))}
+.shot figcaption b{font-size:calc(13px*var(--k));font-weight:600}
+.shot figcaption span{font-size:calc(12px*var(--k));color:var(--text-secondary)}
+
+/* figures */
+.figs{display:grid;gap:calc(16px*var(--k))}
+@media(min-width:640px){.figs{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.figs{grid-template-columns:repeat(4,1fr)}}
+.fig{display:flex;flex-direction:column;background:var(--surface);padding:calc(24px*var(--k));box-shadow:0 0 0 1px var(--border-subtle);transition:box-shadow .15s}
+.fig:hover{box-shadow:0 0 0 1px var(--border-strong)}
+.fig svg{width:20px;height:20px;color:var(--brand)}
+.fig b{display:block;margin-top:calc(16px*var(--k));font-size:calc(30px*var(--k));font-weight:600;letter-spacing:-.025em;line-height:1.1;font-variant-numeric:tabular-nums}
+.fig span{margin-top:calc(4px*var(--k));font-size:calc(14px*var(--k));color:var(--text-secondary)}
+.fig a{margin-top:auto;align-self:flex-start;padding-top:calc(16px*var(--k));font-size:calc(13px*var(--k));font-weight:500;color:var(--brand);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color .15s}
+.fig a:hover{text-decoration-color:var(--brand)}
+
+/* specs */
+.spec{border-top:1px solid var(--border-subtle)}
+.srow{display:grid;gap:calc(4px*var(--k));padding:calc(18px*var(--k)) 0;border-bottom:1px solid var(--border-subtle)}
+@media(min-width:768px){.srow{grid-template-columns:200px 1fr;gap:calc(32px*var(--k))}}
+.srow dt{font:500 calc(13px*var(--k)) "JetBrains Mono",monospace;color:var(--brand);padding-top:calc(2px*var(--k))}
+.srow dd{font-size:calc(15px*var(--k));line-height:1.65;color:var(--text-secondary);max-width:46rem}
+.cols3>.rv:nth-child(3n+2).in,.spec>.rv:nth-child(2n).in{animation-delay:.08s}
+.cols3>.rv:nth-child(3n+3).in{animation-delay:.16s}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+/* footer */
+footer{position:relative;isolation:isolate;overflow:hidden;border-top:1px solid var(--border-subtle);background:var(--field-bg)}
+footer .in{position:relative;max-width:72rem;margin:0 auto;padding:calc(56px*var(--k)) calc(16px*var(--k))}
+@media(min-width:640px){footer .in{padding-left:calc(24px*var(--k));padding-right:calc(24px*var(--k))}}
+footer .top{display:flex;flex-direction:column;gap:calc(40px*var(--k))}
+@media(min-width:1024px){footer .top{flex-direction:row;justify-content:space-between}}
+footer .about2{max-width:24rem}
+footer .about2 p{margin-top:calc(16px*var(--k));font-size:calc(14px*var(--k));line-height:1.625;color:var(--text-muted)}
+footer .fcols{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(40px*var(--k)) calc(24px*var(--k));flex:1;max-width:28rem}
+footer h2{font:400 calc(12px*var(--k)) Geist,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+footer ul{margin-top:calc(14px*var(--k));display:flex;flex-direction:column;gap:calc(10px*var(--k));list-style:none}
+footer .fl{font-size:calc(14px*var(--k));color:var(--text-secondary);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:color .15s,text-decoration-color .15s}
+footer .fl:hover{color:var(--brand);text-decoration-color:currentColor}
+footer .bot{margin-top:calc(48px*var(--k));padding-top:calc(24px*var(--k));border-top:1px solid var(--border-subtle);font-size:calc(13px*var(--k));color:var(--text-muted);display:flex;flex-direction:column;gap:calc(8px*var(--k))}
+@media(min-width:640px){footer .bot{flex-direction:row;justify-content:space-between;align-items:center}}
+
+.rv{opacity:0}.rv.in{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1}}
+.ua{display:inline-flex;align-items:center;gap:calc(8px*var(--k))}
+.flag{width:18px;height:12px;flex:none;outline:1px solid rgb(255 255 255/.25)}
+.navlinks a.ua{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:calc(13px*var(--k))}
+.head .more .ua{margin-right:calc(24px*var(--k))}
+#ukraine{background:#000;color:#ff3131;border-top:1px solid #5a0f0f}
+#ukraine .inner{max-width:52rem}
+#ukraine h2{font-size:clamp(calc(22px*var(--k)),3vw,calc(30px*var(--k)));line-height:1.2;font-weight:600;letter-spacing:-.01em;color:#ff3131}
+#ukraine p{margin-top:calc(20px*var(--k));font-size:calc(16px*var(--k));line-height:1.7;color:#ff3131;max-width:none}
+#ukraine strong{color:#ff5a5a}
+#ukraine a{color:#ff5a5a;text-decoration:underline;text-underline-offset:4px}
+#ukraine a:hover{color:#fff;background:#b10f0f}
+#ukraine ul{margin-top:calc(24px*var(--k));display:flex;flex-wrap:wrap;gap:calc(8px*var(--k)) calc(24px*var(--k));list-style:none;padding:0;font-size:calc(14px*var(--k))}
+#ukraine .tags{margin-top:calc(40px*var(--k));padding-top:calc(24px*var(--k));border-top:1px solid #5a0f0f;display:flex;flex-wrap:wrap;gap:calc(8px*var(--k)) calc(28px*var(--k));font:600 calc(15px*var(--k)) "JetBrains Mono",ui-monospace,monospace}
+
+/* ---- phone first: touch targets, no sideways overflow, colour scheme ---- */
+:root{color-scheme:dark}[data-theme="noon"]{color-scheme:light}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-wrap:break-word}
+body{overflow-x:clip}
+.row>*,.about>*,.head>*,.dl>*,.blk,.cmd,.fig{min-width:0}
+.btn{height:auto;min-height:calc(44px*var(--k));min-width:44px;padding-top:calc(8px*var(--k));padding-bottom:calc(8px*var(--k));white-space:normal;text-align:center;line-height:1.3}
+.navr .btn{height:auto;min-height:calc(44px*var(--k))}
+.ib{width:44px;height:44px}
+.brand{min-height:calc(44px*var(--k))}
+.navlinks a{display:inline-flex;align-items:center;min-height:calc(44px*var(--k))}
+.pill{min-height:calc(44px*var(--k))}
+.tl{min-height:calc(44px*var(--k))}
+.tabs button,.dn,.themes button{min-height:calc(44px*var(--k));padding-left:calc(14px*var(--k));padding-right:calc(14px*var(--k))}
+.themes{gap:0 calc(4px*var(--k))}
+.themes li{align-items:center}
+.iso-variants a{min-height:calc(44px*var(--k));align-items:center}
+.engine-choice select{min-height:calc(44px*var(--k))}
+footer .fl{display:inline-flex;align-items:center;min-height:calc(44px*var(--k))}
+footer ul{gap:0}
+.fig a{display:inline-flex;align-items:center;min-height:calc(44px*var(--k))}
+.dl .sm a{display:inline-block;padding:calc(10px*var(--k)) calc(4px*var(--k))}
+.dl .sm{gap:calc(4px*var(--k)) calc(12px*var(--k))}
+.dl #alled{height:auto;min-height:calc(44px*var(--k))}
+.stage{--S:320px;--G:50px}
+@media(min-width:761px){.stage{--S:512px;--G:80px}}
+@media(min-width:1600px){.stage{--S:640px;--G:100px}}
+@media(min-width:2200px){.stage{--S:768px;--G:120px}}
+@media(min-width:2500px){.stage{--S:896px;--G:140px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caret{animation:none}}
+
+/* ---- sun cards, family of tools, status ---- */
+.chip{display:inline-block;margin-left:calc(8px*var(--k));padding:calc(2px*var(--k)) calc(8px*var(--k));border:1px solid var(--border-strong);font:500 calc(11px*var(--k))/1.5 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.02em;text-transform:uppercase;color:var(--text-secondary);vertical-align:middle;white-space:nowrap}
+.chip.st-stable{border-color:var(--ok);color:var(--ok)}
+.chip.st-beta,.chip.st-alpha{border-color:var(--brand);color:var(--brand)}
+.chip.st-preview,.chip.st-dev{border-color:var(--mid);color:var(--mid)}
+.sunlist,.famlist{display:grid;gap:calc(16px*var(--k));list-style:none;padding:0;grid-template-columns:minmax(0,1fr)}
+.scard,.fcard{min-width:0;display:flex;gap:calc(16px*var(--k));align-items:flex-start;background:var(--surface);padding:calc(20px*var(--k));box-shadow:0 0 0 1px var(--border-subtle);transition:box-shadow .15s}
+.scard:hover,.fcard:hover{box-shadow:0 0 0 1px var(--border-strong)}
+.scard img{flex:none;width:64px;height:64px;object-fit:contain}
+.scard h3,.fcard h3{font-size:calc(18px*var(--k));font-weight:500;letter-spacing:-.01em;line-height:1.4}
+.scard p,.fcard p{margin-top:calc(8px*var(--k));font-size:calc(14px*var(--k));line-height:1.6;color:var(--text-secondary);text-wrap:pretty}
+.fcard{flex-direction:column;gap:0}
+.fcard .m{margin-top:calc(10px*var(--k));font:400 calc(12px*var(--k))/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--text-muted)}
+.fcard a.ln{display:inline-flex;align-items:center;min-height:calc(44px*var(--k))}
+.statgrid{display:grid;gap:calc(24px*var(--k));grid-template-columns:minmax(0,1fr)}
+.statgrid ul{margin-top:calc(12px*var(--k));padding-left:calc(18px*var(--k));color:var(--text-secondary);font-size:calc(15px*var(--k));line-height:1.65}
+.statgrid li{margin-top:calc(6px*var(--k))}
+.statgrid h3{font-size:calc(18px*var(--k));font-weight:500;border-top:1px solid var(--border-strong);padding-top:calc(16px*var(--k))}
+@media(min-width:640px){.sunlist,.famlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:768px){.statgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(32px*var(--k))}}
+
+/* ---- PC first: use the whole screen from 1024 px up ---- */
+@media(min-width:1024px){
+  .navin,#menu nav,footer .in,.inner{max-width:none;padding-left:clamp(calc(24px*var(--k)),4.5vw,calc(160px*var(--k)));padding-right:clamp(calc(24px*var(--k)),4.5vw,calc(160px*var(--k)))}
+  .navin{height:64px}
+  .hero{margin-top:-64px;padding-top:calc(64px*var(--k))}
+  .navlinks a{font-size:calc(15px*var(--k));padding:calc(6px*var(--k)) calc(16px*var(--k))}
+  .sunlist{grid-template-columns:repeat(auto-fill,minmax(18rem,1fr))}
+  .famlist{grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))}
+  .statgrid{grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+  .cols3{grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:calc(40px*var(--k)) calc(32px*var(--k))}
+  .cmds{grid-template-columns:repeat(auto-fill,minmax(19rem,1fr))}
+  .about{grid-template-columns:1.2fr 1fr;gap:clamp(calc(48px*var(--k)),6vw,calc(160px*var(--k)))}
+  .quote{max-width:40rem;justify-self:stretch}
+  .shots{grid-template-columns:repeat(auto-fill,minmax(26rem,1fr))}
+  .head .t{max-width:48rem}
+  .term2 pre{min-height:calc(520px*var(--k))}
+}
+@media(min-width:1280px){
+  /* hero: the logo on the left, the words on the right */
+  .hero .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr repeat(5,auto) 1fr;column-gap:clamp(calc(32px*var(--k)),5vw,calc(140px*var(--k)));align-items:center;justify-items:start;text-align:left;padding:calc(48px*var(--k)) clamp(calc(24px*var(--k)),4.5vw,calc(160px*var(--k))) calc(72px*var(--k))}
+  .hero .col>.stage{grid-column:1;grid-row:1/-1;justify-self:center;align-self:center}
+  .hero .col>:not(.stage){grid-column:2}
+  .hero .col>.pill{grid-row:2;margin-bottom:calc(24px*var(--k))}
+  .hero .col>h1{grid-row:3}
+  .hero .col>h2.hh{grid-row:3;margin-top:0;max-width:none;font-size:clamp(calc(34px*var(--k)),3.1vw,calc(84px*var(--k)))}
+  .hero .col>p.d{grid-row:4;max-width:44em;font-size:clamp(calc(16px*var(--k)),1.2vw,calc(30px*var(--k)));text-wrap:pretty}
+  .hero .col>p.d.tag{grid-row:5;font-size:clamp(calc(16px*var(--k)),1.2vw,calc(30px*var(--k)))}
+  .hero .col>.cta{grid-row:6;justify-content:flex-start}
+  .hero h2.hh+p.d{margin-top:calc(20px*var(--k))}
+  .hero .col>.pill[hidden]{display:none}
+  /* install: the download takes the full width, the other steps sit in two columns */
+  .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(calc(48px*var(--k)),6vw,calc(160px*var(--k)))}
+  .rows>.row:first-child{grid-column:1/-1}
+  .rows>.row{grid-template-columns:1fr;gap:calc(20px*var(--k))}
+  .rows>.row:first-child{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(calc(32px*var(--k)),5vw,calc(120px*var(--k)))}
+  .spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(calc(48px*var(--k)),6vw,calc(160px*var(--k)))}
+  .news{grid-template-columns:repeat(3,1fr)}
+  #ukraine .inner{max-width:none}
+  #ukraine p{max-width:90ch}
+}
+@media(min-width:2200px){
+  .sunlist{grid-template-columns:repeat(auto-fill,minmax(22rem,1fr))}
+  .cols3{grid-template-columns:repeat(auto-fill,minmax(19rem,1fr))}
+  .scard img{width:96px;height:96px}
+}
+.dl .sm a{display:inline-flex;align-items:center;min-height:calc(44px*var(--k));min-width:44px;padding:0 calc(6px*var(--k))}
+footer .fl{min-width:44px;padding:0 calc(4px*var(--k))}
+h2.h a{display:inline-block;padding:calc(7px*var(--k)) 0}
+#ukraine .tags a,#ukraine ul a{display:inline-flex;align-items:center;min-height:calc(44px*var(--k));min-width:44px;padding:0 calc(6px*var(--k))}
+img{height:auto}
+.navlinks a.ua{display:none}@media(min-width:1360px){.navlinks a.ua{display:inline-flex}}
+@media(min-width:1024px){.shots{grid-template-columns:repeat(auto-fit,minmax(22rem,1fr))}}
+@media(min-width:1920px){.cmds{grid-template-columns:repeat(auto-fill,minmax(20rem,1fr))}.famlist{grid-template-columns:repeat(auto-fill,minmax(17rem,1fr))}}
+.hero .col>:not(.stage){position:relative;z-index:2}
+@media(min-width:1280px){.hero .col{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.hero .col>:not(.stage){margin-left:clamp(0px,2.5vw,calc(80px*var(--k)))}}
+@media(min-width:1600px){.row .d,.about p,.sub{max-width:52rem}.engine-note{max-width:60rem}}
+.dl #dlbtn{width:100%}
+@media(min-width:1024px){.dl .btn{min-height:calc(56px*var(--k))}.dl #dlbtn{font-size:1.15em}}
+:root{--k:1}html{font-size:calc(16px*var(--k))}
+@media(min-width:1440px){:root{--k:1.1}}
+@media(min-width:1600px){:root{--k:1.2}}
+@media(min-width:1920px){:root{--k:1.3}}
+@media(min-width:2200px){:root{--k:1.5}}
+@media(min-width:2560px){:root{--k:1.7}}
+@media(min-width:3200px){:root{--k:2.1}}
+.wallgrid{grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))!important}
+.wallgrid .shot img{aspect-ratio:16/9}
+@media(min-width:1024px){.wallgrid{grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))!important}}
+.dl .sm{display:block;line-height:1.4}
+.dl .sm a{display:inline-flex}
+.about p{max-width:44rem}
+@media(min-width:1280px){.rows{grid-template-columns:repeat(3,minmax(0,1fr))}.rows>.row:first-child{grid-column:1/-1}}
+@media(min-width:2200px){.rows>.row:first-child{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}}
+@media(min-width:1024px){#themes .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:clamp(48px,6vw,160px);align-items:center}#themes .head{grid-row:1/span 2}#themes .palette{grid-column:2;max-width:none;height:calc(140px*var(--k));margin-top:0}#themes .themes{grid-column:2;margin-top:12px}#themes .themes button{font-size:calc(18px*var(--k))}}
+@media(min-width:640px){.wallgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(min-width:1024px){.wallgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(min-width:1600px){.wallgrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Aller au contenu</a>
+
+<header class="nav" id="nav">
+  <div class="navin">
+    <a class="brand" href="#top"><img width="64" height="64" class="pixel" src="../assets/favicon.png" alt="">Sunshine OS</a>
+    <nav class="navlinks" aria-label="Principal">
+      <a href="#features">Fonctions</a>
+      <a href="#tools">Outils</a>
+      <a href="#specs">Composants</a>
+      <a href="#themes">Thèmes</a><a href="suns/">Les Suns</a>
+      <a href="#releases" class="rl" hidden>Versions</a>
+      <a class="ua" href="https://unitedhelpukraine.org/how-you-can-help/" target="_blank" rel="noopener"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="6" fill="#0057b7"/><rect y="6" width="18" height="6" fill="#ffd700"/></svg>#StayWithUkraine</a>
+    </nav>
+    <div class="navr">
+      <button class="ib hide-s" id="cycle" type="button" aria-label="Changer le thème du site" title="Changer le thème (T)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M2 12C2 6.71457 6.51697 2.5 12 2.5C17.483 2.5 22 6.71457 22 12C22 13.8878 21.4937 15.1519 20.4345 15.8123C19.4491 16.4266 18.2002 16.3605 17.1496 16.2236C16.7813 16.1757 16.397 16.1121 16.0307 16.0515C15.8617 16.0235 15.6965 15.9962 15.5384 15.9713C15.0184 15.8895 14.5499 15.8295 14.1335 15.8234C13.298 15.8112 12.8925 16.0091 12.671 16.4526C12.539 16.7171 12.5395 17.0363 12.6858 17.4705C12.8149 17.8538 13.0214 18.2277 13.2435 18.63C13.2828 18.7012 13.3226 18.7734 13.3626 18.8465C13.4857 19.0721 13.6169 19.3217 13.7077 19.5624C13.7926 19.7875 13.8875 20.117 13.8161 20.466C13.7303 20.8858 13.4434 21.1713 13.0891 21.3241C12.7768 21.4588 12.3992 21.5 12 21.5C6.51697 21.5 2 17.2854 2 12ZM10.25 6.25C9.42157 6.25 8.75 6.92157 8.75 7.75C8.75 8.57843 9.42157 9.25 10.25 9.25C11.0784 9.25 11.75 8.57843 11.75 7.75C11.75 6.92157 11.0784 6.25 10.25 6.25ZM7.25 10.5C6.42157 10.5 5.75 11.1716 5.75 12C5.75 12.8284 6.42157 13.5 7.25 13.5C8.07843 13.5 8.75 12.8284 8.75 12C8.75 11.1716 8.07843 10.5 7.25 10.5ZM15.25 7.75C14.4216 7.75 13.75 8.42157 13.75 9.25C13.75 10.0784 14.4216 10.75 15.25 10.75C16.0784 10.75 16.75 10.0784 16.75 9.25C16.75 8.42157 16.0784 7.75 15.25 7.75Z" fill="currentColor"/></svg></button>
+      <!--langs--><div class="langs hide-s" role="group" aria-label="Langue"><a href="../" hreflang="en" lang="en" data-l="en" title="English">EN</a><a href="../uk/" hreflang="uk" lang="uk" data-l="uk" title="Українська">UA</a><a href="../es/" hreflang="es" lang="es" data-l="es" title="Español">ES</a><a href="../fr/" hreflang="fr" lang="fr" data-l="fr" title="Français" aria-current="true">FR</a></div><script>(function(){var d=document;d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-l]");if(a)try{localStorage.setItem("sunshine-lang",a.getAttribute("data-l"))}catch(x){}});try{var l=localStorage.getItem("sunshine-lang");if(l&&l!==d.documentElement.lang){var a=d.querySelector('a[data-l="'+l+'"]');if(a)location.replace(a.href+location.search+location.hash)}}catch(x){}})()</script><!--/langs-->
+      <a class="ib hide-s" href="https://github.com/tak0dan/SunshineOS" aria-label="Sunshine OS sur GitHub"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 1.95068C17.525 1.95068 22 6.42568 22 11.9507C21.9995 14.0459 21.3419 16.0883 20.1198 17.7902C18.8977 19.4922 17.1727 20.768 15.1875 21.4382C14.6875 21.5382 14.5 21.2257 14.5 20.9632C14.5 20.6257 14.5125 19.5507 14.5125 18.2132C14.5125 17.2757 14.2 16.6757 13.8375 16.3632C16.0625 16.1132 18.4 15.2632 18.4 11.4257C18.4 10.3257 18.0125 9.43818 17.375 8.73818C17.475 8.48818 17.825 7.46318 17.275 6.08818C17.275 6.08818 16.4375 5.81318 14.525 7.11318C13.725 6.88818 12.875 6.77568 12.025 6.77568C11.175 6.77568 10.325 6.88818 9.525 7.11318C7.6125 5.82568 6.775 6.08818 6.775 6.08818C6.225 7.46318 6.575 8.48818 6.675 8.73818C6.0375 9.43818 5.65 10.3382 5.65 11.4257C5.65 15.2507 7.975 16.1132 10.2 16.3632C9.9125 16.6132 9.65 17.0507 9.5625 17.7007C8.9875 17.9632 7.55 18.3882 6.65 16.8757C6.4625 16.5757 5.9 15.8382 5.1125 15.8507C4.275 15.8632 4.775 16.3257 5.125 16.5132C5.55 16.7507 6.0375 17.6382 6.15 17.9257C6.35 18.4882 7 19.5632 9.5125 19.1007C9.5125 19.9382 9.525 20.7257 9.525 20.9632C9.525 21.2257 9.3375 21.5257 8.8375 21.4382C6.8458 20.7752 5.11342 19.502 3.88611 17.799C2.65881 16.096 1.9989 14.0498 2 11.9507C2 6.42568 6.475 1.95068 12 1.95068Z" fill="currentColor"/></svg></a>
+      <a class="btn primary hide-s" href="#install">Installer</a>
+      <button class="ib menu-b" id="menub" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="2.75" y1="5.75" x2="21.25" y2="5.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><line x1="2.75" y1="12" x2="21.25" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><line x1="2.75" y1="18.25" x2="21.25" y2="18.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></button>
+    </div>
+  </div>
+  <div id="menu"><nav aria-label="Pages principales">
+    <a href="#features">Fonctions</a><a href="#tools">Outils</a><a href="#specs">Composants</a><a href="#themes">Thèmes</a><a href="suns/">Les Suns</a><a href="#releases" class="rl" hidden>Versions</a>
+    <a class="ua" href="https://unitedhelpukraine.org/how-you-can-help/" target="_blank" rel="noopener"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="6" fill="#0057b7"/><rect y="6" width="18" height="6" fill="#ffd700"/></svg>#StayWithUkraine</a>
+    <!--mlangs--><div class="langs" role="group" aria-label="Langue"><a href="../" hreflang="en" lang="en" data-l="en" title="English">EN</a><a href="../uk/" hreflang="uk" lang="uk" data-l="uk" title="Українська">UA</a><a href="../es/" hreflang="es" lang="es" data-l="es" title="Español">ES</a><a href="../fr/" hreflang="fr" lang="fr" data-l="fr" title="Français" aria-current="true">FR</a></div><!--/mlangs-->
+    <button type="button" id="cycle2">Changer le thème</button>
+    <a href="https://github.com/tak0dan/SunshineOS">GitHub</a>
+    <a href="#install" class="btn primary" style="margin:8px 0 12px;align-self:flex-start;color:var(--brand-ink)">Installer</a>
+  </nav></div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <canvas id="px" aria-hidden="true"></canvas>
+  <div class="col">
+    <a class="pill" id="relpill" href="#releases" hidden><span id="relpilltext"></span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 5.75L20.25 12L14 18.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><path d="M19.5 12H3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+    <div class="stage js" id="stage" role="img" aria-label="Sunshine OS"><canvas id="halo" width="104" height="76" aria-hidden="true"></canvas><i class="band"></i><canvas id="logo" width="64" height="76"></canvas><i class="edge e1"></i><i class="edge e2"></i><canvas id="wm"></canvas></div>
+    <h1 class="sr-only">Sunshine OS</h1>
+    <h2 class="hh">Un bureau magnifique. Un système conçu pour travailler.</h2>
+    <p class="d">Sunshine OS associe la liberté et la fraîcheur d'Arch Linux au confort d'un bureau soigneusement configuré. Profitez des derniers paquets, d'une boutique de logiciels unifiée, d'un bureau Hyprland intuitif et d'un ensemble complet d'outils pour la maintenance et la récupération du système. De la gestion graphique des applications aux instantanés Btrfs et aux utilitaires de réparation dédiés, tout est pensé pour que votre quotidien informatique soit à la fois agréable et fiable.</p>
+    <p class="d tag"><strong>Magnifique en surface. Soigneusement conçu en profondeur.</strong></p>
+    <div class="cta">
+      <a class="btn primary" href="#install"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.25 14.75V20.25H3.75V14.75M12 3.75L12 14M8.5 11.5L12 15L15.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>Télécharger</a>
+      <a class="btn secondary" href="#tools"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 22V2L22 12L5 22Z" fill="currentColor"/></svg>Voir les outils</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="inner">
+    <div class="about">
+      <div>
+        <h2 id="typed" data-typed="un usage quotidien."><span class="sr-only">Arch en dessous. Configuré pour un usage quotidien.</span><span aria-hidden="true">Arch en dessous. Configuré pour <span class="tt"></span><span class="caret"></span></span></h2>
+        <p>Sunshine OS est une distribution autonome basée sur Arch, construite avec archiso et installée avec Calamares. Elle est configurée pour s'utiliser aussi bien depuis le terminal que depuis un bureau graphique, et elle inclut la prise en charge des instantanés btrfs ainsi que des outils qui vérifient et réparent le système.</p>
+        <p>La session live exécute KDE Plasma. L'installateur ajoute Hyprland avec un bureau Quickshell. En dessous, c'est de l'Arch pur : pacman, l'AUR et le Wiki d'Arch s'appliquent donc pleinement.</p>
+      </div>
+      <figure class="quote">
+        <div class="qm" aria-hidden="true">&ldquo;</div>
+        <blockquote>Distribution autonome basée sur Arch, construite avec archiso dans un conteneur. Rien ici ne modifie la machine de compilation.</blockquote>
+        <figcaption><img width="768" height="768" class="pixel" src="../assets/logo-pixel.png" alt=""><span><b>README.md</b><small>tak0dan/SunshineOS</small></span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="sec deep" id="look" style="border-bottom:1px solid var(--border-subtle)">
+    <div class="inner">
+      <div class="head"><div class="t"><h2 class="h"><a href="#look">L'apparence</a></h2><p class="sub">Une palette chaude et sombre par défaut : de l'or sur un indigo profond. Les fonds d'écran par défaut sont fournis avec le système.</p></div></div>
+      <div class="shots mt6">
+        <figure class="shot rv"><img width="1672" height="941" src="../assets/desktop.jpg" alt="Fond d'écran du bureau de Sunshine OS" loading="lazy"><figcaption><b>Fond d'écran du bureau</b><span>par défaut</span></figcaption></figure>
+        <figure class="shot rv"><img width="1671" height="941" src="../assets/login.jpg" alt="Fond d'écran de connexion de Sunshine OS" loading="lazy"><figcaption><b>Fond d'écran de connexion</b><span>par défaut</span></figcaption></figure>
+      </div>
+      <div class="head" style="margin-top:56px"><div class="t"><h3 class="h" style="font-size:20px">Fonds d'écran des Suns</h3><p class="sub">Chaque Sun a ses propres fonds d'écran et son logo ; tous se trouvent dans un dépôt séparé.</p></div><div class="more"><a class="tl" href="https://github.com/tak0dan/sunshineos-wallpapers">Dépôt des fonds d'écran</a></div></div>
+      <div class="shots wallgrid mt6">
+        <figure class="shot rv"><img width="1600" height="900" src="../assets/suns/sol.jpg" alt="Fond d'écran de Sol" loading="lazy" decoding="async"><figcaption><b>Sol</b></figcaption></figure>
+        <figure class="shot rv"><img width="1600" height="900" src="../assets/suns/sirius.jpg" alt="Fond d'écran de Sirius" loading="lazy" decoding="async"><figcaption><b>Sirius</b></figcaption></figure>
+        <figure class="shot rv"><img width="1600" height="900" src="../assets/suns/betelgeuse.jpg" alt="Fond d'écran de Betelgeuse" loading="lazy" decoding="async"><figcaption><b>Betelgeuse</b></figcaption></figure>
+        <figure class="shot rv"><img width="1600" height="900" src="../assets/suns/capella.jpg" alt="Fond d'écran de Capella" loading="lazy" decoding="async"><figcaption><b>Capella</b></figcaption></figure>
+        <figure class="shot rv"><img width="1600" height="900" src="../assets/suns/polaris.jpg" alt="Fond d'écran de Polaris" loading="lazy" decoding="async"><figcaption><b>Polaris</b></figcaption></figure>
+        <figure class="shot rv"><img width="1600" height="900" src="../assets/suns/canopus.jpg" alt="Fond d'écran de Canopus" loading="lazy" decoding="async"><figcaption><b>Canopus</b></figcaption></figure>
+        <figure class="shot rv"><img width="1280" height="720" src="../assets/suns/eirwen.jpg" alt="Fond d'écran de Eirwen" loading="lazy" decoding="async"><figcaption><b>Eirwen</b></figcaption></figure>
+        <figure class="shot rv"><img width="1280" height="720" src="../assets/suns/eliz.jpg" alt="Fond d'écran de Eliz" loading="lazy" decoding="async"><figcaption><b>Eliz</b></figcaption></figure>
+        <figure class="shot rv"><img width="1280" height="720" src="../assets/suns/priorus.jpg" alt="Fond d'écran de Priorus" loading="lazy" decoding="async"><figcaption><b>Priorus</b></figcaption></figure>
+        <figure class="shot rv"><img width="1280" height="720" src="../assets/suns/midra.jpg" alt="Fond d'écran de Midra" loading="lazy" decoding="async"><figcaption><b>Midra</b></figcaption></figure>
+        <figure class="shot rv"><img width="1280" height="720" src="../assets/suns/temple.jpg" alt="Fond d'écran de Temple" loading="lazy" decoding="async"><figcaption><b>Temple</b></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="install">
+  <div class="inner">
+    <div class="head"><div class="t"><h2 class="h"><a href="#install">Installer Sunshine OS</a></h2><p class="sub">Écrivez l'ISO sur une clé USB et démarrez dessus. Rien ne change sur votre ordinateur tant que vous n'appuyez pas sur Installer.</p></div>
+      <div class="more"><a class="tl" href="https://github.com/tak0dan/SunshineOS">Code source et instructions de compilation<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 5.75L20.25 12L14 18.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><path d="M19.5 12H3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a></div></div>
+    <div class="rows">
+      <div class="row">
+        <div><h4><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 5.75V7.25M14 5.75V7.25M3.75 10.25H20.25V21.25H3.75V10.25ZM5.75 2.75H18.25V10.25H5.75V2.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>Télécharger l'ISO</h4>
+          <p class="d" id="dlinfo">Recherche de la version la plus récente&hellip;</p>
+          <p class="m">Systèmes UEFI et BIOS, installable sur btrfs ou ext4.</p></div>
+        <div class="dl">
+          <a class="btn primary" id="dlbtn" href="https://github.com/tak0dan/SunshineOS/releases"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.25 14.75V20.25H3.75V14.75M12 3.75L12 14M8.5 11.5L12 15L15.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><span id="dlbtntext">Vérification de la dernière ISO&hellip;</span></a>
+          <span class="sm" id="dlsm"></span>
+          <div class="iso-variants" id="iso-variants" hidden aria-label="Variantes de compression de l'ISO"></div>
+          <p class="engine-note">Cloudflare est le téléchargement recommandé. Le moteur JavaScript de la page demande les parties de la version à GitHub, les assemble dans votre navigateur et vérifie le SHA-256 de l'ISO avant l'enregistrement. Il peut être plus lent, et certains réseaux bloquent les requêtes du navigateur vers GitHub ; dans ce cas, utilisez le script de téléchargement pour Linux ou Windows ci-dessous. Nécessite un navigateur Chromium avec enregistrement de fichiers en flux.</p>
+          <label class="sm engine-choice" for="engine-variant">Choisissez un profil de compression pour le moteur de la page<select id="engine-variant" disabled></select></label>
+          <button class="btn secondary engine" id="enginebtn" type="button" disabled>Télécharger avec le moteur de la page</button>
+          <button class="btn secondary" id="engine-cancel" type="button" hidden>Cancel in-page download</button>
+          <p class="sm" id="engine-status" role="status" aria-live="polite"></p>
+          <a class="btn secondary" id="alled" href="editions/">All editions</a>
+          <span class="sm">Cloudflare est bloqué ? Essayez le moteur de la page ci-dessus. Si les requêtes vers GitHub sont bloquées ou trop lentes, téléchargez le script pour <a href="../download/sunshineos-download.sh" download>Linux</a> ou <a href="../download/sunshineos-download.cmd" download>Windows</a>.</span>
+        </div>
+      </div>
+      <div class="row">
+        <div><h4><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.75" y="3.75" width="16.5" height="12" stroke="currentColor" stroke-width="1.5"/><path d="M8 20.25H16M12 15.75V20.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>Écrivez-la sur une clé USB</h4>
+          <p class="d">N'importe quel outil convient. Sous Linux, avec <code>dd</code> :</p></div>
+        <div><pre class="code" id="ddcmd" style="white-space:pre-wrap;overflow-wrap:anywhere">cd ~/Downloads
+sudo dd if=SunshineOS_&lt;version&gt;_Release_&lt;date&gt;.iso of=/dev/sdX bs=4M status=progress oflag=sync</pre></div>
+      </div>
+      <div class="row">
+        <div><h4><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 22V2L22 12L5 22Z" fill="currentColor"/></svg>Démarrez et installez</h4>
+          <p class="d">La fenêtre de bienvenue s'ouvre toute seule. Choisissez &laquo;&nbsp;Install Sunshine OS&nbsp;&raquo; et sélectionnez btrfs pour obtenir des points de restauration. Gardez la connexion à internet : le bureau Hyprland est téléchargé pendant l'installation.</p></div>
+        <div><p class="m" style="margin-top:0">Un installateur graphique (Calamares) et un installateur en mode texte sont inclus. Le chiffrement de tout le système est une simple option dans l'installateur graphique, ou une seule question dans celui en mode texte.</p></div>
+      </div>
+      <div class="row">
+        <div><h4><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5L9 12L4 17.5M11.5 18H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>Compilez-la vous-même</h4>
+          <p class="d">L'ISO est assemblée dans un conteneur Docker : la compiler ne modifie donc jamais votre propre système.</p></div>
+        <div><pre class="code">git clone https://github.com/tak0dan/SunshineOS
+cd SunshineOS
+./make-iso.sh</pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec deep" id="features">
+  <div class="inner">
+    <div class="head"><div class="t"><h2 class="h"><a href="#features">Ce qui est inclus</a></h2><p class="sub">Ce qui s'ajoute à une installation Arch de base.</p></div></div>
+    <div class="cols3 mt6" style="row-gap:40px">
+      <div class="blk"><h3>Deux environnements</h3><p>La session live exécute KDE Plasma. L'installateur ajoute Hyprland avec un bureau Quickshell, avec <code>uwsm</code>, <code>hypridle</code> et <code>hyprlock</code> configurés.</p></div>
+      <div class="blk"><h3>Instantanés Btrfs</h3><p><code>snapper</code> prend des instantanés réguliers, <code>snap-pac</code> encadre chaque mise à jour de paquets d'un instantané avant et d'un instantané après, et <code>grub-btrfs</code> les affiche comme entrées de démarrage dans le menu GRUB.</p></div>
+      <div class="blk"><h3>Médecin du système</h3><p><code>sunshine-doctor</code> vérifie l'identité, le gestionnaire de paquets, les fichiers de démarrage, les services et les instantanés, et <code>--fix</code> répare ce qui peut l'être sans risque.</p></div>
+      <div class="blk"><h3>Réparation du démarrage</h3><p><code>sunshine-boot-repair</code> reconstruit l'initramfs, vérifie l'image du noyau, et régénère GRUB et son menu sur un système installé.</p></div>
+      <div class="blk"><h3>Réparation du gestionnaire de paquets</h3><p><code>sunshine-fix-pacman</code> supprime les verrous périmés, répare un trousseau de clés endommagé, actualise les miroirs obsolètes et reconstruit les bases de données abîmées.</p></div>
+      <div class="blk"><h3>Gardien d'identité</h3><p>Une mise à jour Arch ordinaire transformerait de nouveau le système en &laquo;&nbsp;Arch Linux&nbsp;&raquo;. Un hook pacman, <code>sunshine-identity</code>, le maintient en Sunshine OS.</p></div>
+      <div class="blk"><h3>Sunshine Store</h3><p>Une seule application pour pacman, l'AUR et Flatpak. Les paquets installés sont marqués et les sources sont codées par couleur.</p></div>
+      <div class="blk"><h3>Chiffrement du disque</h3><p>Le chiffrement de tout le système est une option dans l'installateur graphique, ou une question dans l'installateur en mode texte. Une seule phrase secrète au démarrage, demandée par GRUB.</p></div>
+      <div class="blk"><h3>Couleurs dérivées du fond d'écran</h3><p><code>matugen</code> dérive un schéma de couleurs du fond d'écran et l'applique au bureau, au terminal et aux applications.</p></div>
+      <div class="blk"><h3>Travail dans le terminal</h3><p>fish avec l'invite starship, le terminal foot, et <code>btop</code>, <code>eza</code> et <code>ripgrep</code> installés. <code>sunshine-info</code> affiche les informations du système pour le support.</p></div>
+      <div class="blk"><h3>Mises à jour</h3><p>Un minuteur utilisateur signale les mises à jour disponibles. <code>sunshine-update</code> demande votre mot de passe dans le terminal quand il y est lancé (polkit seulement depuis un lanceur), et <code>sunshine-cleanup</code> libère de l'espace disque en toute sécurité.</p></div>
+      <div class="blk"><h3>Téléphone et AirPods</h3><p>KDE Connect associe un téléphone pour les fichiers, les notifications et le presse-papiers. Les AirPods indiquent la batterie de chaque écouteur et du boîtier, avec contrôle du bruit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec deep" id="suns">
+  <div class="inner">
+    <div class="head"><div class="t"><h2 class="h"><a href="#suns">Les Suns</a></h2><p class="sub">Onze Suns, tous sur le Starmap de l'ISO partagée : Sol est stable, Sirius est alpha, les autres sont beta. Priorus, Midra, Eirwen et Temple ont besoin d'un réseau pour s'installer, et Temple s'exécute dans QEMU. Les étiquettes proviennent des fichiers du dépôt ; ce qui n'est pas testé est dit non testé.</p></div>
+      <div class="more"><a class="tl" href="suns/">Découvrir chaque Sun<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 5.75L20.25 12L14 18.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><path d="M19.5 12H3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a></div></div>
+    <ul class="sunlist mt6">
+<li class="scard rv"><img class="pixel" src="../assets/suns/sol-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Sol<span class="chip st-stable">Publié</span></h3><p>Édition principale : Arch Linux, KDE Plasma et Hyprland, les outils Sunshine, les points de restauration Btrfs et la Store.</p></div></li>
+<li class="scard rv"><img class="pixel" src="../assets/suns/sirius-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Sirius<span class="chip st-alpha">Alpha</span></h3><p>Sol plus Nix : paquets et services déclarés dans un seul fichier avec sunshine-declare. Nécessite le cache binaire de Nix pendant l'installation. Une installation neuve UEFI/Btrfs a réussi dans la matrice de VM.</p></div></li>
+<li class="scard rv"><img class="pixel" src="../assets/suns/betelgeuse-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Betelgeuse<span class="chip st-beta">Beta</span></h3><p>Base de style SteamOS : /usr en lecture seule, retour en arrière par instantanés, réinitialisation d'usine, session Steam Console. Sept Moons : Luna, Io, Titan, Europa, Ganymede, Triton, Antares. Installé avec les sept dans une VM (BIOS) et démarré.</p></div></li>
+<li class="scard rv"><img class="pixel" src="../assets/suns/capella-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Capella<span class="chip st-beta">Beta</span></h3><p>Un environnement de développement : la commande sunshine-dev, des modèles de projet, des éditeurs et des réglages de compilation. Son paquet compte 22 tests.</p></div></li>
+<li class="scard rv"><img class="pixel" src="../assets/suns/polaris-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Polaris<span class="chip st-beta">Beta</span></h3><p>XFCE renforcé pour la confidentialité : pare-feu qui refuse tout par défaut, trafic routé par Tor, bridges, kill switch et un mode laboratoire. Testé contre un vrai Tor dans un conteneur ; les bridges avec de vrais transports ne sont pas testés.</p></div></li>
+<li class="scard rv"><img class="pixel" src="../assets/suns/canopus-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Canopus<span class="chip st-beta">Beta</span></h3><p>Pour les développeurs de Sunshine OS : compilations, VM de test et composants interchangeables. Les outils de VM n'ont été testés qu'avec des stubs.</p></div></li>
+<li class="scard rv"><img class="pixel" src="../assets/suns/eirwen-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Eirwen · WISE J085510.83<span class="chip st-beta">Beta</span></h3><p>Une base NixOS réécrite, avec un flux de configuration graphique et un visuel bleu-cyan. Nécessite un réseau. Un test d'installation complet sur l'image actuelle reste à faire.</p></div></li>
+<li class="scard rv"><img class="pixel" src="../assets/suns/eliz-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Eliz(Y3l4Z-4V3T4)<span class="chip st-beta">Beta</span></h3><p>Le Sun Plasma le plus simple au quotidien : réparation guidée, points de récupération, retour en arrière, visuel rose et or. Installé dans une VM d'échantillon ; les tests d'intégration complets de l'ISO restent à faire.</p></div></li>
+<li class="scard rv"><img class="pixel" src="../assets/suns/priorus-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Priorus<span class="chip st-beta">Beta</span></h3><p>Arch en dessous, Gentoo Portage pour les logiciels que vous ajoutez. En ligne uniquement. Beta : s'installe dans une machine virtuelle ; il n'a pas été testé de bout en bout sur du matériel réel.</p></div></li>
+<li class="scard rv"><img class="pixel" src="../assets/suns/midra-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Midra<span class="chip st-beta">Beta</span></h3><p>Gentoo Stage 3 avec KDE Plasma et une couche de commandes de style pacman. En ligne uniquement. Beta : le système installé démarre jusqu'à la connexion Plasma dans une machine virtuelle ; l'installation depuis l'ISO avec Calamares et GRUB est encore en cours de vérification.</p></div></li>
+<li class="scard rv"><img src="../assets/suns/temple-logo.png" width="256" height="256" loading="lazy" decoding="async" alt=""><div><h3>Temple<span class="chip st-beta">Beta</span></h3><p>TempleOS converti sur place, avec un gestionnaire de fenêtres en mosaïque, le réseau et un gestionnaire de paquets ajoutés sur demande. Testé dans QEMU ; le chemin de l'installateur et le matériel réel ne sont pas testés. Installation en ligne ; TOOM n'est pas fourni.</p></div></li>
+    </ul>
+  </div>
+</section>
+<section class="sec" id="store">
+  <div class="inner">
+    <article class="about">
+      <div>
+        <h2>SunshineOS Store</h2>
+        <p>SunshineOS Store réunit dans une seule application la recherche de logiciels, les files d'installation, les mises à jour et les modules complémentaires du bureau. Cherchez dans les dépôts de votre distribution, l'AUR, Flatpak, AppImage et Snap, puis vérifiez les installations en attente avant de les appliquer.</p>
+        <p>Conçu pour Sunshine OS, et aussi disponible pour d'autres distributions Linux et pour Windows.</p>
+        <a class="btn primary store-cta" href="https://tak0dan.github.io/sunshine-store/"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M8 7H17V16" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>Visiter SunshineOS Store</a>
+      </div>
+      <figure class="shot rv">
+        <a href="https://tak0dan.github.io/sunshine-store/" aria-label="Visiter SunshineOS Store"><img width="1280" height="900" src="../assets/store-home.png" alt="Catalogue d'applications de SunshineOS Store avec recherche, catégories et sources de paquets" loading="lazy"></a>
+        <figcaption><b>Parcourez les applications, les mises à jour et les modules complémentaires du bureau</b></figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="family">
+  <div class="inner">
+    <div class="head"><div class="t"><h2 class="h"><a href="#family">Outils de la famille</a></h2><p class="sub">Les utilitaires de Sunshine OS et leurs versions pour NixOS, Gentoo et Temple. Les versions proviennent des fichiers des paquets ; «&nbsp;non testé&nbsp;» veut dire exactement cela.</p></div></div>
+    <ul class="famlist mt6">
+<li class="fcard rv"><h3>Sunshine Toolbox</h3><p>Des outils de maintenance, de réparation et de configuration avec file d'attente, dans une seule fenêtre PyQt6.</p><p class="m">1.1.0</p><a class="ln" href="https://github.com/tak0dan/sunshine-toolbox-qt">Code source</a></li>
+<li class="fcard rv"><h3>Sunshine Store + UNI</h3><p>Une seule interface pour pacman, l'AUR, Flatpak, AppImage et Snap, au-dessus du moteur UNI ; une version Windows existe, mais les tests d'installation sous Windows n'ont pas été faits.</p><p class="m">UNI 0.8.9</p><a class="ln" href="https://github.com/tak0dan/sunshine-store">Code source</a></li>
+<li class="fcard rv"><h3>spkg</h3><p>Remodèle la sortie de pacman ; les tubes et les scripts voient toujours le pacman d'origine. Activé pour les nouvelles installations, désactivable en une commande.</p><p class="m">0.1.0</p><a class="ln" href="https://github.com/tak0dan/spkg">Code source</a></li>
+<li class="fcard rv"><h3>sunshine-update</h3><p>L'Evolution Engine : met à jour le système, l'AUR et Flatpak, récupère d'abord les mises à jour signées des outils et garde l'identité Sunshine OS.</p><p class="m">1.0.0</p><a class="ln" href="https://github.com/tak0dan/sunshine-evolution">Code source</a></li>
+<li class="fcard rv"><h3>sunshine-doctor</h3><p>Vérifie l'identité, le gestionnaire de paquets, les fichiers de démarrage, les services et les points de restauration ; --fix ne répare que ce qui est sans risque.</p><p class="m">&nbsp;</p><a class="ln" href="https://github.com/tak0dan/sunshine-tools">Code source</a></li>
+<li class="fcard rv"><h3>sunshine-bootguard</h3><p>Désactivé par défaut. Si une mise à jour n'atteint pas le bureau trois fois, le système d'avant est rétabli. Indiqué comme non testé sur du matériel réel dans les notes de la 1.9.</p><p class="m">&nbsp;</p><a class="ln" href="https://github.com/tak0dan/SunshineOS">Code source</a></li>
+<li class="fcard rv"><h3>sunshine-hwdetect</h3><p>Détecte le matériel et installe les pilotes, bibliothèques et micrologiciels dont cet ordinateur a besoin.</p><p class="m">0.1.0</p><a class="ln" href="https://github.com/tak0dan/sunshine-hwdetect">Code source</a></li>
+<li class="fcard rv"><h3>Atomique / immuable</h3><p>Betelgeuse garde déjà /usr en lecture seule. Une conception atomique au niveau de Fedora (un déploiement btrfs par mise à jour) n'est qu'à l'état de recherche et de conception ; rien n'est intégré.</p><p class="m">conception</p><a class="ln" href="https://github.com/tak0dan/SunshineOS">Code source</a></li>
+<li class="fcard rv"><h3>Outils pour NixOS</h3><p>doctor, update avec retour en arrière des générations, sauvegarde et santé pour Sirius et Eirwen. Construits et évalués dans un conteneur, testés avec des stubs ; pas encore exécutés sur un Sun installé.</p><p class="m">0.1.1</p><a class="ln" href="https://github.com/tak0dan/sunshine-tools-nixos">Code source</a></li>
+<li class="fcard rv"><h3>Outils pour Gentoo</h3><p>doctor, update, instantanés, noyau et dépôts pour Midra et Priorus. Testés avec un Portage simulé et dans un conteneur stage3 ; pas encore exécutés sur un système installé.</p><p class="m">0.1.1</p><a class="ln" href="https://github.com/tak0dan/sunshine-tools-gentoo">Code source</a></li>
+<li class="fcard rv"><h3>Outils pour Temple</h3><p>doctor, backup, update et undo en HolyC. Début de parcours : le lint passe, la suite de tests QEMU est écrite mais n'a pas été exécutée.</p><p class="m">0.1.0</p><a class="ln" href="https://github.com/tak0dan/sunshine-tools-temple">Code source</a></li>
+    </ul>
+  </div>
+</section>
+<section class="sec" id="tools">
+  <div class="inner">
+    <div class="head"><div class="t"><h2 class="h"><a href="#tools">Outils système</a></h2><p class="sub">Des commandes incluses pour vérifier et réparer le système. Animées à partir de la sortie réelle des outils. Basculez entre jour et nuit pour voir les messages propres à chaque moment.</p></div>
+      <div class="more"><button type="button" class="dn" id="dn" aria-pressed="false" title="Switch the examples between day and night">☀ Day</button></div></div>
+    <div class="tabs">
+      <button class="on" data-demo="update">sunshine-update</button>
+      <button data-demo="doctor">sunshine-doctor</button>
+      <button data-demo="diag">sunshine-diagnose</button>
+      <button data-demo="fix">sunshine-fix-pacman</button>
+      <button data-demo="visuals">sunshine-restore-visuals</button>
+      <button data-demo="snap">sunshine-snapshot</button>
+      <button data-demo="id">sunshine-identity</button>
+    </div>
+    <div class="term2"><div class="bar"><i></i><i></i><i></i><span id="ttl" style="margin-left:8px">user@sunshine:~</span></div><pre id="tpre" aria-live="off"></pre></div>
+    <div class="cmds">
+      <div class="cmd"><b>sunshine-doctor</b><p>Vérifie l'identité, le gestionnaire de paquets, le bureau, le démarrage et les points de restauration. <code>--fix</code> répare.</p></div>
+      <div class="cmd"><b>sunshine-snapshot</b><p>Liste, crée ou supprime des points de restauration (instantanés btrfs).</p></div>
+      <div class="cmd"><b>sunshine-boot-repair</b><p>Répare l'initramfs, l'image du noyau, GRUB et le menu de démarrage.</p></div>
+      <div class="cmd"><b>sunshine-fix-pacman</b><p>Répare les verrous, le trousseau de clés, les miroirs et les bases de données.</p></div>
+      <div class="cmd"><b>sunshine-cleanup</b><p>Libère de l'espace disque : anciens fichiers de paquets, paquets inutilisés (demande d'abord), anciens journaux, anciens points de restauration.</p></div>
+      <div class="cmd"><b>sunshine-update</b><p>Classe les miroirs avec rate-mirrors, puis lance la mise à jour complète dans le même terminal, en y demandant le mot de passe (un lanceur utilise polkit) : paquets système, AUR, Flatpak et, sur Sirius, Nix. De 22 h 00 à 08 h 00, les messages passent en versions nocturnes avec un logo bleu et rose. Les messages amicaux et les animations peuvent être désactivés dans <code>/etc/sunshine/tools.conf</code>.</p></div>
+      <div class="cmd"><b>sunshine-identity</b><p>Vérifie l'identité de Sunshine OS ; <code>--fix</code> la répare. Un hook pacman le lance après chaque mise à jour du paquet filesystem.</p></div>
+      <div class="cmd"><b>sunshine-diagnose</b><p>Un diagnostic complet du système écrit dans <code>~/Sunshine-Diagnostics</code> (les 20 plus récents sont conservés), lancé 10 minutes après chaque connexion et après chaque mise à jour.</p></div>
+      <div class="cmd"><b>sunshine-restore-visuals</b><p>Récupère les derniers thèmes et configurations depuis le dépôt de ressources et les applique. Hors ligne, il applique ceux qui sont déjà installés.</p></div>
+      <div class="cmd"><b>sunshine-rescue</b><p>Depuis la session live : trouve le système installé (ext4, btrfs, XFS, f2fs ; un disque chiffré demande sa phrase secrète), le monte comme il fonctionne et le répare : vérification du système de fichiers, base de données des paquets et trousseau de clés, noyau et initramfs, vérification de fstab, GRUB pour UEFI et BIOS, puis <code>sunshine-doctor --fix</code> à l'intérieur. Réinitialise aussi un mot de passe oublié et ouvre un chroot.</p></div>
+      <div class="cmd"><b>sunshine-drivers</b><p>Examine le matériel et installe ce qu'il faut : NVIDIA (modules ouverts pour Turing et plus récent, DKMS pour chaque noyau, réglages Wayland, PRIME sur les portables hybrides), Wi-Fi Broadcom, aides à l'énergie pour portables, détection des imprimantes et outils invités pour machines virtuelles. Un point de restauration est d'abord créé sur btrfs.</p></div>
+      <div class="cmd"><b>sunshine-kernel</b><p>Installe, supprime et choisit entre plusieurs noyaux côte à côte : linux, LTS, zen, hardened et, avec Chaotic-AUR, les noyaux CachyOS. Les en-têtes, le menu de démarrage et l'entrée par défaut sont gérés ; le noyau en cours d'exécution ou le dernier n'est jamais supprimé.</p></div>
+      <div class="cmd"><b>sunshine-gaming</b><p>Pilotes pour votre carte graphique, Steam, Gamemode et MangoHud ; <code>install full</code> ajoute Lutris, Wine, Gamescope et les outils Proton. Règle aussi le système pour les jeux (map count, limites de fichiers, priorités).</p></div>
+      <div class="cmd"><b>sunshine-performance</b><p>Un seul interrupteur pour les réglages qu'utilisent Garuda, CachyOS et SteamOS : swap zram, paramètres du noyau, ordonnanceur d'E/S selon le type de disque, earlyoom, ananicy-cpp, limites du journal et arrêts rapides des services, compilation sur tous les cœurs. <code>off</code> supprime exactement ce qu'<code>on</code> a écrit ; <code>bench</code> affiche les chiffres.</p></div>
+      <div class="cmd"><b>sunshine-desktops</b><p>Installe d'autres bureaux et gestionnaires de fenêtres à côté de Plasma et les propose à l'écran de connexion : GNOME, Xfce, Cinnamon, MATE, Budgie, LXQt, COSMIC, i3, Sway, Hyprland, niri, Openbox, Qtile, bspwm, Awesome.</p></div>
+      <div class="cmd"><b>sunshine-toolsync</b><p>Met à jour les outils Sunshine depuis le dépôt des outils sans nouvelle ISO. Les versions sont signées et chaque fichier est vérifié par rapport à la liste signée ; <code>rollback</code> remet les anciens. <code>sunshine-update</code> le lance en premier.</p></div>
+      <div class="cmd"><b>sunshine-info</b><p>Affiche les informations du système, pour les demandes de support.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="specs">
+  <div class="inner">
+    <div class="head"><div class="t"><h2 class="h"><a href="#specs">Spécifications</a></h2><p class="sub">Les composants qui forment le système.</p></div>
+      <div class="more"><a class="tl" href="https://github.com/tak0dan/SunshineOS/blob/main/profile/packages.x86_64">Liste complète des paquets<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 5.75L20.25 12L14 18.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><path d="M19.5 12H3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a></div></div>
+    <dl class="spec mt6">
+      <div class="srow"><dt>Base</dt><dd>Arch Linux, en publication continue. Les paquets viennent des dépôts officiels d'Arch, avec l'AUR et Flathub disponibles en plus.</dd></div>
+      <div class="srow"><dt>Noyau</dt><dd>Le noyau <code>linux</code> d'Arch, avec <code>linux-firmware</code>, <code>sof-firmware</code> et le microcode AMD et Intel.</dd></div>
+      <div class="srow"><dt>Init</dt><dd>systemd</dd></div>
+      <div class="srow"><dt>Démarrage</dt><dd>GRUB sur les systèmes UEFI et BIOS hérité. Le support live démarre avec GRUB (UEFI) ou syslinux (BIOS).</dd></div>
+      <div class="srow"><dt>Systèmes de fichiers</dt><dd>btrfs avec <code>snapper</code>, <code>snap-pac</code> et <code>grub-btrfs</code>, ou ext4.</dd></div>
+      <div class="srow"><dt>Chiffrement</dt><dd>Chiffrement de tout le système avec <code>cryptsetup</code>, avec une seule demande de phrase secrète depuis GRUB.</dd></div>
+      <div class="srow"><dt>Bureau</dt><dd>KDE Plasma dans la session live. Hyprland avec Quickshell, <code>uwsm</code>, <code>hypridle</code> et <code>hyprlock</code> sur le système installé, avec SDDM comme gestionnaire de connexion.</dd></div>
+      <div class="srow"><dt>Graphismes</dt><dd>Wayland, avec Xwayland pour les applications X11. Pilotes Mesa.</dd></div>
+      <div class="srow"><dt>Audio</dt><dd>PipeWire avec prise en charge d'ALSA, PulseAudio et JACK, géré par WirePlumber.</dd></div>
+      <div class="srow"><dt>Réseau</dt><dd>NetworkManager et iwd. Bluetooth via BlueZ. Pare-feu avec <code>ufw</code>.</dd></div>
+      <div class="srow"><dt>Énergie et mémoire</dt><dd><code>power-profiles-daemon</code> pour les profils d'énergie, et <code>zram-generator</code> pour un swap compressé en mémoire.</dd></div>
+      <div class="srow"><dt>Shell</dt><dd>fish comme shell de connexion, avec l'invite starship. Le terminal foot. zsh est disponible.</dd></div>
+      <div class="srow"><dt>Thèmes</dt><dd><code>matugen</code> dérive le schéma de couleurs du fond d'écran et l'applique au bureau et aux applications.</dd></div>
+      <div class="srow"><dt>Paquets</dt><dd>pacman, avec <code>yay</code> et <code>paru</code> pour l'AUR, Flatpak, et Sunshine Store comme interface unique.</dd></div>
+      <div class="srow"><dt>Installateurs</dt><dd>Calamares (graphique) et un installateur en mode texte.</dd></div>
+      <div class="srow"><dt>Architecture</dt><dd>x86_64</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="sec deep" id="themes">
+  <div class="inner">
+    <div class="head"><div class="t"><h2 class="h"><a href="#themes">Choisissez un thème, changez tout</a></h2>
+      <p class="sub">Le bureau tire ses couleurs du fond d'écran. Cette page suit la même idée : choisissez un moment de la journée et elle l'adopte.<span class="hide-s">&nbsp;Ou appuyez sur <kbd>T</kbd> pour les parcourir.</span></p></div></div>
+    <div class="palette" aria-hidden="true"><i style="background:var(--crest)"></i><i style="background:var(--hover)"></i><i style="background:var(--lit)"></i><i style="background:var(--mid)"></i><i style="background:var(--dim)"></i></div>
+    <ul class="themes" id="tlist" aria-label="Choisissez un thème">
+      <li><button type="button" data-t="sunrise">Aube</button><span aria-hidden="true">/</span></li>
+      <li><button type="button" data-t="noon">Midi</button><span aria-hidden="true">/</span></li>
+      <li><button type="button" data-t="ember">Braise</button><span aria-hidden="true">/</span></li>
+      <li><button type="button" data-t="dusk">Crépuscule</button><span aria-hidden="true">/</span></li>
+      <li><button type="button" data-t="midnight">Minuit</button></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec deep" id="status">
+  <div class="inner">
+    <div class="head"><div class="t"><h2 class="h"><a href="#status">État, tests et licences</a></h2><p class="sub">Ce qui est vérifié, ce qui ne l'est pas, et sous quelles conditions tout est publié. Les chiffres viennent des fichiers du dépôt du 2026-12-22.</p></div></div>
+    <div class="statgrid mt6">
+<div><h3>Testé</h3><ul><li>Suite de tests du code source : 1,166 réussis, 1 ignoré.</li><li>Une ISO de test actualisée a réussi ses 31 vérifications rapides hors ligne.</li><li>Matrice d'installation dans QEMU : 36 résultats, 33 réussis ; 3 échecs de connexion avec des mots de passe spéciaux sont en cours de diagnostic. L'exécution des 301 cas est toujours en cours.</li><li>Les démarrages inter-firmware (BIOS et UEFI sur un même disque) ont réussi pour les échantillons Polaris, Capella, Sol et Sirius.</li></ul></div>
+<div><h3>Non testé</h3><ul><li>Les installations de Priorus, Midra et Eirwen de bout en bout depuis l'ISO actuelle, et toutes sur du matériel réel.</li><li>Sunshine OS dans WSL sous Windows (seules les vérifications statiques ont été exécutées) et les installations de la Store sous Windows.</li><li>Le retour automatique en arrière au démarrage et les entrées de démarrage plus récentes sur du matériel réel ; les outils pour NixOS, Gentoo et Temple sur des systèmes installés.</li></ul></div>
+<div><h3>Licences</h3><ul><li>Code : GPL-3.0-or-later.</li><li>Le worker de téléchargement : AGPL-3.0-or-later.</li><li>Visuels : la SunshineOS Image License. L'usage personnel sans but lucratif et les liens sont autorisés ; les plateformes gratuites sans revenus et les forks GPL ou AGPL peuvent reprendre les images.</li></ul></div>
+<div><h3>Dépôts</h3><ul><li><a class="ln" href="https://github.com/tak0dan/SunshineOS">SunshineOS</a></li><li><a class="ln" href="https://github.com/tak0dan/sunshineos-site">sunshineos-site</a></li><li><a class="ln" href="https://github.com/tak0dan/sunshineos-wallpapers">sunshineos-wallpapers</a></li><li><a class="ln" href="https://github.com/tak0dan/sunshineos-repo">sunshineos-repo</a></li><li><a class="ln" href="https://github.com/tak0dan/sunshine-tools-nixos">sunshine-tools-nixos</a> · <a class="ln" href="https://github.com/tak0dan/sunshine-tools-gentoo">gentoo</a> · <a class="ln" href="https://github.com/tak0dan/sunshine-tools-temple">temple</a></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="releases" hidden>
+  <div class="inner">
+    <div class="head"><div class="t"><h2 class="h"><a href="#releases">Versions</a></h2><p class="sub">Publiées sur GitHub. L'ISO la plus récente est celle vers laquelle pointe le bouton de téléchargement ci-dessus.</p></div>
+      <div class="more"><a class="tl ua" href="https://unitedhelpukraine.org/how-you-can-help/" target="_blank" rel="noopener"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="6" fill="#0057b7"/><rect y="6" width="18" height="6" fill="#ffd700"/></svg>#StayWithUkraine</a><a class="tl" href="https://github.com/tak0dan/SunshineOS/releases">Toutes les versions<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 5.75L20.25 12L14 18.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><path d="M19.5 12H3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a></div></div>
+        <div class="gallery" id="gallery"><h3 class="h" style="font-size:18px;margin:28px 0 4px">Depuis la VM de test</h3><p class="sub">Écrans non retouchés issus des vérifications de Sunshine OS en machines virtuelles : démarrage, choix du bureau, l'installateur de bienvenue et le bureau installé.</p>
+      <div class="shots">
+        <figure class="shot"><a href="../assets/releases/01-grub-menu.jpg" target="_blank" rel="noopener"><img width="960" height="600" src="../assets/releases/01-grub-menu.jpg" alt="Menu de démarrage GRUB de Sunshine OS en mode UEFI" loading="lazy"></a><figcaption><b>Menu de démarrage UEFI</b><span>GRUB, Sol 13.4.7.1.6</span></figcaption></figure>
+        <figure class="shot"><a href="../assets/releases/02-boot-splash.jpg" target="_blank" rel="noopener"><img width="960" height="600" src="../assets/releases/02-boot-splash.jpg" alt="Écran de démarrage de Sunshine OS et sortie de la console" loading="lazy"></a><figcaption><b>Écran de démarrage et console</b><span>les premières secondes de la session live</span></figcaption></figure>
+        <figure class="shot"><a href="../assets/releases/03-desktop-choice.jpg" target="_blank" rel="noopener"><img width="960" height="600" src="../assets/releases/03-desktop-choice.jpg" alt="Écran de choix du bureau proposant Sunshine Hyprland ou Plasma" loading="lazy"></a><figcaption><b>Hyprland ou Plasma</b><span>choix du bureau à la connexion</span></figcaption></figure>
+        <figure class="shot"><a href="../assets/releases/04-welcome-installer.jpg" target="_blank" rel="noopener"><img width="960" height="600" src="../assets/releases/04-welcome-installer.jpg" alt="Fenêtre de bienvenue avec le bouton Install Sunshine OS" loading="lazy"></a><figcaption><b>Bienvenue et installateur</b><span>un clic lance Calamares</span></figcaption></figure>
+        <figure class="shot"><a href="../assets/releases/05-terminal-tools.jpg" target="_blank" rel="noopener"><img width="960" height="600" src="../assets/releases/05-terminal-tools.jpg" alt="Terminal exécutant les outils système de Sunshine OS" loading="lazy"></a><figcaption><b>Outils système</b><span>vérifier et réparer depuis le terminal</span></figcaption></figure>
+        <figure class="shot"><a href="../assets/releases/06-terminal-prompt.jpg" target="_blank" rel="noopener"><img width="960" height="600" src="../assets/releases/06-terminal-prompt.jpg" alt="Demande de privilèges affichée dans la même fenêtre de terminal" loading="lazy"></a><figcaption><b>Invite dans le terminal</b><span>pas de seconde fenêtre de mot de passe cachée</span></figcaption></figure>
+        <figure class="shot"><a href="../assets/releases/07-hyprland-desktop.jpg" target="_blank" rel="noopener"><img width="960" height="600" src="../assets/releases/07-hyprland-desktop.jpg" alt="Bureau installé de Sunshine OS avec Hyprland" loading="lazy"></a><figcaption><b>Bureau Hyprland</b><span>après l'installation dans la VM d'audit</span></figcaption></figure>
+        <figure class="shot"><a href="../assets/releases/08-gate-dawn-installed-desktop.png" target="_blank" rel="noopener"><img width="1280" height="800" src="../assets/releases/08-gate-dawn-installed-desktop.png" alt="Bureau installé de Sunshine OS avec le fond d'écran Gate Dawn" loading="lazy"></a><figcaption><b>Bureau Gate Dawn</b><span>premier démarrage après l'installation depuis l'ISO de la version</span></figcaption></figure>
+      </div>
+    </div>
+    <ul class="news" id="newslist"><li style="padding:20px 0;color:var(--text-secondary);font-size:14px">Recherche des versions&hellip;</li></ul>
+  </div>
+</section>
+
+<section id="ukraine" aria-labelledby="uah">
+  <div class="inner">
+    <h2 id="uah">Le pays du créateur est en guerre</h2>
+    <p>Le pays du créateur, l'Ukraine, a été envahi par la russie en <strong>2014</strong>. La russie a occupé la Crimée et des parties des régions de Donetsk et de Louhansk, et a commencé à persécuter les Tatars de Crimée, un peuple déjà déporté de sa terre natale en 1944. En <strong>2022</strong>, l'invasion à grande échelle a commencé, et elle continue.</p>
+    <p>La guerre dure désormais depuis <strong><span id="waryears">12</span> <span id="waryw">ans</span></strong>, et l'invasion à grande échelle depuis <strong><span id="fullyears">4</span> <span id="fullw">ans</span></strong>.</p>
+    <p>Des gens sont déportés et torturés. Des civils ont été tués à Irpin, Boutcha et dans de nombreuses autres villes. Des enfants sont enlevés, séparés de leur famille, endoctrinés ou simplement tués.</p>
+    <ul>
+      <li><a href="https://en.wikipedia.org/wiki/Bucha_massacre" rel="noopener">Boutcha</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Battle_of_Irpin" rel="noopener">Irpin</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Annexation_of_Crimea_by_the_Russian_Federation" rel="noopener">Crimée</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/War_in_Donbas" rel="noopener">Donetsk et Louhansk</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Deportation_of_the_Crimean_Tatars" rel="noopener">Tatars de Crimée</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Deportation_of_Ukrainian_children_to_Russia" rel="noopener">Enfants enlevés</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Russian_war_crimes" rel="noopener">Crimes de guerre</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Russian_invasion_of_Ukraine" rel="noopener">L'invasion à grande échelle</a></li>
+    </ul>
+    <p class="tags"><a href="https://unitedhelpukraine.org/how-you-can-help/" target="_blank" rel="noopener">#StayWithUkraine</a><span>#russiaIsATerroristState</span></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <canvas id="fpx" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="top">
+      <div class="about2">
+        <a class="brand" href="#top" aria-label="Accueil de Sunshine OS"><img width="64" height="64" class="pixel" src="../assets/favicon.png" alt="">Sunshine OS</a>
+        <p>Un système d'exploitation basé sur Arch Linux, pour le terminal et le bureau.</p>
+      </div>
+      <div class="fcols">
+        <nav aria-label="Explorer"><h2>Explorer</h2><ul><li><a class="fl" href="#features">Fonctions</a></li><li><a class="fl" href="suns/">Les Suns</a></li><li><a class="fl" href="#tools">Outils</a></li><li><a class="fl" href="#themes">Thèmes</a></li><li><a class="fl" href="#install">Installer</a></li></ul></nav>
+        <nav aria-label="Projet"><h2>Projet</h2><ul><li><a class="fl" href="https://github.com/tak0dan/SunshineOS">Dépôt</a></li><li><a class="fl" href="https://github.com/tak0dan/SunshineOS/releases">Versions</a></li><li><a class="fl" href="https://github.com/tak0dan/SunshineOS/issues">Tickets</a></li></ul></nav>
+      </div>
+    </div>
+    <div class="bot"><p>Sunshine OS.</p><p>Construit sur <a class="ln" href="https://archlinux.org">Arch Linux</a>, KDE Plasma, Hyprland et <a class="ln" href="https://github.com/end-4/dots-hyprland">les dots d'end-4</a>.</p></div>
+  </div>
+</footer>
+
+<script type="module">
+import { streamIsoParts } from "../download/iso-engine.mjs";
+(function(){
+"use strict";
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var LX={locale:"fr",tr:{"Checking the latest ISO…":"Vérification de la dernière ISO…"," is available":" est disponible","Latest ISO: ":"Dernière ISO : ",", published ":", publiée le ","Your download is starting. Look in your browser's downloads.":"Votre téléchargement démarre. Consultez les téléchargements de votre navigateur.","All files":"Tous les fichiers","Download the ISO":"Télécharger l'ISO","Download complete: ":"Téléchargement terminé : ","Download canceled.":"Téléchargement annulé.","Cancel in-page download":"Annuler le téléchargement dans la page","Verifying SHA-256…":"Vérification du SHA-256…","Part ":"Partie "," of ":" sur "," GB":" Go"," MB":" Mo","GitHub blocked the browser request. Use the Linux or Windows download script instead.":"GitHub a bloqué la requête du navigateur. Utilisez plutôt le script de téléchargement pour Linux ou Windows.","Use a Chromium browser with streaming file saving.":"Utilisez un navigateur Chromium avec enregistrement de fichiers en flux."},plural:function(n){return n<2?"an":"ans"},night:"Vous devriez vraiment vous reposer maintenant. Prenez bien soin de votre santé 🌙💤",nightBtn:"🌙 Nuit",dayBtn:"☀ Jour",done:"Tout est prêt. Préparez-vous une bonne tasse de thé chaud et profitez du soleil ☀️🍵",fail:"Terminé. Réessayez la mise à jour.",failNight:" Réessayez la mise à jour demain.",labels:{standard:"Standard · Zstd 15",compact:"Compacte · Zstd 22",performance:"Performance · Zstd 11",alpha:"Alpha · Zstd 1"}};
+function tr(k){return LX.tr[k]||k}
+/* years of the war: since 20 February 2014 (Crimea), full-scale since 24 February 2022 */
+function yrs(from){var n=new Date(),y=n.getFullYear()-from[0];if(n<new Date(from[0]+y,from[1]-1,from[2]))y--;return y}
+function plural(n){return LX.plural(n)}
+[["waryears","waryw",[2014,2,20]],["fullyears","fullw",[2022,2,24]]].forEach(function(x){var n=yrs(x[2]),a=document.getElementById(x[0]),b=document.getElementById(x[1]);if(a){a.textContent=n;b.textContent=plural(n)}});
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+
+/* theme */
+var themes=["sunrise","noon","ember","dusk","midnight"],ti=0;
+function setTheme(t,anim){
+  ti=themes.indexOf(t);
+  if(anim&&!reduce&&document.startViewTransition){document.startViewTransition(function(){document.documentElement.dataset.theme=t})}else document.documentElement.dataset.theme=t;
+  $$("#tlist button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t);b.setAttribute("aria-pressed",b.dataset.t===t)});
+  try{localStorage.setItem("sunshine-theme",t)}catch(e){}
+  var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+  setTimeout(function(){dispatchEvent(new Event("themechange"))},0);
+}
+var saved=null;try{saved=localStorage.getItem("sunshine-theme")}catch(e){}
+setTheme(themes.indexOf(saved)>-1?saved:"sunrise");
+function next(){setTheme(themes[(ti+1)%themes.length],true)}
+$("#cycle").onclick=next;$("#cycle2").onclick=next;
+$$("#tlist button").forEach(function(b){b.onclick=function(){setTheme(b.dataset.t,true)}});
+document.addEventListener("keydown",function(e){
+  if((e.key==="t"||e.key==="T")&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName))next();
+});
+
+/* nav */
+var nav=$("#nav"),hero=$(".hero");
+function navState(){nav.classList.toggle("solid",scrollY>hero.offsetHeight-90)}
+addEventListener("scroll",navState,{passive:true});navState();
+$("#menub").onclick=function(){var o=$("#menu").classList.toggle("open");this.setAttribute("aria-expanded",o)};
+$$("#menu a").forEach(function(a){a.addEventListener("click",function(){$("#menu").classList.remove("open")})});
+
+/* reveal + typed heading */
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");rio.unobserve(e.target)}})},{threshold:.12});
+$$(".rv,.blk,.srow,.row,.cmd").forEach(function(el){if(!el.classList.contains("rv"))el.classList.add("rv");rio.observe(el)});
+var th=$("#typed"),tt=$(".tt",th),full=th.dataset.typed;
+function typeIt(){if(reduce){tt.textContent=full;return}var i=0;(function s(){tt.textContent=full.slice(0,++i);if(i<full.length)setTimeout(s,70)})()}
+if(reduce)tt.textContent=full;else{var tio=new IntersectionObserver(function(es){if(es[0].isIntersecting){tio.disconnect();setTimeout(typeIt,300)}},{threshold:.6});tio.observe(th)}
+
+/* terminal demos */
+var DEMOS={
+ update:{title:"user@sunshine:~", lines:[
+  ["p", "$ sunshine-update"],["d", "(demande votre mot de passe via polkit, puis s'exécute dans cette fenêtre)"],[""],["sec", "☀ Mise à jour de Sunshine OS"],["ok", "✔ ☕ dépôt [sunshine] correct (signé, premier de la liste)"],[""],["sec", "☀ Actualisation de la liste des miroirs"],["anim", "Classement des miroirs Arch avec rate-mirrors", 1700, "ok", "✔ ☕ miroirs arch classés"],["anim", "Classement des miroirs Chaotic-AUR", 1100, "ok", "✔ ☕ miroirs chaotic-aur classés"],[""],["sec", "☀ Recherche de mises à jour"],["", "37 mises à jour de paquets disponibles."],["ok", "✔ ☕ Les points de restauration sont créés automatiquement avant et après la mise à jour"],[""],["sec", "☀ Mise à jour des paquets système"],["d", ":: Synchronisation des bases de données de paquets..."],["d", "(37/37) Création des instantanés snapper post..."],["ok", "✔ ☕ Les paquets système sont à jour"],[""],["sec", "☀ Mise à jour des applications Flatpak"],["d", "Rien à faire."],["sec", "☀ Mise à jour des paquets AUR (communauté)"],["d", ":: Recherche des mises à jour devel... rien à faire"],[""],["sec", "☀ Nettoyage"],["ok", "✔ ☕ Ancien cache de paquets nettoyé"],["sun"],["wn", "Tout est prêt. Préparez-vous une bonne tasse de thé chaud et profitez du soleil ☀️🍵"]]},
+ doctor:{title:"user@sunshine:~", lines:[
+  ["p", "$ sunshine-doctor"],["d", "Médecin de Sunshine OS  (vérification seulement ; ajoutez --fix pour réparer)"],[""],["sec", "☀ Identité"],["ok", "  ✔ ceci est Sunshine OS (Sunshine OS)"],[""],["sec", "☀ Gestionnaire de paquets"],["ok", "  ✔ pas de fichier de verrouillage"],["ok", "  ✔ trousseau de clés des paquets présent"],["ok", "  ✔ base de données des paquets cohérente"],["ok", "  ✔ aucun fichier .pacnew en attente"],["ok", "  ✔ le dépôt [sunshine] est configuré"],[""],["sec", "☀ Bureau"],["ok", "  ✔ la police d'icônes est la version testée (4.0.0-1)"],[""],["sec", "☀ Démarrage"],["ok", "  ✔ image du noyau présente"],["ok", "  ✔ initramfs présent"],["ok", "  ✔ image du noyau entièrement allouée (GRUB peut la lire)"],["ok", "  ✔ menu GRUB présent"],["ok", "  ✔ partition EFI montée"],[""],["sec", "☀ Points de restauration"],["ok", "  ✔ snapper configuré pour /"],["ok", "  ✔ snapper-timeline.timer activé"],["ok", "  ✔ grub-btrfsd.service activé"],["ok", "  ✔ instantané automatique avant/après chaque mise à jour (snap-pac)"],[""],["ok", "Tout va bien"]]},
+ diag:{title:"user@sunshine:~", lines:[
+  ["p", "$ sunshine-diagnose --print"],[""],["sec", "=== Performances ==="],["", "Charge : 0.42 0.51 0.47"],["", "               total        used        free"],["", "Mem:            15Gi       3.1Gi        9.8Gi"],[""],["sec", "=== Températures ==="],["", "Package id 0:  +46.0°C"],[""],["sec", "=== Espace disque ==="],["", "/dev/nvme0n1p2 btrfs  460G  213G  246G  47% /"],[""],["sec", "=== Intégrité des paquets ==="],["", "Mises à jour en attente : 0   Orphelins : 0   Fichiers .pacnew : 0"],[""],["sec", "=== Services et démons ==="],["", "Unités en échec ci-dessus (aucune listée = aucune en échec)"],[""],["d", "S'exécute 10 minutes après chaque connexion graphique et après chaque mise à jour via les outils Sunshine."],["d", "~/Sunshine-Diagnostics/diagnosis-2026-11-17_184012.log  (les 20 plus récents sont conservés)"]]},
+ fix:{title:"user@sunshine:~", lines:[
+  ["p", "$ sudo sunshine-fix-pacman"],[""],["sec", "☀ Fichier de verrouillage"],["ok", "✔ ☕ verrou périmé supprimé"],["sec", "☀ Trousseau de clés"],["ok", "✔ ☕ trousseau de clés rempli"],["sec", "☀ Miroirs"],["anim", "Classement des miroirs", 1300, "ok", "✔ ☕ miroirs classés (rate-mirrors)"],["sec", "☀ Dépôt Sunshine"],["ok", "✔ ☕ dépôt [sunshine] correct (signé, premier de la liste)"],["sec", "☀ Bases de données"],["", "extra.db endommagé supprimé"],["d", ":: Synchronisation des bases de données de paquets..."],["sec", "☀ Mises à jour interrompues et paquets en cache"],["", "linux-firmware-20261110-1-any.pkg.tar.zst corrompu supprimé"],["sec", "☀ Assistant AUR"],["ok", "✔ ☕ paru fonctionne (paru v2.2.0)"],[""],["wn", "Terminé. Réessayez la mise à jour."]]},
+ visuals:{title:"user@sunshine:~", lines:[
+  ["p", "$ sunshine-restore-visuals"],[""],["sec", "☀ Récupération des derniers thèmes et configurations"],["anim", "Clonage de tak0dan/sunshineos-assets", 1500, "ok", "✔ ☕ récupéré (les configurations remplacées sont sauvegardées)"],["sec", "☀ Application"],["anim", "Thème Plasma, cadre des fenêtres, widgets, couleurs", 1200, "ok", "✔ ☕ apparence restaurée"],["sun"],["d", "Hors ligne ? Le même bouton applique les thèmes déjà installés."]]},
+ snap:{title:"user@sunshine:~", lines:[
+  ["p", "$ sudo pacman -S --noconfirm --needed cowsay"],["d", "(3/3) Création des instantanés snapper post pour les configurations suivantes..."],["d", "==> root: 3"],[""],["p", "$ sudo snapper -c root list"],["", "0 │ single │       │ current"],["", "1 │ single │       │ Fresh install"],["", "2 │ pre    │       │ pacman -S --noconfirm --needed cowsay"],["", "3 │ post   │     2 │ cowsay"],[""],["wn", "Un problème ? Redémarrez, choisissez \"Sunshine OS snapshots\" dans le menu de démarrage,"],["wn", "puis restaurez depuis Btrfs Assistant."]]},
+ id:{title:"user@sunshine:~", lines:[
+  ["p", "$ sunshine-identity check"],["ok", "Identité correcte : Sunshine OS"],[""],["p", "$ sunshine-identity check --fix"],["d", "(répare l'identité si une mise à jour l'a modifiée)"],[""],["p", "$ head -3 /etc/os-release"],["", "NAME=\"Sunshine OS\""],["", "PRETTY_NAME=\"Sunshine OS\""],["", "ID=sunshineos"],[""],["d", "Un hook pacman le lance après chaque mise à jour du paquet filesystem."],["d", "Sans lui, une mise à jour ferait redevenir le système un simple \"Arch Linux\"."]]}
+};
+var pre=document.getElementById("tpre"), ttl=document.getElementById("ttl"), term=$(".term2"), dnbtn=$("#dn"), run=0, currentDemo="update";
+/* Day/night switch: 22:00-08:00 picks night from the visitor's clock, the button overrides it. */
+var NIGHT=false, NIGHT_NOTICE=LX.night;
+function nightText(s){
+  var m=[[LX.done,NIGHT_NOTICE],[LX.fail,NIGHT_NOTICE+LX.failNight],["✔ ☕","✧ 🌙"],["☀","🌙"]];
+  for(var i=0;i<m.length;i++) s=s.split(m[i][0]).join(m[i][1]); return s;
+}
+function nightLines(lines){
+  var a=lines.map(function(L){return [L[0],typeof L[1]==="string"?nightText(L[1]):L[1],L[2],L[3],L[4]]});
+  if(a.length&&a[0][0]==="p") a.splice(1,0,["wn",NIGHT_NOTICE]); return a;
+}
+function applyNight(){ term.classList.toggle("night",NIGHT); dnbtn.textContent=NIGHT?LX.nightBtn:LX.dayBtn; dnbtn.setAttribute("aria-pressed",NIGHT?"true":"false"); }
+function setNight(v){ NIGHT=v; applyNight(); play(currentDemo); }
+dnbtn.addEventListener("click",function(){setNight(!NIGHT)});
+(function(){var h=new Date().getHours();NIGHT=h>=22||h<8;applyNight()})();
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+/* Four moving graphs, like the ones in the tools: bars, wave, equalizer, pulse. */
+var GRAPHS=["▁▂▃▄▅▆▇█▇▆▅▄▃▂","∿∽≈∿~≋~∿∽≈∿~≋~","▁▂▄▆█▆▄▂▁▃▅▇▅▃▁","·∘○◌◎●◉◎◌○∘·●◉○"].map(function(s){return s.split("")});
+function play(name){
+  currentDemo=name; var d=DEMOS[name], lines=NIGHT?nightLines(d.lines):d.lines, my=++run; ttl.textContent=d.title; pre.innerHTML="";
+  var i=0;
+  function after(ms){ setTimeout(next, reduce?0:ms); }
+  function next(){
+    if(my!==run||i>=lines.length) return;
+    var L=lines[i++], cls=L[0], txt=L[1]||"", span=document.createElement("span"); if(cls) span.className=cls; pre.appendChild(span);
+    if(cls==="p" && !reduce){ var k=0; (function ty(){ if(my!==run) return; span.textContent=txt.slice(0,++k); if(k<txt.length) setTimeout(ty,28); else { pre.appendChild(document.createTextNode("\n")); after(350);} })(); }
+    else if(cls==="anim"){   // an ASCII graph runs while the step works, then the result line replaces it
+      span.className="wn"; var t0=Date.now(), f=0, ms=reduce?0:L[2];
+      (function tick(){ if(my!==run) return;
+        if(Date.now()-t0>=ms){ span.className=L[3]; span.textContent=L[4]; pre.appendChild(document.createTextNode("\n")); after(160); return; }
+        var G=GRAPHS[Math.floor(f/14)%GRAPHS.length], g=""; for(var j=0;j<12;j++) g+=G[(f+j*3+(j%4)*2)%G.length]; span.textContent=g+"  "+txt; f++; setTimeout(tick,90); })();
+    }
+    else if(cls==="sun"){    // the Sunshine animation after a successful run: a braille sun, rings of colour travelling outwards
+      var art=["⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠰⣦⣄⠀⠀⠘⣧⡀⠀⣿⣿⠀⢀⣼⠃⠀⠀⣠⣴⠆⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠙⢿⣷⣤⡀⢻⡷⠀⠿⠿⠀⢾⡟⢀⣤⣾⡿⠋⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⣀⠀⠀⠻⣿⠛⠀⢀⣠⣤⣤⣄⡀⠀⠛⣿⠟⠀⠀⣀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠉⠻⢿⡶⠀⢀⣾⣿⣿⣿⣿⣿⣿⣷⡀⠀⢶⡿⠟⠉⠀⠀⠀⠀⠀", "⠀⢀⣀⣠⣤⣤⣤⣤⡄⠀⣾⣿⣿⣿⣿⣿⣿⣿⣿⣷⠀⢠⣤⣤⣤⣤⣄⣀⡀⠀", "⠀⠈⠉⠙⠛⠛⠛⠛⠃⠀⢿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠀⠘⠛⠛⠛⠛⠋⠉⠁⠀", "⠀⠀⠀⠀⠀⣀⣴⣾⠷⠀⠈⢿⣿⣿⣿⣿⣿⣿⡿⠁⠀⠾⣷⣦⣀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠉⠀⠀⣴⣿⣤⠀⠈⠙⠛⠛⠋⠁⠀⣤⣿⣦⠀⠀⠉⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⣠⣾⡿⠛⠁⣼⡷⠀⣶⣶⠀⢾⣧⠈⠛⢿⣷⣄⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠰⠟⠋⠀⠀⢠⡟⠁⠀⣿⣿⠀⠈⢻⡄⠀⠀⠙⠻⠆⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⡿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀"], pal=NIGHT?["#9ccfd8","#c4a7e7","#ea9a97","#c4a7e7","#9ccfd8","#ea9a97","#c4a7e7","#9ccfd8","#ea9a97","#c4a7e7"]:["#c2460f","#ff7a1a","#ff9654","#ffb061","#ffc43d","#ffd27a","#ffc43d","#ffb061","#ff9654","#ff7a1a"], n=0, tot=reduce?1:28, mid=art.length/2;
+      span.className="sun";
+      (function glow(){ if(my!==run) return; var h=""; for(var q=0;q<art.length;q++){ h+='<span style="color:'+pal[(Math.round(Math.abs(q-mid))+n)%pal.length]+'">'+art[q]+'</span>\n'; } span.innerHTML=h; if(++n<tot) setTimeout(glow,70); else after(200); })();
+    }
+    else { span.innerHTML=esc(txt); pre.appendChild(document.createTextNode("\n")); after(120); }
+  }
+  next();
+}
+
+
+
+$$("[data-demo]").forEach(function(b){b.addEventListener("click",function(){$$("[data-demo]").forEach(function(o){o.classList.remove("on")});b.classList.add("on");play(b.dataset.demo)})});
+var started=false,tmio=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;play("update")}},{threshold:.3});tmio.observe($(".term2"));
+
+/* pixel field */
+function rgb(v){v=(v||"").trim();if(v[0]==="#"){if(v.length===4)v="#"+v[1]+v[1]+v[2]+v[2]+v[3]+v[3];return[parseInt(v.slice(1,3),16),parseInt(v.slice(3,5),16),parseInt(v.slice(5,7),16)]}return[255,177,46]}
+function hash(i,j){var h=(i*374761393+j*668265263)^0x5bd1e995;h=(h^(h>>>13))*1274126177;return((h^(h>>>16))>>>0)/4294967295}
+function Field(cv,host,o){
+  var ctx=cv.getContext("2d"),W,H,P,col,crest,light,t0=performance.now(),raf=0,on=true;
+  var heat=new Map(),ripples=[],lx=null,ly=null,ptr=false;
+  function pal(){var s=getComputedStyle(document.documentElement);col=rgb(s.getPropertyValue("--lit"));crest=rgb(s.getPropertyValue("--crest"));var b=rgb(s.getPropertyValue("--field-bg"));light=(b[0]+b[1]+b[2])/3>140}
+  function size(){var d=Math.min(devicePixelRatio||1,2),r=host.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);P=Math.max(10,Math.min(20,Math.round(W/72)))}
+  function dens(i,j){var x=(i*P)/W-.5,y=(j*P)/H,ex=Math.min(1,Math.pow(Math.abs(x)*2,1.6));return o.up?Math.min(.5,.012+.34*ex+.28*Math.pow(1-y,2.5)*(.3+.7*ex)):Math.min(.55,.012+.34*ex+.30*Math.pow(y,3)*(.25+.75*ex))}
+  /* pointer: light up the cells around the cursor and leave a fading trail */
+  function poke(x,y,str,R){
+    var ci=Math.floor(x/P),cj=Math.floor(y/P),rc=Math.ceil(R/P);
+    for(var dj=-rc;dj<=rc;dj++)for(var di=-rc;di<=rc;di++){
+      var i=ci+di,j=cj+dj,dx=(i+.5)*P-x,dy=(j+.5)*P-y,d=Math.sqrt(dx*dx+dy*dy);if(d>=R)continue;
+      var v=Math.pow(1-d/R,1.5)*str,k=j*4096+i,o2=heat.get(k)||0;if(v>o2)heat.set(k,v);
+    }
+  }
+  function move(e){
+    var r=host.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    if(y<0||y>H)return;
+    if(lx!==null){var dx=x-lx,dy=y-ly,n=Math.max(1,Math.ceil(Math.sqrt(dx*dx+dy*dy)/(P*.6)));for(var s=1;s<=n;s++)poke(lx+dx*s/n,ly+dy*s/n,1,P*8)}else poke(x,y,1,P*8);
+    lx=x;ly=y;
+  }
+  if(o.interactive&&!reduce){
+    host.addEventListener("pointermove",move,{passive:true});
+    host.addEventListener("pointerleave",function(){lx=ly=null});
+    host.addEventListener("pointerdown",function(e){var r=host.getBoundingClientRect();ripples.push({x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()})},{passive:true});
+  }
+  function draw(now){
+    var t=(now-t0)/1000;ctx.clearRect(0,0,W,H);
+    var nc=Math.ceil(W/P)+1,nr=Math.ceil(H/P)+1,sz=Math.max(3,Math.round(P*.5)),off=Math.round((P-sz)/2);
+    for(var j=0;j<nr;j++)for(var i=0;i<nc;i++){
+      var h=hash(i+7,j+13);if(h>dens(i,j))continue;
+      var cx=(i*P)/W-.5,k=reduce||!o.intro?1:Math.min(1,Math.max(0,(t-Math.abs(cx)*.9-hash(j,i)*.6)/.5));
+      if(k<=0)continue;k=Math.round(k*3)/3;
+      var a=(.08+.22*hash(i,j*3+1))*(light?1.5:1);
+      if(hash(i*5,j*7)<.14&&!reduce)a*=.55+.45*Math.sin(t*(.6+hash(i,j)*1.4)+h*20);
+      ctx.fillStyle="rgba("+col[0]+","+col[1]+","+col[2]+","+(a*k).toFixed(3)+")";
+      ctx.fillRect(i*P+off,j*P+off,sz,sz);
+    }
+    if(o.interactive&&!reduce){
+      var nowMs=performance.now();
+      ripples=ripples.filter(function(r){return nowMs-r.t<1500});
+      ripples.forEach(function(r){var age=(nowMs-r.t)/1000,rad=age*520,str=.85*(1-age/1.5),steps=Math.max(12,Math.round(6.283*rad/(P*.8)));for(var q=0;q<steps;q++){var an=q/steps*6.283;poke(r.x+Math.cos(an)*rad,r.y+Math.sin(an)*rad,str,P*1.6)}});
+      heat.forEach(function(v,k){
+        v*=.9;if(v<.04){heat.delete(k);return}heat.set(k,v);
+        var i=k%4096,j=(k-i)/4096,s2=Math.round(P*(.3+.62*v)),o2=Math.round((P-s2)/2),m=Math.min(1,v*1.1);
+        var r=Math.round(col[0]+(crest[0]-col[0])*m),g=Math.round(col[1]+(crest[1]-col[1])*m),b=Math.round(col[2]+(crest[2]-col[2])*m);
+        ctx.fillStyle="rgba("+r+","+g+","+b+","+Math.min(1,.18+.95*v).toFixed(3)+")";
+        ctx.fillRect(i*P+o2,j*P+o2,s2,s2);
+      });
+    }
+  }
+  var last=0;function loop(n){if(!on)return;if(n-last>(o.interactive?30:66)){last=n;draw(n)}raf=requestAnimationFrame(loop)}
+  function go(){cancelAnimationFrame(raf);pal();size();draw(performance.now());if(!reduce&&on)raf=requestAnimationFrame(loop)}
+  var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){size();draw(performance.now())},120)});
+  addEventListener("themechange",function(){pal();draw(performance.now())});
+  new IntersectionObserver(function(es){on=es[0].isIntersecting;if(on&&!reduce){cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}else cancelAnimationFrame(raf)}).observe(host);
+  go();setTimeout(go,60);
+}
+Field($("#px"),hero,{intro:true,interactive:true});
+/* animated logo: build-up once, then the 10 s idle loop (../assets/logo-anim); the strip is cut out of it after the build-up */
+(function(){
+  var stage=$("#stage"), cv=$("#logo"), ctx=cv.getContext("2d");
+  var CROP={x:9,y:3}, N=64, NH=76, MID=32, BAND=10, CUT_AT=4.7, CUT_DUR=1.1, base="../assets/logo-anim/";
+  ctx.imageSmoothingEnabled=false;
+  var V="?v=20261204g"; /* bump to force every browser to re-fetch the logo sheets */
+  function img(src){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=src+(src.indexOf("logo-pixel")<0?V:"")})}
+  function ease(x){x=Math.min(1,Math.max(0,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+  function cutRows(t){return reduce?BAND:Math.round(BAND*ease((t-CUT_AT)/CUT_DUR))}
+  function fallback(){img("../assets/logo-pixel.png").then(function(i){ctx.drawImage(i,0,0,N,N);cut(BAND);stage.classList.add("lines");setTimeout(function(){stage.classList.add("cut")},500)})}
+  function cut(rows){if(rows>0){var y0=Math.floor(MID-rows/2);ctx.clearRect(0,y0,N,rows)}}
+  fetch(base+"sprite-lite.json"+V).then(function(r){return r.json()}).then(function(m){
+    return Promise.all([img(base+m.intro.file),img(base+m.loop.file)]).then(function(im){
+      var fw=m.frame_w,fh=m.frame_h,cols=m.cols,fps=m.fps,introDur=m.intro.frames/fps,last="",vis=true,start=0;
+      function draw(sheet,i,t){
+        ctx.clearRect(0,0,N,NH);
+        ctx.drawImage(sheet,(i%cols)*fw+CROP.x,Math.floor(i/cols)*fh+CROP.y,N,NH,0,0,N,NH);
+        cut(cutRows(t));
+      }
+      if(reduce){stage.classList.remove("js");draw(im[0],m.intro.frames-1,99);return}
+      start=performance.now();window.SUNSHINE_T0=start;
+      new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(cv);
+      function tick(now){
+        var t=(now-start)/1000;
+        if(t>=CUT_AT-.5&&!stage.classList.contains("lines"))stage.classList.add("lines");
+        if(t>=CUT_AT&&!stage.classList.contains("cut"))stage.classList.add("cut");
+        if(vis){
+          var sheet,i;
+          if(t<introDur){sheet=im[0];i=Math.min(m.intro.frames-1,Math.floor(t*fps))}
+          else{sheet=im[1];i=Math.floor((t-introDur)*fps)%m.loop.frames}
+          var key=(sheet===im[0]?"a":"b")+i+":"+cutRows(t);
+          if(key!==last){last=key;draw(sheet,i,t)}
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }).catch(fallback);
+})();
+/* halo: nine pixel rays on one half circle (180 to 0 degrees, 22.5 apart). The circle is centred low, below the strip, so its top ray sits exactly where the logo's own top ray used to be, just above the apex; the rays appear from the centre outwards, both sides together, then slide in and out */
+(function(){
+  var cv=$("#halo"), ctx=cv.getContext("2d"), W=104, H=76, CX=51, CY=70, HALO_AT=4.5;
+  var ANG=[180,157.5,135,112.5,90,67.5,45,22.5,0], LEN=[7,7,7,7,7,7,7,7,7], R0=[41,41,41,41,41,41,41,41,41];   // centre (51,70); the top ray runs from y 29 to y 22
+  var pal;
+  function rgb(v){v=(v||"").trim();if(v[0]==="#"){if(v.length===4)v="#"+v[1]+v[1]+v[2]+v[2]+v[3]+v[3];return"rgb("+parseInt(v.slice(1,3),16)+","+parseInt(v.slice(3,5),16)+","+parseInt(v.slice(5,7),16)+")"}return"#ffb12e"}
+  function colors(){var s=getComputedStyle(document.documentElement);pal=["--crest","--hover","--lit","--mid"].map(function(n){return rgb(s.getPropertyValue(n))})}
+  function out(x){x=Math.min(1,Math.max(0,x));return 1-Math.pow(1-x,2.2)}
+  function ray(i,grow,off){
+    var th=ANG[i]*Math.PI/180, dx=Math.cos(th), dy=-Math.sin(th), px=Math.sin(th), py=Math.cos(th), len=LEN[i], seen={};
+    for(var s=0;s<=len*grow;s+=.5){
+      var hw=1.05*(1-s/len)+.3, f=s/len, c=f<.35?pal[2]:f<.7?pal[1]:pal[0];
+      for(var u=-hw;u<=hw;u+=.5){
+        var x=Math.floor(CX+dx*(R0[i]+off+s)+px*u), y=Math.floor(CY+dy*(R0[i]+off+s)+py*u), k=y*W+x;
+        if(x<0||y<0||x>=W||y>=H||seen[k])continue; seen[k]=1; ctx.fillStyle=c; ctx.fillRect(x,y,1,1);
+      }
+    }
+  }
+  function frame(t){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<9;i++){
+      var d=Math.abs(i-4), g=reduce?1:out((t-HALO_AT-.16*d)/.3);      // d = steps from the central ray
+      if(g<=0)continue;
+      var tt=t-HALO_AT-1.9, off=(!reduce&&tt>0)?Math.round(2*Math.pow(Math.sin(Math.PI*(tt-.28*d)/3.2),2)):0;
+      ray(i,g,off);
+    }
+  }
+  colors(); addEventListener("themechange",function(){colors();last=""; if(reduce)frame(99)});
+  var last="";
+  if(reduce){frame(99);return}
+  function tick(now){
+    var base=window.SUNSHINE_T0||now, t=(now-base)/1000;
+    if(t>=HALO_AT-.2){
+      var key=Math.floor(t*20); if(key!==last){last=key;frame(t)}
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+/* name written into the strip cut through the logo */
+(function(){
+  var stage=$("#stage"),cv=$("#wm"),ctx=cv.getContext("2d");
+  var F={S:[".####","#....","#....",".###.","....#","....#","####."],U:["#...#","#...#","#...#","#...#","#...#","#...#",".###."],N:["#...#","##..#","#.#.#","#..##","#...#","#...#","#...#"],H:["#...#","#...#","#...#","#####","#...#","#...#","#...#"],I:["#####","..#..","..#..","..#..","..#..","..#..","#####"],E:["#####","#....","#....","####.","#....","#....","#####"],O:[".###.","#...#","#...#","#...#","#...#","#...#",".###."]};
+  var TX="SUNSHINE OS",COLS=TX.length*6-1,cells=[];
+  for(var k=0;k<TX.length;k++){var g=F[TX[k]];if(!g)continue;for(var r=0;r<7;r++)for(var c=0;c<5;c++)if(g[r][c]==="#")cells.push({c:k*6+c,r:r,d:(k*6+c)/COLS*.85+hash(k*6+c,r)*.5})}
+  var P,w,h,pal,t0=performance.now(),raf=0,on=true;
+  var band=["--crest","--hover","--lit","--lit","--mid","--mid","--dim"];
+  function colors(){var s=getComputedStyle(document.documentElement);pal=band.map(function(n){return rgb(s.getPropertyValue(n))});pal.f=rgb(s.getPropertyValue("--text"))}
+  function size(){var d=Math.min(devicePixelRatio||1,2),sw=stage.getBoundingClientRect().width,G=parseFloat(getComputedStyle(stage).getPropertyValue("--G"))||128,S=parseFloat(getComputedStyle(stage).getPropertyValue("--S"))||768;
+    P=Math.max(3,Math.floor(sw*.94/COLS));w=COLS*P;h=7*P;cv.style.width=w+"px";cv.style.height=h+"px";cv.style.top=(S/2-h/2)+"px";cv.width=Math.round(w*d);cv.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)}
+  function draw(now){
+    var t=(now-(window.SUNSHINE_T0||t0))/1000;ctx.clearRect(0,0,w,h);var sz=Math.max(2,Math.round(P*.8)),off=Math.round((P-sz)/2);
+    cells.forEach(function(q){
+      var k=reduce?1:Math.min(1,Math.max(0,(t-5.85-q.d)/.4));if(k<=0)return;k=Math.round(k*3)/3;
+      var p=pal[q.r],gl=(reduce||k<1)?0:Math.max(0,Math.sin(t*.8-q.c*.3)-.94)*14;
+      ctx.fillStyle="rgba("+p[0]+","+p[1]+","+p[2]+","+k.toFixed(2)+")";ctx.fillRect(q.c*P+off,q.r*P+off,sz,sz);
+      if(gl>.2){ctx.fillStyle="rgba("+pal.f[0]+","+pal.f[1]+","+pal.f[2]+","+Math.min(.55,gl*.5).toFixed(2)+")";ctx.fillRect(q.c*P+off,q.r*P+off,sz,sz)}
+    });
+  }
+  var last=0;function loop(n){if(!on)return;if(n-last>50){last=n;draw(n)}raf=requestAnimationFrame(loop)}
+  function go(){cancelAnimationFrame(raf);colors();size();draw(performance.now());if(!reduce&&on)raf=requestAnimationFrame(loop)}
+  var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){size();draw(performance.now())},120)});
+  addEventListener("themechange",function(){colors();draw(performance.now())});
+  new IntersectionObserver(function(es){on=es[0].isIntersecting;if(on&&!reduce){cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}else cancelAnimationFrame(raf)}).observe(stage);
+  go();setTimeout(go,60);
+})();
+Field($("#fpx"),$("footer"),{up:true});
+
+/* Releases and the ISO download. The primary button uses the Cloudflare download endpoint. The secondary in-page JavaScript
+   engine fetches the published parts sequentially and assembles one file in the browser. */
+var RELS="https://github.com/tak0dan/SunshineOS/releases/tag/";
+function mb(n){return n>1e9?(n/1e9).toFixed(2)+tr(" GB"):Math.round(n/1e6)+tr(" MB")}
+function fd(s){try{return new Date(s).toLocaleDateString(LX.locale,{year:"numeric",month:"long",day:"numeric"})}catch(e){return s}}
+var isoUrl="",selectedIso=null,availableIsos=[],btn=$("#dlbtn"),engine=$("#enginebtn"),engineCancel=$("#engine-cancel"),engineVariant=$("#engine-variant"),engineAbort=null;
+btn.addEventListener("click",function(e){
+  if(!isoUrl){e.preventDefault();location.href="https://github.com/tak0dan/SunshineOS/releases";return}
+  $("#dlsm").textContent=tr("Your download is starting. Look in your browser's downloads.");   /* default action: the link downloads */
+});
+engineVariant.addEventListener("change",function(){selectedIso=availableIsos.find(function(r){return r.tag===engineVariant.value})||null});
+engine.addEventListener("click",async function(){
+  if(engineAbort)return;
+  if(!selectedIso||!window.showSaveFilePicker){$("#engine-status").textContent=tr("Utilisez un navigateur Chromium avec enregistrement de fichiers en flux.");return}
+  var handle,writer;
+  engineAbort=new AbortController();engine.disabled=true;engineCancel.hidden=false;engineVariant.disabled=true;
+  try{
+    handle=await window.showSaveFilePicker({suggestedName:selectedIso.file});
+    writer=await handle.createWritable();
+    await streamIsoParts(selectedIso,{writer:writer,signal:engineAbort.signal,onProgress:function(p){$("#engine-status").textContent=p.verifying?tr("Verifying SHA-256…"):tr("Part ")+p.part+tr(" of ")+p.parts+" · "+mb(p.loaded)+tr(" of ")+mb(p.total)+"…"}});
+    writer=null;$("#engine-status").textContent=tr("Download complete: ")+selectedIso.file;
+  }catch(e){var message=e.message||"The in-page download failed.";$("#engine-status").textContent=e.name==="AbortError"?tr("Download canceled."):message.indexOf("The browser could not read this GitHub release part")===0?tr("GitHub blocked the browser request. Use the Linux or Windows download script instead."):message}
+  finally{engineAbort=null;engine.disabled=!selectedIso||!window.showSaveFilePicker;engineCancel.hidden=true;engineVariant.disabled=!availableIsos.length}
+});
+engineCancel.addEventListener("click",function(){if(engineAbort)engineAbort.abort()});
+fetch("../release.json",{cache:"no-cache"})
+.then(function(r){if(!r.ok)throw 0;return r.json()})
+.then(function(d){
+  /* the newest file named SunshineOS_<version>_Release_<date>.iso wins (newest date first, then highest version) */
+  var rs=(d.releases||[]).filter(function(r){return r.url&&/^SunshineOS_.+_(Release|Testing)_.+\.iso$/.test(r.file||"")&&(!r.edition||r.edition==="Sol")&&(r.channel==="Release"||(r.channel==="Testing"&&r.compression==="alpha"))});
+  rs.sort(function(a,b){return String(b.date).localeCompare(String(a.date))||String(b.version).localeCompare(String(a.version),undefined,{numeric:true})||((a.compression==="standard"?0:1)-(b.compression==="standard"?0:1))});
+  if(!rs.length)throw 0;
+  var top=rs.find(function(r){return r.channel==="Release"})||null;if(!top)throw 0;
+  var group=rs.filter(function(r){return r.date===top.date&&r.version===top.version&&r.edition===top.edition});
+  availableIsos=group.filter(function(r){return r.parts&&r.parts.length&&r.tag});
+  var labels=LX.labels;
+  selectedIso=group.find(function(r){return r.compression==="standard"})||top;
+  if(availableIsos.length){engineVariant.disabled=false;engineVariant.innerHTML="";availableIsos.forEach(function(r){var opt=document.createElement("option");opt.value=r.tag;opt.textContent=(labels[r.compression]||r.compression)+" · "+mb(r.size||0);engineVariant.appendChild(opt)});engineVariant.value=selectedIso.tag}
+  isoUrl=selectedIso.url+(selectedIso.url.indexOf("?")<0?"?":"&")+"channel="+encodeURIComponent(selectedIso.channel||"Release")+"&compression="+encodeURIComponent(selectedIso.compression||"standard");btn.href=isoUrl;
+  $("#releases").hidden=false;$$(".rl").forEach(function(a){a.hidden=false});
+  var lab="Sunshine OS "+top.version;$("#relpilltext").textContent=lab+tr(" is available");$("#relpill").hidden=false;
+  $("#dlinfo").textContent=tr("Latest ISO: ")+lab+tr(", published ")+fd(top.date)+".";
+  /* everything on the button comes from release.json: version from the entry, architecture from the entry or the file name, size from the real parts */
+  var am=/(x86_64|aarch64|arm64|i686)/i.exec(top.arch||top.file||""),arch=am?am[1]:"x86_64";
+  var sz=(selectedIso.parts&&selectedIso.parts.length)?selectedIso.parts.reduce(function(a,p){return a+(p.size||0)},0):selectedIso.size;
+  selectedIso.size=sz||selectedIso.size;
+  $("#dlbtntext").textContent=lab+" ("+arch+") · "+mb(selectedIso.size);
+  /* the USB command uses the real file name from release.json; replace sdX with your USB stick */
+  $("#ddcmd").textContent="cd ~/Downloads\nsudo dd if="+selectedIso.file+" of=/dev/sdX bs=4M status=progress oflag=sync";
+  $("#dlsm").innerHTML='<a href="'+esc(selectedIso.link||RELS+selectedIso.tag)+'">'+tr("All files")+'</a><span title="'+esc(selectedIso.sha256||"")+'">SHA-256 '+esc((selectedIso.sha256||"").slice(0,12))+'&hellip;</span>';
+  var vl=$("#iso-variants");if(group.length>1){vl.hidden=false;vl.innerHTML="";["standard","compact","performance","alpha"].forEach(function(profile){var r=group.find(function(x){return x.compression===profile});if(!r)return;var u=r.url+(r.url.indexOf("?")<0?"?":"&")+"channel="+encodeURIComponent(r.channel||"Release")+"&compression="+profile;var a=document.createElement("a");a.href=u;a.innerHTML='<span>'+labels[profile]+'</span><span>'+mb(r.size||0)+'</span>';vl.appendChild(a)})}
+  if(!window.showSaveFilePicker||!window.ReadableStream){engine.title=tr("Utilisez un navigateur Chromium avec enregistrement de fichiers en flux.");$("#engine-status").textContent=tr("Utilisez un navigateur Chromium avec enregistrement de fichiers en flux.")}
+  else if(availableIsos.length)engine.disabled=false;
+  /* README button: https://…/sunshineos-site/?download=1#install starts the download from here, the visitor stays on this page */
+  if(/[?&]download=1/.test(location.search)){
+    $("#dlsm").textContent=tr("Your download is starting. Look in your browser's downloads.");
+    try{history.replaceState(null,"",location.pathname+"#install")}catch(e){}
+    setTimeout(function(){location.assign(isoUrl)},700);
+  }
+  var ul=$("#newslist");ul.innerHTML="";
+  rs.slice(0,6).forEach(function(r){
+    var li=document.createElement("li");li.className="rv";
+    li.innerHTML='<a href="'+esc(r.link||RELS+r.tag)+'"><time datetime="'+esc(r.date)+'">'+esc(fd(r.date))+'</time><span class="ti">Sunshine OS '+esc(r.version)+(r.compression?" · "+esc(labels[r.compression]||r.compression):"")+'</span><span class="ex">'+esc(mb(r.size))+", SHA-256 "+esc((r.sha256||"").slice(0,12))+"&hellip;</span></a>";
+    ul.appendChild(li);rio.observe(li);
+  });
+}).catch(function(){
+  $("#dlbtntext").textContent=tr("Download the ISO");
+  $("#newslist").innerHTML="";
+});
+})();
+</script>
+</body>
+</html>

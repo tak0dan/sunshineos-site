@@ -5,32 +5,42 @@
    "main": true,
    "tagline": {
     "en": "The main edition. Tested, stable, installable on btrfs or ext4.",
-    "uk": "Основна збірка. Перевірена, стабільна, встановлюється на btrfs або ext4."
+    "uk": "Основна збірка. Перевірена, стабільна, встановлюється на btrfs або ext4.",
+    "es": "La edición principal. Probada, estable, instalable en btrfs o ext4.",
+    "fr": "L'édition principale. Testée, stable, installable sur btrfs ou ext4."
    },
    "about": {
     "en": "Arch Linux with KDE Plasma and the Sunshine tools, snapshots and the Hyprland desktop. This is the one to install on your own computer.",
-    "uk": "Arch Linux з KDE Plasma, інструментами Sunshine, знімками системи та стільницею Hyprland. Це та збірка, яку варто ставити на власний комп'ютер."
+    "uk": "Arch Linux з KDE Plasma, інструментами Sunshine, знімками системи та стільницею Hyprland. Це та збірка, яку варто ставити на власний комп'ютер.",
+    "es": "Arch Linux con KDE Plasma y las herramientas de Sunshine, instantáneas y el escritorio Hyprland. Es la que debes instalar en tu propio equipo.",
+    "fr": "Arch Linux avec KDE Plasma et les outils Sunshine, des instantanés et le bureau Hyprland. C'est celle à installer sur votre propre ordinateur."
    },
    "screenshots": [
     {
      "src": "assets/desktop.jpg",
      "caption": {
       "en": "Desktop wallpaper",
-      "uk": "Шпалери стільниці"
+      "uk": "Шпалери стільниці",
+      "es": "Fondo del escritorio",
+      "fr": "Fond d'écran du bureau"
      }
     },
     {
      "src": "assets/login.jpg",
      "caption": {
       "en": "Login wallpaper",
-      "uk": "Шпалери входу"
+      "uk": "Шпалери входу",
+      "es": "Fondo del inicio de sesión",
+      "fr": "Fond d'écran de connexion"
      }
     },
     {
      "src": "assets/suns/sol-map.jpg",
      "caption": {
       "en": "Sol on the star map",
-      "uk": "Sol на зоряній мапі"
+      "uk": "Sol на зоряній мапі",
+      "es": "Sol en el mapa estelar",
+      "fr": "Sol sur la carte stellaire"
      }
     }
    ]
@@ -39,102 +49,134 @@
    "name": "Sirius",
    "tagline": {
     "en": "The experimental Nix branch, selectable in the shared ISO.",
-    "uk": "Експериментальна гілка Nix, доступна у спільному ISO."
+    "uk": "Експериментальна гілка Nix, доступна у спільному ISO.",
+    "es": "La rama experimental con Nix, seleccionable en la ISO compartida.",
+    "fr": "La branche expérimentale Nix, sélectionnable dans l'ISO partagée."
    },
    "about": {
     "en": "Sol plus the Nix package manager and a declarative package and service setup. On the Starmap, allow unfree software and Nix experimental features are optional checkboxes and default off. Sirius requires an internet connection in the live installer.",
-    "uk": "Sol із менеджером пакунків Nix та декларативним описом пакунків і служб. На зоряній мапі можна окремо дозволити невільне ПЗ та експериментальні можливості Nix; типово обидва параметри вимкнені. Для вибору Sirius потрібен інтернет у живому інсталяторі."
+    "uk": "Sol із менеджером пакунків Nix та декларативним описом пакунків і служб. На зоряній мапі можна окремо дозволити невільне ПЗ та експериментальні можливості Nix; типово обидва параметри вимкнені. Для вибору Sirius потрібен інтернет у живому інсталяторі.",
+    "es": "Sol más el gestor de paquetes Nix y una configuración declarativa de paquetes y servicios. En el Starmap, permitir software no libre y las funciones experimentales de Nix son casillas opcionales, desactivadas por defecto. Sirius requiere conexión a internet en el instalador live.",
+    "fr": "Sol plus le gestionnaire de paquets Nix et une configuration déclarative des paquets et des services. Sur le Starmap, autoriser les logiciels non libres et les fonctions expérimentales de Nix sont des cases facultatives, décochées par défaut. Sirius nécessite une connexion à internet dans l'installateur live."
    },
    "screenshots": [
     {
      "src": "assets/sirius-desktop.jpg",
      "caption": {
       "en": "Live session: the Welcome window",
-      "uk": "Живий сеанс: вікно привітання"
+      "uk": "Живий сеанс: вікно привітання",
+      "es": "Sesión live: la ventana de bienvenida",
+      "fr": "Session live : la fenêtre de bienvenue"
      }
     },
     {
      "src": "assets/suns/sirius-map.jpg",
      "caption": {
       "en": "Sirius on the star map",
-      "uk": "Sirius на зоряній мапі"
+      "uk": "Sirius на зоряній мапі",
+      "es": "Sirius en el mapa estelar",
+      "fr": "Sirius sur la carte stellaire"
      }
     },
     {
      "src": "assets/suns/sirius.jpg",
      "caption": {
       "en": "Sirius wallpaper",
-      "uk": "Шпалери Sirius"
+      "uk": "Шпалери Sirius",
+      "es": "Fondo de pantalla de Sirius",
+      "fr": "Fond d'écran de Sirius"
      }
     }
    ],
    "status": {
     "en": "Choose Sirius on the Starmap in the shared SunshineOS ISO. It is not a separate ISO.",
-    "uk": "Оберіть Sirius на зоряній мапі спільного ISO SunshineOS. Це не окремий ISO."
+    "uk": "Оберіть Sirius на зоряній мапі спільного ISO SunshineOS. Це не окремий ISO.",
+    "es": "Elige Sirius en el Starmap de la ISO compartida de SunshineOS. No es una ISO aparte.",
+    "fr": "Choisissez Sirius sur le Starmap de l'ISO SunshineOS partagée. Ce n'est pas une ISO séparée."
    }
   },
   {
    "name": "Betelgeuse",
    "tagline": {
     "en": "A SteamOS-style system in the Sunshine look, tailored with moons.",
-    "uk": "Система в стилі SteamOS у візуальному стилі Sunshine, яку налаштовують місяцями."
+    "uk": "Система в стилі SteamOS у візуальному стилі Sunshine, яку налаштовують місяцями.",
+    "es": "Un sistema al estilo SteamOS con la apariencia de Sunshine, a tu medida con Moons.",
+    "fr": "Un système de style SteamOS à l'apparence Sunshine, personnalisé avec des Moons."
    },
    "about": {
     "en": "A read-only /usr, snapshot rollback, one-click factory reset and the Steam Console session. Then tick the moons that orbit it: any combination of work, gaming, development, content creation, study, media centre and homelab.",
-    "uk": "Лише для читання /usr, відкат до знімків, скидання до заводських налаштувань одним кліком і сеанс Steam Console. Далі позначте «місяці», що обертаються навколо неї: будь-яка комбінація роботи, ігор, розробки, створення контенту, навчання, медіацентру та домашньої лабораторії."
+    "uk": "Лише для читання /usr, відкат до знімків, скидання до заводських налаштувань одним кліком і сеанс Steam Console. Далі позначте «місяці», що обертаються навколо неї: будь-яка комбінація роботи, ігор, розробки, створення контенту, навчання, медіацентру та домашньої лабораторії.",
+    "es": "Un /usr de solo lectura, reversión por instantáneas, restablecimiento de fábrica con un clic y la sesión Steam Console. Después marca las Moons que lo orbitan: cualquier combinación de trabajo, juegos, desarrollo, creación de contenido, estudio, centro multimedia y homelab.",
+    "fr": "Un /usr en lecture seule, retour en arrière par instantanés, réinitialisation d'usine en un clic et la session Steam Console. Cochez ensuite les Moons qui l'orbitent : toute combinaison de travail, jeux, développement, création de contenu, études, centre multimédia et homelab."
    },
    "status": {
     "en": "Pick it on the star map when you install.",
-    "uk": "Оберіть її на зоряній мапі під час встановлення."
+    "uk": "Оберіть її на зоряній мапі під час встановлення.",
+    "es": "Elígelo en el mapa estelar cuando instales.",
+    "fr": "Choisissez-le sur la carte stellaire pendant l'installation."
    },
    "moons": [
     {
      "name": "Luna",
      "text": {
       "en": "Work and office: printing and discovery services, office file types open in LibreOffice.",
-      "uk": "Робота й офіс: друк і виявлення пристроїв, офісні файли відкриваються в LibreOffice."
+      "uk": "Робота й офіс: друк і виявлення пристроїв, офісні файли відкриваються в LibreOffice.",
+      "es": "Trabajo y oficina: servicios de impresión y detección, los tipos de archivo de ofimática se abren en LibreOffice.",
+      "fr": "Travail et bureautique : services d'impression et de détection, les types de fichiers bureautiques s'ouvrent dans LibreOffice."
      }
     },
     {
      "name": "Io",
      "text": {
       "en": "Gaming: limits and kernel settings for games, Gamemode and MangoHud defaults.",
-      "uk": "Ігри: обмеження й параметри ядра для ігор, типові налаштування Gamemode і MangoHud."
+      "uk": "Ігри: обмеження й параметри ядра для ігор, типові налаштування Gamemode і MangoHud.",
+      "es": "Juegos: límites y ajustes del kernel para juegos, valores predeterminados de Gamemode y MangoHud.",
+      "fr": "Jeux : limites et réglages du noyau pour les jeux, réglages par défaut de Gamemode et MangoHud."
      }
     },
     {
      "name": "Titan",
      "text": {
       "en": "Development: file-watcher limits, shell defaults, git defaults.",
-      "uk": "Розробка: ліміти стеження за файлами, типові налаштування оболонки та git."
+      "uk": "Розробка: ліміти стеження за файлами, типові налаштування оболонки та git.",
+      "es": "Desarrollo: límites del vigilante de archivos, valores predeterminados del shell y de git.",
+      "fr": "Développement : limites de surveillance des fichiers, réglages par défaut du shell et de git."
      }
     },
     {
      "name": "Europa",
      "text": {
       "en": "Content creation: real-time audio limits, low-latency PipeWire, shader caches.",
-      "uk": "Створення контенту: ліміти для аудіо реального часу, PipeWire з малою затримкою, кеші шейдерів."
+      "uk": "Створення контенту: ліміти для аудіо реального часу, PipeWire з малою затримкою, кеші шейдерів.",
+      "es": "Creación de contenido: límites de audio en tiempo real, PipeWire de baja latencia, cachés de shaders.",
+      "fr": "Création de contenu : limites audio en temps réel, PipeWire à faible latence, caches de shaders."
      }
     },
     {
      "name": "Ganymede",
      "text": {
       "en": "Study: night light, break reminders, offline documentation index.",
-      "uk": "Навчання: нічний режим, нагадування про перерви, індекс офлайн-документації."
+      "uk": "Навчання: нічний режим, нагадування про перерви, індекс офлайн-документації.",
+      "es": "Estudio: luz nocturna, recordatorios de descanso, índice de documentación sin conexión.",
+      "fr": "Études : lumière nocturne, rappels de pause, index de documentation hors ligne."
      }
     },
     {
      "name": "Triton",
      "text": {
       "en": "Media centre: HDMI-CEC and remote access rules, a fullscreen Media Centre session.",
-      "uk": "Медіацентр: правила для HDMI-CEC і пультів, повноекранний сеанс Media Centre."
+      "uk": "Медіацентр: правила для HDMI-CEC і пультів, повноекранний сеанс Media Centre.",
+      "es": "Centro multimedia: reglas de acceso para HDMI-CEC y mandos a distancia, una sesión Media Centre a pantalla completa.",
+      "fr": "Centre multimédia : règles d'accès pour HDMI-CEC et les télécommandes, une session Media Centre en plein écran."
      }
     },
     {
      "name": "Antares",
      "text": {
       "en": "Homelab and cloud: forwarding and container settings, Cockpit, firewall profiles for Jellyfin, Nextcloud and WireGuard.",
-      "uk": "Домашня лабораторія та хмара: пересилання та налаштування контейнерів, Cockpit, профілі брандмауера для Jellyfin, Nextcloud і WireGuard."
+      "uk": "Домашня лабораторія та хмара: пересилання та налаштування контейнерів, Cockpit, профілі брандмауера для Jellyfin, Nextcloud і WireGuard.",
+      "es": "Homelab y nube: ajustes de reenvío y de contenedores, Cockpit, perfiles de cortafuegos para Jellyfin, Nextcloud y WireGuard.",
+      "fr": "Homelab et cloud : réglages de transfert et de conteneurs, Cockpit, profils de pare-feu pour Jellyfin, Nextcloud et WireGuard."
      }
     }
    ],
@@ -143,21 +185,27 @@
      "src": "assets/suns/betelgeuse-map.jpg",
      "caption": {
       "en": "Betelgeuse on the star map",
-      "uk": "Betelgeuse на зоряній мапі"
+      "uk": "Betelgeuse на зоряній мапі",
+      "es": "Betelgeuse en el mapa estelar",
+      "fr": "Betelgeuse sur la carte stellaire"
      }
     },
     {
      "src": "assets/suns/betelgeuse-moons.jpg",
      "caption": {
       "en": "Two moons ticked: they orbit the sun",
-      "uk": "Два позначені місяці обертаються навколо сонця"
+      "uk": "Два позначені місяці обертаються навколо сонця",
+      "es": "Dos Moons marcadas: orbitan el Sun",
+      "fr": "Deux Moons cochées : elles orbitent autour du Sun"
      }
     },
     {
      "src": "assets/suns/betelgeuse.jpg",
      "caption": {
       "en": "Betelgeuse wallpaper",
-      "uk": "Шпалери Betelgeuse"
+      "uk": "Шпалери Betelgeuse",
+      "es": "Fondo de pantalla de Betelgeuse",
+      "fr": "Fond d'écran de Betelgeuse"
      }
     }
    ]
@@ -166,29 +214,39 @@
    "name": "Capella",
    "tagline": {
     "en": "A strong development setup, ready on the first boot.",
-    "uk": "Потужне середовище розробки, готове з першого запуску."
+    "uk": "Потужне середовище розробки, готове з першого запуску.",
+    "es": "Un entorno de desarrollo potente, listo desde el primer arranque.",
+    "fr": "Un environnement de développement solide, prêt dès le premier démarrage."
    },
    "about": {
     "en": "The sunshine-dev command scaffolds projects for Python, Node, Rust, Go, C and the web (direnv, mise, just, pre-commit, devcontainer), checks the machine, runs a local container cluster and tunes the system for builds: file watchers, ccache, sccache, mold. Editors come with a tuned Neovim and a VSCodium extension list.",
-    "uk": "Команда sunshine-dev створює проєкти для Python, Node, Rust, Go, C та вебу (direnv, mise, just, pre-commit, devcontainer), перевіряє комп'ютер, запускає локальний кластер контейнерів і налаштовує систему для збірки: стеження за файлами, ccache, sccache, mold. До редакторів входять налаштований Neovim і список розширень VSCodium."
+    "uk": "Команда sunshine-dev створює проєкти для Python, Node, Rust, Go, C та вебу (direnv, mise, just, pre-commit, devcontainer), перевіряє комп'ютер, запускає локальний кластер контейнерів і налаштовує систему для збірки: стеження за файлами, ccache, sccache, mold. До редакторів входять налаштований Neovim і список розширень VSCodium.",
+    "es": "El comando sunshine-dev crea la estructura de proyectos de Python, Node, Rust, Go, C y web (direnv, mise, just, pre-commit, devcontainer), revisa el equipo, ejecuta un clúster local de contenedores y ajusta el sistema para compilar: vigilantes de archivos, ccache, sccache, mold. Los editores vienen con un Neovim afinado y una lista de extensiones de VSCodium.",
+    "fr": "La commande sunshine-dev crée l'ossature de projets Python, Node, Rust, Go, C et web (direnv, mise, just, pre-commit, devcontainer), vérifie la machine, lance un cluster local de conteneurs et règle le système pour la compilation : surveillance des fichiers, ccache, sccache, mold. Les éditeurs sont fournis avec un Neovim réglé et une liste d'extensions VSCodium."
    },
    "status": {
     "en": "Pick it on the star map when you install.",
-    "uk": "Оберіть її на зоряній мапі під час встановлення."
+    "uk": "Оберіть її на зоряній мапі під час встановлення.",
+    "es": "Elígelo en el mapa estelar cuando instales.",
+    "fr": "Choisissez-le sur la carte stellaire pendant l'installation."
    },
    "screenshots": [
     {
      "src": "assets/suns/capella-map.jpg",
      "caption": {
       "en": "Capella on the star map",
-      "uk": "Capella на зоряній мапі"
+      "uk": "Capella на зоряній мапі",
+      "es": "Capella en el mapa estelar",
+      "fr": "Capella sur la carte stellaire"
      }
     },
     {
      "src": "assets/suns/capella.jpg",
      "caption": {
       "en": "Capella wallpaper",
-      "uk": "Шпалери Capella"
+      "uk": "Шпалери Capella",
+      "es": "Fondo de pantalla de Capella",
+      "fr": "Fond d'écran de Capella"
      }
     }
    ]
@@ -197,29 +255,39 @@
    "name": "Polaris",
    "tagline": {
     "en": "Privacy-hardened: AthenaOS-style XFCE, a strict firewall and Tor.",
-    "uk": "З посиленою приватністю: XFCE в стилі AthenaOS, суворий брандмауер і Tor."
+    "uk": "З посиленою приватністю: XFCE в стилі AthenaOS, суворий брандмауер і Tor.",
+    "es": "Reforzado para la privacidad: XFCE al estilo AthenaOS, un cortafuegos estricto y Tor.",
+    "fr": "Renforcé pour la confidentialité : XFCE de style AthenaOS, un pare-feu strict et Tor."
    },
    "about": {
     "en": "XFCE with ASCII wallpapers and pentest tools. In private mode every connection goes through Tor with a kill switch, bridges (obfs4, snowflake, webtunnel) can be picked, and a lab mode opens the local network on purpose. It is privacy-hardened, not anonymous: it does not replace Tails.",
-    "uk": "XFCE з ASCII-шпалерами та інструментами для тестування на проникнення. У приватному режимі кожне з'єднання йде через Tor з аварійним вимкненням, можна обрати мости (obfs4, snowflake, webtunnel), а лабораторний режим свідомо відкриває локальну мережу. Це посилена приватність, а не анонімність: вона не замінює Tails."
+    "uk": "XFCE з ASCII-шпалерами та інструментами для тестування на проникнення. У приватному режимі кожне з'єднання йде через Tor з аварійним вимкненням, можна обрати мости (obfs4, snowflake, webtunnel), а лабораторний режим свідомо відкриває локальну мережу. Це посилена приватність, а не анонімність: вона не замінює Tails.",
+    "es": "XFCE con fondos de pantalla ASCII y herramientas de pentesting. En modo privado todas las conexiones pasan por Tor con un kill switch, se pueden elegir bridges (obfs4, snowflake, webtunnel) y un modo laboratorio abre la red local a propósito. Está reforzado para la privacidad, no es anónimo: no sustituye a Tails.",
+    "fr": "XFCE avec des fonds d'écran ASCII et des outils de pentest. En mode privé, toutes les connexions passent par Tor avec un kill switch, des bridges (obfs4, snowflake, webtunnel) peuvent être choisis, et un mode laboratoire ouvre le réseau local volontairement. Il est renforcé pour la confidentialité, pas anonyme : il ne remplace pas Tails."
    },
    "status": {
     "en": "Pick it on the star map when you install.",
-    "uk": "Оберіть її на зоряній мапі під час встановлення."
+    "uk": "Оберіть її на зоряній мапі під час встановлення.",
+    "es": "Elígelo en el mapa estelar cuando instales.",
+    "fr": "Choisissez-le sur la carte stellaire pendant l'installation."
    },
    "screenshots": [
     {
      "src": "assets/suns/polaris-map.jpg",
      "caption": {
       "en": "Polaris on the star map",
-      "uk": "Polaris на зоряній мапі"
+      "uk": "Polaris на зоряній мапі",
+      "es": "Polaris en el mapa estelar",
+      "fr": "Polaris sur la carte stellaire"
      }
     },
     {
      "src": "assets/suns/polaris.jpg",
      "caption": {
       "en": "Polaris wallpaper",
-      "uk": "Шпалери Polaris"
+      "uk": "Шпалери Polaris",
+      "es": "Fondo de pantalla de Polaris",
+      "fr": "Fond d'écran de Polaris"
      }
     }
    ]
@@ -228,29 +296,39 @@
    "name": "Canopus",
    "tagline": {
     "en": "For the people who build Sunshine OS.",
-    "uk": "Для тих, хто будує Sunshine OS."
+    "uk": "Для тих, хто будує Sunshine OS.",
+    "es": "Para quienes construyen Sunshine OS.",
+    "fr": "Pour ceux qui construisent Sunshine OS."
    },
    "about": {
     "en": "The sunshine-hack command clones the project repositories, builds the Docker builder image, runs the test suites, builds an ISO, boots it in a virtual machine with UEFI and prints the release checklist. It shares its development setup with Capella.",
-    "uk": "Команда sunshine-hack клонує репозиторії проєкту, збирає образ Docker для збірки, запускає набори тестів, будує ISO, запускає його у віртуальній машині з UEFI та показує перелік дій для релізу. Середовище розробки спільне з Capella."
+    "uk": "Команда sunshine-hack клонує репозиторії проєкту, збирає образ Docker для збірки, запускає набори тестів, будує ISO, запускає його у віртуальній машині з UEFI та показує перелік дій для релізу. Середовище розробки спільне з Capella.",
+    "es": "El comando sunshine-hack clona los repositorios del proyecto, construye la imagen Docker del constructor, ejecuta las baterías de pruebas, construye una ISO, la arranca en una máquina virtual con UEFI e imprime la lista de verificación de publicación. Comparte su entorno de desarrollo con Capella.",
+    "fr": "La commande sunshine-hack clone les dépôts du projet, construit l'image Docker du constructeur, lance les suites de tests, construit une ISO, la démarre dans une machine virtuelle avec UEFI et affiche la liste de contrôle de publication. Elle partage son environnement de développement avec Capella."
    },
    "status": {
     "en": "Pick it on the star map when you install.",
-    "uk": "Оберіть її на зоряній мапі під час встановлення."
+    "uk": "Оберіть її на зоряній мапі під час встановлення.",
+    "es": "Elígelo en el mapa estelar cuando instales.",
+    "fr": "Choisissez-le sur la carte stellaire pendant l'installation."
    },
    "screenshots": [
     {
      "src": "assets/suns/canopus-map.jpg",
      "caption": {
       "en": "Canopus on the star map",
-      "uk": "Canopus на зоряній мапі"
+      "uk": "Canopus на зоряній мапі",
+      "es": "Canopus en el mapa estelar",
+      "fr": "Canopus sur la carte stellaire"
      }
     },
     {
      "src": "assets/suns/canopus.jpg",
      "caption": {
       "en": "Canopus wallpaper",
-      "uk": "Шпалери Canopus"
+      "uk": "Шпалери Canopus",
+      "es": "Fondo de pantalla de Canopus",
+      "fr": "Fond d'écran de Canopus"
      }
     }
    ]
@@ -259,15 +337,21 @@
    "name": "Eirwen",
    "tagline": {
     "en": "A complete, plain-configuration NixOS Sun.",
-    "uk": "Повноцінне Сонце NixOS зі звичайною конфігурацією."
+    "uk": "Повноцінне Сонце NixOS зі звичайною конфігурацією.",
+    "es": "Un Sun NixOS completo, con configuración sencilla.",
+    "fr": "Un Sun NixOS complet, à configuration simple."
    },
    "about": {
     "en": "Eirwen installs NixOS as the primary system, based on a rewrite of Tak_OS. Its readable configuration.nix is the system manifesto and can be edited with a GUI. Flakes and unfree software are disabled by default; each can be opted into on the Starmap. Eirwen needs internet access and is disabled in the installer while offline.",
-    "uk": "Eirwen встановлює NixOS як основну систему на основі переписаного Tak_OS. Її читабельний configuration.nix — маніфест системи, який можна редагувати у графічному редакторі. Flakes та невільне ПЗ типово вимкнені; кожен параметр можна окремо ввімкнути на зоряній мапі. Для Eirwen потрібен інтернет, тому без мережі в інсталяторі вона вимкнена."
+    "uk": "Eirwen встановлює NixOS як основну систему на основі переписаного Tak_OS. Її читабельний configuration.nix — маніфест системи, який можна редагувати у графічному редакторі. Flakes та невільне ПЗ типово вимкнені; кожен параметр можна окремо ввімкнути на зоряній мапі. Для Eirwen потрібен інтернет, тому без мережі в інсталяторі вона вимкнена.",
+    "es": "Eirwen instala NixOS como sistema principal, basado en una reescritura de Tak_OS. Su configuration.nix legible es el manifiesto del sistema y se puede editar con una interfaz gráfica. Los Flakes y el software no libre están desactivados por defecto; cada uno se puede activar en el Starmap. Eirwen necesita acceso a internet y está desactivado en el instalador mientras no hay conexión.",
+    "fr": "Eirwen installe NixOS comme système principal, à partir d'une réécriture de Tak_OS. Son configuration.nix lisible est le manifeste du système et peut être modifié avec une interface graphique. Les Flakes et les logiciels non libres sont désactivés par défaut ; chacun peut être activé sur le Starmap. Eirwen a besoin d'un accès à internet et est désactivé dans l'installateur hors ligne."
    },
    "status": {
     "en": "Beta. Select Eirwen from the Starmap in the shared ISO (network required); it is not a separate ISO.",
-    "uk": "Beta. Оберіть Eirwen на зоряній мапі спільного ISO (потрібна мережа); це не окремий ISO."
+    "uk": "Beta. Оберіть Eirwen на зоряній мапі спільного ISO (потрібна мережа); це не окремий ISO.",
+    "es": "Beta. Selecciona Eirwen en el Starmap de la ISO compartida (requiere red); no es una ISO aparte.",
+    "fr": "Beta. Sélectionnez Eirwen sur le Starmap de l'ISO partagée (réseau requis) ; ce n'est pas une ISO séparée."
    },
    "screenshots": []
   },
@@ -275,15 +359,21 @@
    "name": "Eliz(Y3l4Z-4V3T4)",
    "tagline": {
     "en": "The easiest, most welcoming Sun for everyday use.",
-    "uk": "Найпростіше й найдружніше Сонце для щоденного використання."
+    "uk": "Найпростіше й найдружніше Сонце для щоденного використання.",
+    "es": "El Sun más fácil y acogedor para el uso diario.",
+    "fr": "Le Sun le plus simple et le plus accueillant pour un usage quotidien."
    },
    "about": {
     "en": "Eliz(Y3l4Z-4V3T4) is the easiest, most welcoming Sun for everyday SunshineOS. It brings guided health checks and repairs, recovery points before updates, rollback support, helpful maintenance tools, and a broad selection of everyday software into a warm, polished desktop. Its pink sunflower palette has a golden glow.",
-    "uk": "Eliz (Y3l4Z-4V3T4) — найпростіше й найдружніше Сонце для щоденного використання SunshineOS. Воно пропонує зрозумілі перевірки стану та ремонт системи, точки відновлення перед оновленнями, відкат, корисні інструменти обслуговування й широкий набір програм. Його рожева палітра соняшника має золоте сяйво."
+    "uk": "Eliz (Y3l4Z-4V3T4) — найпростіше й найдружніше Сонце для щоденного використання SunshineOS. Воно пропонує зрозумілі перевірки стану та ремонт системи, точки відновлення перед оновленнями, відкат, корисні інструменти обслуговування й широкий набір програм. Його рожева палітра соняшника має золоте сяйво.",
+    "es": "Eliz(Y3l4Z-4V3T4) es el Sun más fácil y acogedor para el SunshineOS de todos los días. Aporta revisiones de salud y reparaciones guiadas, puntos de recuperación antes de las actualizaciones, compatibilidad con reversión, herramientas de mantenimiento útiles y una amplia selección de software cotidiano en un escritorio cálido y pulido. Su paleta de girasol rosa tiene un resplandor dorado.",
+    "fr": "Eliz(Y3l4Z-4V3T4) est le Sun le plus simple et le plus accueillant pour le SunshineOS de tous les jours. Il apporte des vérifications de santé et des réparations guidées, des points de récupération avant les mises à jour, la prise en charge du retour en arrière, des outils de maintenance utiles et un large choix de logiciels du quotidien dans un bureau chaleureux et soigné. Sa palette de tournesol rose a une lueur dorée."
    },
    "status": {
     "en": "Select Eliz(Y3l4Z-4V3T4) from the Starmap in the shared ISO; it is not a separate ISO.",
-    "uk": "Оберіть Eliz(Y3l4Z-4V3T4) на зоряній мапі спільного ISO; це не окремий ISO."
+    "uk": "Оберіть Eliz(Y3l4Z-4V3T4) на зоряній мапі спільного ISO; це не окремий ISO.",
+    "es": "Selecciona Eliz(Y3l4Z-4V3T4) en el Starmap de la ISO compartida; no es una ISO aparte.",
+    "fr": "Sélectionnez Eliz(Y3l4Z-4V3T4) sur le Starmap de l'ISO partagée ; ce n'est pas une ISO séparée."
    },
    "screenshots": []
   },
@@ -291,15 +381,21 @@
    "name": "Priorus",
    "tagline": {
     "en": "New: Arch base, Gentoo Portage for your software. Online-only.",
-    "uk": "Нове: основа Arch, Gentoo Portage для вашого ПЗ. Лише онлайн."
+    "uk": "Нове: основа Arch, Gentoo Portage для вашого ПЗ. Лише онлайн.",
+    "es": "Nuevo: base Arch, Gentoo Portage para tu software. Solo en línea.",
+    "fr": "Nouveau : base Arch, Gentoo Portage pour vos logiciels. En ligne uniquement."
    },
    "about": {
     "en": "Priorus keeps the Arch base (kernel, boot loader, firmware, drivers and desktop session stay with pacman) and lets Gentoo Portage build and install the software you add, with a generated file map that stops Portage from overwriting pacman-owned files. It uses the same pacman-style command interpreter as Midra. Its colours are purple with a yellow accent (provisional until the Priorus star file is published).",
-    "uk": "Priorus зберігає основу Arch (ядро, завантажувач, мікропрограми, драйвери й сеанс стільниці лишаються за pacman), а Gentoo Portage збирає й встановлює ваше ПЗ; згенерована мапа файлів не дає Portage перезаписати файли pacman. Інтерпретатор команд у стилі pacman той самий, що й у Midra. Кольори — фіолетовий із жовтим акцентом (тимчасово, доки не опубліковано файл зорі Priorus)."
+    "uk": "Priorus зберігає основу Arch (ядро, завантажувач, мікропрограми, драйвери й сеанс стільниці лишаються за pacman), а Gentoo Portage збирає й встановлює ваше ПЗ; згенерована мапа файлів не дає Portage перезаписати файли pacman. Інтерпретатор команд у стилі pacman той самий, що й у Midra. Кольори — фіолетовий із жовтим акцентом (тимчасово, доки не опубліковано файл зорі Priorus).",
+    "es": "Priorus mantiene la base Arch (el kernel, el gestor de arranque, el firmware, los controladores y la sesión de escritorio siguen con pacman) y deja que Gentoo Portage compile e instale el software que añades, con un mapa de archivos generado que impide que Portage sobrescriba archivos que pertenecen a pacman. Usa el mismo intérprete de comandos al estilo pacman que Midra. Sus colores son púrpura con un acento amarillo (provisional hasta que se publique el archivo de estrella de Priorus).",
+    "fr": "Priorus garde la base Arch (le noyau, le chargeur de démarrage, le micrologiciel, les pilotes et la session de bureau restent avec pacman) et laisse Gentoo Portage compiler et installer les logiciels que vous ajoutez, avec une carte de fichiers générée qui empêche Portage d'écraser les fichiers appartenant à pacman. Il utilise le même interpréteur de commandes de style pacman que Midra. Ses couleurs sont le violet avec un accent jaune (provisoire jusqu'à la publication du fichier d'étoile de Priorus)."
    },
    "status": {
     "en": "New and not yet tested end to end. Online-only: needs a network connection in the live installer. Selectable from the Starmap only when the ISO offers it.",
-    "uk": "Новий, ще не перевірений від початку до кінця. Лише онлайн: потрібне мережеве з'єднання в живому інсталяторі. Вибір на мапі лише коли ISO його пропонує."
+    "uk": "Новий, ще не перевірений від початку до кінця. Лише онлайн: потрібне мережеве з'єднання в живому інсталяторі. Вибір на мапі лише коли ISO його пропонує.",
+    "es": "Nuevo y aún no probado de extremo a extremo. Solo en línea: necesita una conexión de red en el instalador live. Solo se puede seleccionar en el Starmap cuando la ISO lo ofrece.",
+    "fr": "Nouveau et pas encore testé de bout en bout. En ligne uniquement : il faut une connexion réseau dans l'installateur live. Sélectionnable sur le Starmap seulement quand l'ISO le propose."
    },
    "screenshots": []
   },
@@ -307,15 +403,21 @@
    "name": "Midra",
    "tagline": {
     "en": "Preview: Gentoo Stage 3 with KDE Plasma, online-only.",
-    "uk": "Попередній перегляд: Gentoo Stage 3 з KDE Plasma, лише онлайн."
+    "uk": "Попередній перегляд: Gentoo Stage 3 з KDE Plasma, лише онлайн.",
+    "es": "Vista previa: Gentoo Stage 3 con KDE Plasma, solo en línea.",
+    "fr": "Aperçu : Gentoo Stage 3 avec KDE Plasma, en ligne uniquement."
    },
    "about": {
     "en": "Midra pulls a Gentoo Stage 3 at installation and builds the system with KDE Plasma through Portage, with a command layer that translates a reviewed subset of pacman syntax. Its identity is a sulfur-yellow eclipse with a black core and turbulent flame ribbons; five wallpapers follow the shared SunshineOS scenes.",
-    "uk": "Midra під час встановлення завантажує Gentoo Stage 3 і збирає систему з KDE Plasma через Portage, з шаром команд, що перетворює перевірену частину синтаксису pacman. Образ — сірчано-жовте затемнення з чорним ядром і язиками полум'я; п'ять шпалер відтворюють спільні сцени SunshineOS."
+    "uk": "Midra під час встановлення завантажує Gentoo Stage 3 і збирає систему з KDE Plasma через Portage, з шаром команд, що перетворює перевірену частину синтаксису pacman. Образ — сірчано-жовте затемнення з чорним ядром і язиками полум'я; п'ять шпалер відтворюють спільні сцени SunshineOS.",
+    "es": "Midra descarga un Gentoo Stage 3 al instalar y construye el sistema con KDE Plasma mediante Portage, con una capa de comandos que traduce un subconjunto revisado de la sintaxis de pacman. Su identidad es un eclipse amarillo azufre con un núcleo negro y cintas de llamas turbulentas; cinco fondos de pantalla siguen las escenas compartidas de SunshineOS.",
+    "fr": "Midra récupère un Gentoo Stage 3 à l'installation et construit le système avec KDE Plasma via Portage, avec une couche de commandes qui traduit un sous-ensemble relu de la syntaxe pacman. Son identité est une éclipse jaune soufre au cœur noir avec des rubans de flammes turbulents ; cinq fonds d'écran reprennent les scènes communes de SunshineOS."
    },
    "status": {
     "en": "Preview. Visible on the Starmap but disabled and not installable yet; online-only. It becomes selectable only after its installation test passes.",
-    "uk": "Попередній перегляд. Видима на мапі, але вимкнена й поки не встановлюється; лише онлайн. Стане доступною після проходження тесту встановлення."
+    "uk": "Попередній перегляд. Видима на мапі, але вимкнена й поки не встановлюється; лише онлайн. Стане доступною після проходження тесту встановлення.",
+    "es": "Vista previa. Visible en el Starmap pero desactivado y todavía no instalable; solo en línea. Solo se podrá seleccionar cuando supere su prueba de instalación.",
+    "fr": "Aperçu. Visible sur le Starmap mais désactivé et pas encore installable ; en ligne uniquement. Il ne devient sélectionnable qu'une fois son test d'installation réussi."
    },
    "screenshots": []
   },
@@ -323,15 +425,21 @@
    "name": "Temple",
    "tagline": {
     "en": "Beta: TempleOS V5.03 converted in place, run in QEMU.",
-    "uk": "Beta: TempleOS V5.03, перетворена на місці, працює в QEMU."
+    "uk": "Beta: TempleOS V5.03, перетворена на місці, працює в QEMU.",
+    "es": "Beta: TempleOS V5.03 convertido en el mismo sitio, ejecutado en QEMU.",
+    "fr": "Beta : TempleOS V5.03 converti sur place, exécuté dans QEMU."
    },
    "about": {
     "en": "Temple extends a fresh TempleOS V5.03 with components from TinkerOS, Shrine and ZealOS. Milestone 1 adds TOOM and the TinkerOS Minesweeper, backs up every file it replaces and writes its own undo script. Its identity is a red flame-A with a stepped temple on the TempleOS blue.",
-    "uk": "Temple розширює чисту TempleOS V5.03 компонентами з TinkerOS, Shrine і ZealOS. Перший етап додає TOOM і сапер TinkerOS, зберігає кожен файл, що замінює, і пише власний скрипт скасування. Її ідентичність — червона полум’яна «A» зі ступінчастим храмом на синьому тлі TempleOS."
+    "uk": "Temple розширює чисту TempleOS V5.03 компонентами з TinkerOS, Shrine і ZealOS. Перший етап додає TOOM і сапер TinkerOS, зберігає кожен файл, що замінює, і пише власний скрипт скасування. Її ідентичність — червона полум’яна «A» зі ступінчастим храмом на синьому тлі TempleOS.",
+    "es": "Temple amplía un TempleOS V5.03 limpio con componentes de TinkerOS, Shrine y ZealOS. El hito 1 añade TOOM y el Buscaminas de TinkerOS, hace copia de seguridad de cada archivo que reemplaza y escribe su propio script de reversión. Su identidad es una A de llama roja con un templo escalonado sobre el azul de TempleOS.",
+    "fr": "Temple étend un TempleOS V5.03 neuf avec des composants de TinkerOS, Shrine et ZealOS. Le jalon 1 ajoute TOOM et le Démineur de TinkerOS, sauvegarde chaque fichier qu'il remplace et écrit son propre script d'annulation. Son identité est un A de flamme rouge avec un temple à gradins sur le bleu de TempleOS."
    },
    "status": {
     "en": "Beta, on the Starmap (network required). Tested in QEMU only; real hardware is not tested. TOOM is not shipped: it is fetched from its author's repository only if you ask.",
-    "uk": "Beta, є на зоряній мапі (потрібна мережа). Перевірено лише в QEMU; на справжньому залізі не перевірялося. TOOM не постачається: його завантажують із репозиторію автора лише на ваш запит."
+    "uk": "Beta, є на зоряній мапі (потрібна мережа). Перевірено лише в QEMU; на справжньому залізі не перевірялося. TOOM не постачається: його завантажують із репозиторію автора лише на ваш запит.",
+    "es": "Beta, en el Starmap (requiere red). Probado solo en QEMU; el hardware real no se ha probado. TOOM no se incluye: se descarga del repositorio de su autor solo si lo pides.",
+    "fr": "Beta, sur le Starmap (réseau requis). Testé seulement dans QEMU ; le matériel réel n'est pas testé. TOOM n'est pas fourni : il est récupéré depuis le dépôt de son auteur seulement si vous le demandez."
    },
    "screenshots": []
   }

@@ -1,33 +1,43 @@
 #!/usr/bin/env python3
-"""Generates the "All editions" subpages (editions/index.html and uk/editions/index.html) from the look of the main pages:
+"""Generates the "All editions" subpages (editions/index.html and <lang>/editions/index.html) from the look of the main pages:
 the same <style>, header and footer are taken from index.html and uk/index.html, so a design change on the main page shows up here
 after re-running this script. The content comes from editions.json (what each edition is, its screenshots) and release.json
 (the builds), both read by the page in the browser: a new edition needs only an entry in editions.json and a release.
 usage: python3 tools/make-editions.py"""
-import re, pathlib
+import re, pathlib, json
 root = pathlib.Path(__file__).resolve().parent.parent
 import sys
 sys.path.insert(0, str(root / "tools"))
 from scale_css import scale_last_style
+from l10n import LANGS, cat, prefix, up, localize_frame
 
-L = {
- "en": {"title": "All editions", "intro": "Sunshine OS comes in editions. An edition is a line of the distribution; the channel says how finished a build is.",
-        "chan": "<b>Release</b> is tested and safe to install. <b>Beta</b> is close to release and open for testing. <b>Testing</b> is experimental and can break.",
-        "main": "Main edition", "moons": "Moons: tick the ones you want", "download": "Download", "sha": "SHA-256", "builds": "Builds",
-        "warn": "Not a release: it can break. Do not install it on a machine you rely on.", "back": "Back to the main page", "load": "Loading the editions…",
-        "fail": "The list of editions could not be loaded.", "all": "All files", "desc": "All editions of Sunshine OS with screenshots and downloads.", "x": "GB", "mb": "MB",
-        "lang": "uk", "home": "../", "assets": "../assets/", "data": "../", "switch": "../uk/editions/", "nav_end": "Install"},
- "uk": {"title": "Усі збірки", "intro": "Sunshine OS має кілька збірок. Збірка — це окрема гілка дистрибутива; канал показує, наскільки готова конкретна версія.",
-        "chan": "<b>Release</b> — перевірена, її безпечно встановлювати. <b>Beta</b> — близька до релізу, відкрита для тестування. <b>Testing</b> — експериментальна й може ламатися.",
-        "main": "Основна збірка", "moons": "Місяці: позначте потрібні", "download": "Завантажити", "sha": "SHA-256", "builds": "Версії",
-        "warn": "Це не реліз: вона може ламатися. Не встановлюйте її на комп'ютер, на який покладаєтеся.", "back": "На головну сторінку", "load": "Завантажуємо збірки…",
-        "fail": "Не вдалося завантажити список збірок.", "all": "Усі файли", "desc": "Усі збірки Sunshine OS зі знімками екрана й завантаженнями.", "x": "ГБ", "mb": "МБ",
-        "lang": "en", "home": "../", "assets": "../../assets/", "data": "../../", "switch": "../../editions/", "nav_end": "Встановити"},
-}
+def ui(code):
+    c = cat(code)
+    t = {k[len("ed.ui."):]: v for k, v in c.items() if k.startswith("ed.ui.")}
+    t.update(lang=code, home="../", assets=up(code, "editions/") + "assets/", data=up(code, "editions/"))
+    return t
+
+def sync_json():
+    """editions.json holds the text of every edition in every language; the translations come from the catalogues (ids ed.json.NNN,
+    found through the English text), so a new edition text needs one id in en.json and one entry per language."""
+    p = root / "editions.json"
+    data = json.loads(p.read_text(encoding="utf-8"))
+    ids = {v: k for k, v in cat("en").items() if k.startswith("ed.json.")}
+    def walk(o):
+        if isinstance(o, dict):
+            if isinstance(o.get("en"), str):
+                for c, *_ in LANGS:
+                    o[c] = cat(c)[ids[o["en"]]]
+                return
+            for v in o.values(): walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+    walk(data)
+    p.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 def build(code):
-    t = L[code]
-    src = (root / ("index.html" if code == "en" else "uk/index.html")).read_text(encoding="utf-8")
+    t = ui(code)
+    src = (root / prefix(code) / "index.html").read_text(encoding="utf-8")
     style = re.search(r"<style>.*?</style>", src, re.S).group(0)
     header = re.search(r"<header class=\"nav\".*?</header>", src, re.S).group(0)
     footer = re.search(r"<footer>.*?</footer>", src, re.S).group(0)
@@ -38,12 +48,11 @@ def build(code):
         h = re.sub(r'(href|src)="(?:\.\./)?assets/', lambda m: '%s="%s' % (m.group(1), t["assets"]), h)
         h = h.replace('href="#', 'href="../#').replace('href="suns/"', 'href="../suns/"')
         h = h.replace('class="nav" id="nav"', 'class="nav solid" id="nav"')
-        h = h.replace('href="uk/" hreflang="uk"', 'href="%s" hreflang="uk"' % t["switch"]) if code == "en" else h.replace('href="../" hreflang="en"', 'href="%s" hreflang="en"' % t["switch"])
         return h
     header, footer = fix(header), fix(footer)
     footer = re.sub(r"<canvas id=\"fpx\"[^>]*></canvas>", "", footer)
     page = f'''<!doctype html>
-<html lang="{'en' if code == 'en' else 'uk'}" data-theme="sunrise">
+<html lang="{code}" data-theme="sunrise">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -53,6 +62,7 @@ def build(code):
 <meta property="og:title" content="{t["title"]} · Sunshine OS">
 <meta name="theme-color" content="#0e0a1a">
 <link rel="icon" type="image/png" href="{t["assets"]}favicon.png">
+<!--hl--><!--/hl-->
 {fonts}
 {themescript}
 {style}
@@ -77,7 +87,7 @@ def build(code):
 .ed .mh{{margin-top:20px;font-size:16px;font-weight:600}}
 .moons{{margin:8px 0 0;padding-left:20px;max-width:46rem;color:var(--text-secondary);font-size:14px;line-height:1.7}}
 .moons b{{color:var(--text)}}
-.back{{display:inline-block;margin-bottom:24px;color:var(--text-secondary);font-size:14px}}
+.back{{display:inline-flex;align-items:center;min-height:44px;margin-bottom:16px;color:var(--text-secondary);font-size:14px}}
 </style>
 </head>
 <body>
@@ -100,7 +110,7 @@ var T={{download:"{t["download"]}",sha:"{t["sha"]}",warn:"{t["warn"]}",main:"{t[
 var $=function(s){{return document.querySelector(s)}},$$=function(s){{return Array.prototype.slice.call(document.querySelectorAll(s))}};
 function esc(s){{return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}}
 function mb(n){{return n>1e9?(n/1e9).toFixed(2)+T.gb:Math.round(n/1e6)+T.mb}}
-function fd(s){{try{{return new Date(s).toLocaleDateString(LANG==="uk"?"uk":"en",{{year:"numeric",month:"long",day:"numeric"}})}}catch(e){{return s}}}}
+function fd(s){{try{{return new Date(s).toLocaleDateString(LANG,{{year:"numeric",month:"long",day:"numeric"}})}}catch(e){{return s}}}}
 /* theme: same choice as on the main page */
 var themes=["sunrise","noon","ember","dusk","midnight"],ti=0;
 function setTheme(t){{ti=themes.indexOf(t);document.documentElement.dataset.theme=t;try{{localStorage.setItem("sunshine-theme",t)}}catch(e){{}}}}
@@ -139,11 +149,12 @@ Promise.all([fetch(D+"editions.json",{{cache:"no-cache"}}).then(function(r){{ret
 </body>
 </html>
 '''
-    out = root / ("editions" if code == "en" else "uk/editions")
+    out = root / prefix(code) / "editions"
     out.mkdir(parents=True, exist_ok=True)
-    page = scale_last_style(page)
+    page = scale_last_style(localize_frame(page, code, "editions/"))
     (out / "index.html").write_text(page, encoding="utf-8")
     print("wrote", out / "index.html", len(page), "bytes")
 
-for c in ("en", "uk"):
+sync_json()
+for c, *_ in LANGS:
     build(c)
