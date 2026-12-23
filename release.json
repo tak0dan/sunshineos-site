@@ -47,6 +47,32 @@
     {
       "version": "13.4.8.1.18",
       "edition": "Sol",
+      "channel": "Testing",
+      "date": "2026-12-23",
+      "tag": "v13.4.8.1.18-testing-2026-12-23-alpha",
+      "file": "SunshineOS_13.4.8.1.18_Testing_2026-12-23.iso",
+      "compression": "alpha",
+      "size": 4355373056,
+      "sha256": "8966190c210cb82d3fb1e4304c5194f1b26bac21acf925b0fc5ad6e3fb180168",
+      "url": "https://sunshineos-download.sunshineos.workers.dev/",
+      "parts": [
+        {
+          "url": "https://github.com/tak0dan/SunshineOS/releases/download/v13.4.8.1.18-testing-2026-12-23-alpha/SunshineOS_13.4.8.1.18_Testing_2026-12-23.iso.part01",
+          "size": 1992294400
+        },
+        {
+          "url": "https://github.com/tak0dan/SunshineOS/releases/download/v13.4.8.1.18-testing-2026-12-23-alpha/SunshineOS_13.4.8.1.18_Testing_2026-12-23.iso.part02",
+          "size": 1992294400
+        },
+        {
+          "url": "https://github.com/tak0dan/SunshineOS/releases/download/v13.4.8.1.18-testing-2026-12-23-alpha/SunshineOS_13.4.8.1.18_Testing_2026-12-23.iso.part03",
+          "size": 370784256
+        }
+      ]
+    },
+    {
+      "version": "13.4.8.1.18",
+      "edition": "Sol",
       "channel": "Release",
       "date": "2026-12-23",
       "tag": "v13.4.8.1.18-release-2026-12-23",
