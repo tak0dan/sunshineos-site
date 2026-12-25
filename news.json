@@ -1,6 +1,38 @@
 {
  "items": [
   {
+   "date": "2026-12-25",
+   "title": "Install without a network",
+   "body": "Every Arch sun now installs from the image, online first when a network is available. The images are about 8.3 GB, so an 8 GB USB stick is too small.",
+   "url": "https://tak0dan.github.io/sunshineos-site/",
+   "title_uk": "Встановлення без мережі",
+   "body_uk": "Кожне Сонце на Arch тепер встановлюється з образу, спершу онлайн, якщо мережа є. Образи мають близько 8,3 ГБ, тож флешки на 8 ГБ замало."
+  },
+  {
+   "date": "2026-12-25",
+   "title": "Care framework",
+   "body": "Update, health and repair tools now work as one framework behind sunshine-care: repair ladders that end in exact manual commands, self-healing of the tools and a first-aid timeline. Delivered to installed systems through sunshine-update.",
+   "url": "",
+   "title_uk": "Каркас догляду",
+   "body_uk": "Інструменти оновлення, перевірки стану й ремонту тепер працюють як єдиний каркас за sunshine-care: драбини ремонту, що закінчуються точними ручними командами, самолікування інструментів і хронологія першої допомоги. Надходить на встановлені системи через sunshine-update."
+  },
+  {
+   "date": "2026-12-25",
+   "title": "Power off, Reboot and UEFI Firmware Settings in GRUB",
+   "body": "The GRUB menu now has entries to power off, reboot and open the UEFI firmware settings (the last only where the firmware offers it).",
+   "url": "",
+   "title_uk": "Вимкнення, перезавантаження і налаштування UEFI у GRUB",
+   "body_uk": "У меню GRUB з’явилися пункти вимкнення, перезавантаження та відкриття налаштувань прошивки UEFI (останній лише там, де прошивка це дозволяє)."
+  },
+  {
+   "date": "2026-12-25",
+   "title": "Convert an existing Arch system",
+   "body": "The sunshineos-repo converter turns an existing Arch install into Sunshine OS from a signed channel, with an undo.",
+   "url": "https://github.com/tak0dan/sunshineos-repo",
+   "title_uk": "Перетворення наявної Arch",
+   "body_uk": "Конвертер sunshineos-repo перетворює наявну інсталяцію Arch на Sunshine OS із підписаного каналу, з можливістю скасування."
+  },
+  {
    "date": "2026-12-23",
    "title": "Guided update window",
    "body": "Updating now happens in one window that shows what will change, takes a snapshot first and tells you what it is doing, instead of a bare terminal.",
