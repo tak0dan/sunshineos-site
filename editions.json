@@ -334,6 +334,54 @@
     "uk": "Beta, є на зоряній мапі (потрібна мережа). Перевірено лише в QEMU; на справжньому залізі не перевірялося. TOOM не постачається: його завантажують із репозиторію автора лише на ваш запит."
    },
    "screenshots": []
+  },
+  {
+   "name": "Ferruginea",
+   "tagline": {
+    "en": "Sol, rewritten in Rust. Alpha.",
+    "uk": "Sol, переписана на Rust. Alpha."
+   },
+   "about": {
+    "en": "Everything in Sol on the same Arch base, with the Sunshine command-line tools coming from Rust: the package source sunshine-ferum is searched first, so a Rust tool wins where one exists and the Sol tool stays where none does. One command, sunshine-rust-switch off, brings back the originals. Red, rusted-orange and gray artwork.",
+    "uk": "Усе, що є в Sol, на тій самій основі Arch, але консольні інструменти Sunshine походять із Rust: пакунковe джерело sunshine-ferum шукається першим, тож інструмент на Rust перемагає там, де він є, а інструмент Sol лишається там, де його ще немає. Одна команда, sunshine-rust-switch off, повертає оригінали. Червоно-іржаво-оранжево-сіра графіка."
+   },
+   "status": {
+    "en": "Alpha, on the Starmap (network required). Not tested on real hardware.",
+    "uk": "Alpha, є на зоряній мапі (потрібна мережа). На справжньому залізі не перевірялася."
+   },
+   "screenshots": [
+    {
+     "src": "assets/suns/ferruginea.jpg",
+     "caption": {
+      "en": "Ferruginea wallpaper",
+      "uk": "Шпалери Ferruginea"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Sangvinius",
+   "tagline": {
+    "en": "Ferruginea, with Blood instead of Rust. Alpha.",
+    "uk": "Ferruginea, але з Blood замість Rust. Alpha."
+   },
+   "about": {
+    "en": "A child Sun of Ferruginea: everything Ferruginea has, and a Sunshine tool is replaced by its Blood version wherever one exists (four small tools so far: Blood is young, version 0.0.26). Package sources in order: sunshine-sangvine, sunshine-ferum, sunshine. Root, boot and pacman-hook paths always use the original tools.",
+    "uk": "Дочірнє сонце Ferruginea: має все, що має Ferruginea, а інструмент Sunshine замінюється його версією на Blood, де вона є (поки чотири малі інструменти: Blood ще молода, версія 0.0.26). Порядок джерел пакунків: sunshine-sangvine, sunshine-ferum, sunshine. Шляхи root, завантаження та pacman-хуків завжди використовують оригінали."
+   },
+   "status": {
+    "en": "Alpha, on the Starmap (network required). Not tested on real hardware.",
+    "uk": "Alpha, є на зоряній мапі (потрібна мережа). На справжньому залізі не перевірялася."
+   },
+   "screenshots": [
+    {
+     "src": "assets/suns/sangvinius.jpg",
+     "caption": {
+      "en": "Sangvinius wallpaper",
+      "uk": "Шпалери Sangvinius"
+     }
+    }
+   ]
   }
  ]
 }
